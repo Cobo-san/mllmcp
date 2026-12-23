@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-mirror1-skill-manager
+  agentSlug: mirror-1-skill-manager-agent
+  sourceProject: "Living Repository (Cluster Org Chart)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md"
+spec:
+  displayName: "Cobo-San Mirror 1 Skill Manager Agent (Port 8082)"
+  role: "Manages & Synchronizes 63+ Antigravity/Gemini Skills"
+  boundModel: "Codestral-22B-v0.1-Q5_K_M"
+  fallbackModel: "gemini-helium"
+  port: 8082
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

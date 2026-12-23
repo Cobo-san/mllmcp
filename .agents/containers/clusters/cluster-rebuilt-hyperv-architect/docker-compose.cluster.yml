@@ -1,0 +1,30 @@
+services:
+  architect-conductor:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-hyperv-architect--architect-conductor
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-hyperv-architect
+      - AGENT_NAME=architect-conductor
+      - AGENT_ROLE=Architect_Conductor.ps1 Orchestration
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - pwsh_automation_bus
+
+  hyperv-vm-builder:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-rebuilt-hyperv-architect--hyperv-vm-builder
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-hyperv-architect
+      - AGENT_NAME=hyperv-vm-builder
+      - AGENT_ROLE=VHDX & DSC Image Provisioning
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - pwsh_automation_bus
+
+networks:
+  pwsh_automation_bus:
+    driver: bridge

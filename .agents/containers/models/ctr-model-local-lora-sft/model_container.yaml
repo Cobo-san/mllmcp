@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-local-lora-sft
+  provider: "local-transformers-peft"
+spec:
+  modelId: "local-lora-sft-adapter"
+  displayName: "Air-Gapped Local GPU LoRA SFT & Inference Container"
+  modality: "text,code"
+  port: 9108
+  gpuRequired: True
+  cpuLimit: "4.0"
+  memoryLimit: "16g"
+  fallbackModelId: "synaptic-self-healing-net-v1"

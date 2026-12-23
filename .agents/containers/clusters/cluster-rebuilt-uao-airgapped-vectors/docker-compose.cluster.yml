@@ -1,0 +1,30 @@
+services:
+  uao-powershell-agent-01:
+    build: ../../models/ctr-local-sovereign-kernel-llm
+    container_name: cluster-rebuilt-uao-airgapped-vectors--uao-powershell-agent-01
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-uao-airgapped-vectors
+      - AGENT_NAME=uao-powershell-agent-01
+      - AGENT_ROLE=Prospective Vector Track Streamer
+      - TARGET_MODEL=sovereign-airgapped-gemma3-4b-it
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - uao_airgapped_bus
+
+  offline-vector-deployer:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-rebuilt-uao-airgapped-vectors--offline-vector-deployer
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-uao-airgapped-vectors
+      - AGENT_NAME=offline-vector-deployer
+      - AGENT_ROLE=Deploy_All_Vectors.ps1 Sync
+      - TARGET_MODEL=all-MiniLM-L6-v2
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - uao_airgapped_bus
+
+networks:
+  uao_airgapped_bus:
+    driver: bridge

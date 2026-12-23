@@ -1,0 +1,47 @@
+{
+  "_updated_at": "2026-12-23T19:52:57Z",
+  "_schema": "synaptic.metadata.v1",
+  "added": {
+    "added_model_containers": [
+      "ctr-local-uao-codestral-22b",
+      "ctr-local-qwen25-coder-7b-edge",
+      "ctr-local-gemma4-31b-sovereign",
+      "ctr-local-intel-onemkl-hyper-router"
+    ],
+    "added_agent_containers": [
+      "ctr-agent-synaptic-architect",
+      "ctr-agent-consensus-verification-loop",
+      "ctr-agent-qenta-captain-23qubit",
+      "ctr-agent-ddh-integrity-vault-lock",
+      "ctr-agent-embedded-tracer-telemetry",
+      "ctr-agent-custom-grant-bots-pwsh",
+      "ctr-agent-dynamic-quad-model-router",
+      "ctr-agent-master-assembly-orchestrator",
+      "ctr-agent-mirror1-skill-manager",
+      "ctr-agent-mirror2-vector-manager",
+      "ctr-agent-mirror3-env-manager",
+      "ctr-agent-rag-cosine-search"
+    ],
+    "added_cluster_containers": [
+      "cluster-rebuilt-cobo-mirror-assembly-ring",
+      "cluster-rebuilt-cobo-7microservice-golden-stack"
+    ]
+  },
+  "github_codespaces_stack": {
+    "repo_dir": "/content/agy_github_backup_repo",
+    "git_head": "5b4ae38",
+    "drive_git_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/agy_customizations.bundle",
+    "model_containers_count": 13,
+    "agent_containers_count": 12,
+    "cluster_containers_count": 7,
+    "generated_files": [
+      "/content/agy_github_backup_repo/docker-compose.yml",
+      "/content/agy_github_backup_repo/containers-catalog.yaml",
+      "/content/agy_github_backup_repo/k8s/synaptic-containers-fleet.yaml",
+      "/content/agy_github_backup_repo/scripts/build_all_containers.sh",
+      "/content/agy_github_backup_repo/.devcontainer/devcontainer.json",
+      "/content/agy_github_backup_repo/.devcontainer/codespaces_metadata.json",
+      "/content/agy_github_backup_repo/.github/workflows/build-and-publish-containers.yml"
+    ]
+  }
+}

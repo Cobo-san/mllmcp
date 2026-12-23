@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-mirror2-vector-manager
+  agentSlug: mirror-2-vector-manager-agent
+  sourceProject: "Living Repository (Cluster Org Chart)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md"
+spec:
+  displayName: "Cobo-San Mirror 2 Vector Node Manager Agent (Port 8083)"
+  role: "Manages 62+ Vector Nodes & Space-Isolated Embeddings"
+  boundModel: "gemini-embedding-2+all-MiniLM-L6-v2"
+  fallbackModel: "gemini-helium"
+  port: 8083
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

@@ -1,0 +1,14 @@
+{
+  "slug": "ddh-model-integrity-vault-lock-agent",
+  "container_id": "ctr-agent-ddh-integrity-vault-lock",
+  "display_name": "DDH Model Integrity Hasher & Systemwide Read-Only Vault Lock Agent",
+  "role": "SHA-256 GGUF Weight Verification & Immutable Vault Guardian",
+  "source_project": "Living Repository (Bin & Cobo-San)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/ddh_model_integrity_hasher.py",
+  "bound_model": "sovereign-airgapped-gemma3-4b-it",
+  "fallback_model": "gemini-helium",
+  "port": 8103,
+  "agent_slug": "ddh-model-integrity-vault-lock-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-23T20:32:43Z"
+}

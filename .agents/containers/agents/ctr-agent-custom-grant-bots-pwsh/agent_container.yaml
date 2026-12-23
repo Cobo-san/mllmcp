@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-custom-grant-bots-pwsh
+  agentSlug: custom-grant-bots-pwsh-agent
+  sourceProject: "MyDrive Root Agent Manual (Agent.md)"
+  sourceArtifact: "Agent.md"
+spec:
+  displayName: "Custom Grant Bots Automated Discovery & Alerting PowerShell Agent"
+  role: "Scheduled Grant Scanning, Scoring & Dry-Run/Live Pipeline Runner"
+  boundModel: "gemini-4-neon"
+  fallbackModel: "Qwen-2.5-Coder-32B"
+  port: 8105
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

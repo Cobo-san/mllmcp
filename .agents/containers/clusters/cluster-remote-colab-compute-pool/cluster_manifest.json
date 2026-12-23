@@ -1,0 +1,41 @@
+{
+  "cluster_id": "cluster-remote-colab-compute-pool",
+  "display_name": "Remote Sandbox & Colab GPU Compute Cluster",
+  "topology": "elastic-worker-pool",
+  "coordinator_model_container": "ctr-model-gemini-4-neon",
+  "worker_model_containers": [
+    "ctr-model-gemini-helium",
+    "ctr-model-local-lora-sft"
+  ],
+  "agents_roster": [
+    {
+      "name": "managed-remote-sandbox",
+      "role": "Isolated Linux Sandbox Execution",
+      "model": "antigravity-preview-09-2026"
+    },
+    {
+      "name": "colab-mcp-kernel-runner",
+      "role": "External Hosted Colab MCP execute_code",
+      "model": "gemini-helium"
+    },
+    {
+      "name": "gpu-trainer-worker",
+      "role": "PyTorch & LoRA Fine-Tuning Jobs",
+      "model": "local-lora-sft-adapter"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://colaboratory.googleapis.com/mcp"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "colab_compute_bus",
+  "replicas": 3,
+  "status": "active",
+  "metadata": {
+    "supports_stateful_chaining": "previous_interaction_id"
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

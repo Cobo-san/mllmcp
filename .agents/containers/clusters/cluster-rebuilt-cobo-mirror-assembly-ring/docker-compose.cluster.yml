@@ -1,0 +1,69 @@
+services:
+  master-assembly-orchestrator:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-cobo-mirror-assembly-ring--master-assembly-orchestrator
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-mirror-assembly-ring
+      - AGENT_NAME=master-assembly-orchestrator
+      - AGENT_ROLE=Port 8081 Master Assembly Leader
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_mirror_assembly_bus
+
+  mirror-1-skill-manager:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-cobo-mirror-assembly-ring--mirror-1-skill-manager
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-mirror-assembly-ring
+      - AGENT_NAME=mirror-1-skill-manager
+      - AGENT_ROLE=Port 8082 Skill Registry Mirror
+      - TARGET_MODEL=Codestral-22B-v0.1-Q5_K_M
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_mirror_assembly_bus
+
+  mirror-2-vector-manager:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-rebuilt-cobo-mirror-assembly-ring--mirror-2-vector-manager
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-mirror-assembly-ring
+      - AGENT_NAME=mirror-2-vector-manager
+      - AGENT_ROLE=Port 8083 62-Node Vector Mirror
+      - TARGET_MODEL=all-MiniLM-L6-v2
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_mirror_assembly_bus
+
+  mirror-3-env-manager:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-cobo-mirror-assembly-ring--mirror-3-env-manager
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-mirror-assembly-ring
+      - AGENT_NAME=mirror-3-env-manager
+      - AGENT_ROLE=Port 8084 741-Extension Env Mirror
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_mirror_assembly_bus
+
+  agent-rag-cosine-search:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-cobo-mirror-assembly-ring--agent-rag-cosine-search
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-mirror-assembly-ring
+      - AGENT_NAME=agent-rag-cosine-search
+      - AGENT_ROLE=Port 8085 Cosine MMR Search Engine
+      - TARGET_MODEL=gemini-embedding-2
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_mirror_assembly_bus
+
+networks:
+  cobo_mirror_assembly_bus:
+    driver: bridge

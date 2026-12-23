@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "docs": {
+      "url": "https://gemini-api-docs-mcp.dev"
+    },
+    "colab": {
+      "url": "https://colaboratory.googleapis.com/mcp"
+    }
+  }
+}

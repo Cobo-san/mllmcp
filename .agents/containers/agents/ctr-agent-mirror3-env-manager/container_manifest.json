@@ -1,0 +1,14 @@
+{
+  "slug": "mirror-3-env-manager-agent",
+  "container_id": "ctr-agent-mirror3-env-manager",
+  "display_name": "Cobo-San Mirror 3 Environment & Extensions Manager Agent (Port 8084)",
+  "role": "Manages 741+ Extensions, Plugins & Runtime Dependencies",
+  "source_project": "Living Repository (Cluster Org Chart)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md",
+  "bound_model": "Qwen-2.5-Coder-32B",
+  "fallback_model": "gemini-4-hydrogen",
+  "port": 8084,
+  "agent_slug": "mirror-3-env-manager-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-23T20:32:43Z"
+}

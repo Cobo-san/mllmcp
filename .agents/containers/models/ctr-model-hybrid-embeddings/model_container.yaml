@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-hybrid-embeddings
+  provider: "hybrid-google-genai+sentence-transformers"
+spec:
+  modelId: "gemini-embedding-2+all-MiniLM-L6-v2"
+  displayName: "Dual-Space Semantic Vectorizer Container"
+  modality: "text,image,audio,video,pdf"
+  port: 9105
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "4g"
+  fallbackModelId: "all-MiniLM-L6-v2"

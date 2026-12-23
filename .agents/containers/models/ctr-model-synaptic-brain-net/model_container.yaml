@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-synaptic-brain-net
+  provider: "local-pytorch"
+spec:
+  modelId: "synaptic-self-healing-net-v1"
+  displayName: "PyTorch SynapticSelfHealingNet Neural Brain Container"
+  modality: "vector+metadata_fusion"
+  port: 9107
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "4g"
+  fallbackModelId: "synaptic-self-healing-net-v1"

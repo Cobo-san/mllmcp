@@ -1,0 +1,60 @@
+services:
+  architect-planner:
+    build: ../../models/ctr-model-gemini-4-neon
+    container_name: cluster-antigravity-orchestrator--architect-planner
+    environment:
+      - CLUSTER_ID=cluster-antigravity-orchestrator
+      - AGENT_NAME=architect-planner
+      - AGENT_ROLE=Strategic Decomposition
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+      - "/content/.agents:/workspace/.agents:rw"
+    networks:
+      - synaptic_mesh_net
+
+  code-executor-1:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-antigravity-orchestrator--code-executor-1
+    environment:
+      - CLUSTER_ID=cluster-antigravity-orchestrator
+      - AGENT_NAME=code-executor-1
+      - AGENT_ROLE=Implementation & Tool Calls
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+      - "/content/.agents:/workspace/.agents:rw"
+    networks:
+      - synaptic_mesh_net
+
+  code-executor-2:
+    build: ../../models/ctr-model-gemini-4-hydrogen
+    container_name: cluster-antigravity-orchestrator--code-executor-2
+    environment:
+      - CLUSTER_ID=cluster-antigravity-orchestrator
+      - AGENT_NAME=code-executor-2
+      - AGENT_ROLE=Tests & Verification
+      - TARGET_MODEL=gemini-4-hydrogen
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+      - "/content/.agents:/workspace/.agents:rw"
+    networks:
+      - synaptic_mesh_net
+
+  security-auditor:
+    build: ../../models/ctr-model-gemini-4-carbon
+    container_name: cluster-antigravity-orchestrator--security-auditor
+    environment:
+      - CLUSTER_ID=cluster-antigravity-orchestrator
+      - AGENT_NAME=security-auditor
+      - AGENT_ROLE=Deep Review & Safety Gate
+      - TARGET_MODEL=gemini-4-carbon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+      - "/content/.agents:/workspace/.agents:rw"
+    networks:
+      - synaptic_mesh_net
+
+networks:
+  synaptic_mesh_net:
+    driver: bridge

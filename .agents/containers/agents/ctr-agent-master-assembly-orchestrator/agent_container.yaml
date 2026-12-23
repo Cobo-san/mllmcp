@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-master-assembly-orchestrator
+  agentSlug: master-assembly-orchestrator-agent
+  sourceProject: "Living Repository (Cluster Org Chart)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md"
+spec:
+  displayName: "Cobo-San Master Assembly Orchestrator Agent (Port 8081)"
+  role: "Cluster Leader & Mirror Manager Coordinator"
+  boundModel: "Llama-3.3-70B-Instruct"
+  fallbackModel: "gemini-4-neon"
+  port: 8081
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

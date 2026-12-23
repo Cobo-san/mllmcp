@@ -1,0 +1,20 @@
+{
+  "_updated_at": "2026-12-23T19:41:44Z",
+  "_schema": "synaptic.metadata.v1",
+  "rebuild_summary": {
+    "rebuilt_local_and_project_models": 9,
+    "rebuilt_cross_project_clusters": 6,
+    "total_model_containers_in_db": 17,
+    "total_cluster_containers_in_db": 11,
+    "portal_html_page": "/content/drive/MyDrive/3way matrix/pages/local_and_project_containers_page.html"
+  },
+  "backup_receipt": {
+    "timestamp": "2026-12-23T19:41:42Z",
+    "drive_backup_dir": "/content/drive/MyDrive/3way matrix/agy_backups",
+    "restore_script": "/content/drive/MyDrive/3way matrix/agy_backups/restore_colab_session.sh",
+    "git_repo_dir": "/content/agy_github_backup_repo",
+    "git_head": "839c8b7",
+    "drive_git_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/agy_customizations.bundle",
+    "github_push_status": "committed_locally_and_bundled_to_drive (set GitHub URL + token to push remote)"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_updated_at": "2026-12-23T19:35:51Z",
+  "_schema": "synaptic.metadata.v1",
+  "mem_receipt": {
+    "memory_key": "storage_and_token_minimization_adr",
+    "compact_tokens": 68,
+    "updated_at": "2026-12-23T19:35:30Z"
+  },
+  "pack_demo_savings_pct": 79.88,
+  "backup_receipt": {
+    "timestamp": "2026-12-23T19:35:50Z",
+    "drive_backup_dir": "/content/drive/MyDrive/3way matrix/agy_backups",
+    "restore_script": "/content/drive/MyDrive/3way matrix/agy_backups/restore_colab_session.sh",
+    "git_repo_dir": "/content/agy_github_backup_repo",
+    "git_head": "8fa88e5",
+    "drive_git_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/agy_customizations.bundle",
+    "github_push_status": "committed_locally_and_bundled_to_drive (set GitHub URL + token to push remote)"
+  }
+}

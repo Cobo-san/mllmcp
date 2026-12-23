@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-model-synaptic-brain-net",
+  "model_id": "synaptic-self-healing-net-v1",
+  "display_name": "PyTorch SynapticSelfHealingNet Neural Brain Container",
+  "provider": "local-pytorch",
+  "modality": "vector+metadata_fusion",
+  "context_window": 399,
+  "thinking_levels": [
+    "denoising_autoencoder",
+    "multi_head_critic"
+  ],
+  "base_image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime",
+  "port": 9107,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "4g",
+  "fallback_model_id": "synaptic-self-healing-net-v1",
+  "api_mode": "torch_local_inference_and_online_train",
+  "status": "active",
+  "metadata": {
+    "checkpoint": "/content/drive/MyDrive/3way matrix/neural/self_healing_brain.pt",
+    "heads": [
+      "recon_head",
+      "taxonomy_head",
+      "health_head",
+      "teaching_head"
+    ],
+    "latent_dim": 128
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

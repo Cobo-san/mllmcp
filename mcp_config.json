@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "colab": {
+      "disabled": false,
+      "serverUrl": "https://colaboratory.googleapis.com/mcp"
+    },
+    "geminiDocs": {
+      "disabled": false,
+      "serverUrl": "https://gemini-api-docs-mcp.dev"
+    }
+  }
+}

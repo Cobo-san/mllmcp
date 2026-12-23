@@ -1,0 +1,43 @@
+services:
+  managed-remote-sandbox:
+    build: ../../models/ctr-model-gemini-4-neon
+    container_name: cluster-remote-colab-compute-pool--managed-remote-sandbox
+    environment:
+      - CLUSTER_ID=cluster-remote-colab-compute-pool
+      - AGENT_NAME=managed-remote-sandbox
+      - AGENT_ROLE=Isolated Linux Sandbox Execution
+      - TARGET_MODEL=antigravity-preview-09-2026
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - colab_compute_bus
+
+  colab-mcp-kernel-runner:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-remote-colab-compute-pool--colab-mcp-kernel-runner
+    environment:
+      - CLUSTER_ID=cluster-remote-colab-compute-pool
+      - AGENT_NAME=colab-mcp-kernel-runner
+      - AGENT_ROLE=External Hosted Colab MCP execute_code
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - colab_compute_bus
+
+  gpu-trainer-worker:
+    build: ../../models/ctr-model-local-lora-sft
+    container_name: cluster-remote-colab-compute-pool--gpu-trainer-worker
+    environment:
+      - CLUSTER_ID=cluster-remote-colab-compute-pool
+      - AGENT_NAME=gpu-trainer-worker
+      - AGENT_ROLE=PyTorch & LoRA Fine-Tuning Jobs
+      - TARGET_MODEL=local-lora-sft-adapter
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - colab_compute_bus
+
+networks:
+  colab_compute_bus:
+    driver: bridge

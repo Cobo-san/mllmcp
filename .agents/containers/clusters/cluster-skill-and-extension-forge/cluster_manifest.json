@@ -1,0 +1,49 @@
+{
+  "cluster_id": "cluster-skill-and-extension-forge",
+  "display_name": "Autonomous Skill, Tool & Extension Forge Cluster",
+  "topology": "staged-pipeline",
+  "coordinator_model_container": "ctr-model-gemini-4-neon",
+  "worker_model_containers": [
+    "ctr-model-gemini-helium",
+    "ctr-model-hybrid-embeddings",
+    "ctr-model-synaptic-brain-net"
+  ],
+  "agents_roster": [
+    {
+      "name": "skill-architect",
+      "role": "YAML Frontmatter & Progressive Disclosure Design",
+      "model": "gemini-4-neon"
+    },
+    {
+      "name": "tool-scripter",
+      "role": "Executable Scripts & JSON Function Schemas",
+      "model": "gemini-helium"
+    },
+    {
+      "name": "plugin-validator",
+      "role": "agy plugin validate & Hook Root Verification",
+      "model": "gemini-helium"
+    },
+    {
+      "name": "matrix-registrar",
+      "role": "SQLite + Parquet + Vector Persistence",
+      "model": "synaptic-self-healing-net-v1"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://gemini-api-docs-mcp.dev"
+  ],
+  "mounted_volumes": [
+    "/content/.agents:/workspace/.agents:rw",
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "synaptic_mesh_net",
+  "replicas": 4,
+  "status": "active",
+  "metadata": {
+    "validates_with": "agy plugin validate",
+    "auto_embeds_on_create": true
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

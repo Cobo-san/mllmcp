@@ -1,0 +1,14 @@
+{
+  "slug": "mirror-2-vector-manager-agent",
+  "container_id": "ctr-agent-mirror2-vector-manager",
+  "display_name": "Cobo-San Mirror 2 Vector Node Manager Agent (Port 8083)",
+  "role": "Manages 62+ Vector Nodes & Space-Isolated Embeddings",
+  "source_project": "Living Repository (Cluster Org Chart)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md",
+  "bound_model": "gemini-embedding-2+all-MiniLM-L6-v2",
+  "fallback_model": "gemini-helium",
+  "port": 8083,
+  "agent_slug": "mirror-2-vector-manager-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-23T20:32:43Z"
+}

@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-consensus-verification-loop
+  agentSlug: consensus-verification-loop-agent
+  sourceProject: "Living Repository (Cobo-San)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/consensus_verification_loop_agent.py"
+spec:
+  displayName: "Cobo-San Consensus Verification Loop Agent"
+  role: "Multi-Model Quorum & Hallucination Consensus Verifier"
+  boundModel: "DeepSeek-R1-70B-Security-Engine"
+  fallbackModel: "gemini-4-carbon"
+  port: 8101
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

@@ -1,0 +1,50 @@
+{
+  "cluster_id": "cluster-antigravity-orchestrator",
+  "display_name": "Antigravity Planner-Executor-Verifier Cluster",
+  "topology": "hierarchical-planner-fanout",
+  "coordinator_model_container": "ctr-model-gemini-4-neon",
+  "worker_model_containers": [
+    "ctr-model-gemini-helium",
+    "ctr-model-gemini-4-hydrogen",
+    "ctr-model-gemini-4-carbon"
+  ],
+  "agents_roster": [
+    {
+      "name": "architect-planner",
+      "role": "Strategic Decomposition",
+      "model": "gemini-4-neon"
+    },
+    {
+      "name": "code-executor-1",
+      "role": "Implementation & Tool Calls",
+      "model": "gemini-helium"
+    },
+    {
+      "name": "code-executor-2",
+      "role": "Tests & Verification",
+      "model": "gemini-4-hydrogen"
+    },
+    {
+      "name": "security-auditor",
+      "role": "Deep Review & Safety Gate",
+      "model": "gemini-4-carbon"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://gemini-api-docs-mcp.dev",
+    "https://colaboratory.googleapis.com/mcp"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw",
+    "/content/.agents:/workspace/.agents:rw"
+  ],
+  "network_bus": "synaptic_mesh_net",
+  "replicas": 4,
+  "status": "active",
+  "metadata": {
+    "auto_compaction_tokens": 135000,
+    "state_persistence": "matrix_metadata.sqlite"
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

@@ -1,0 +1,48 @@
+name: Validate YAMLs & Build Synaptic Container Fleet
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      push_ghcr:
+        description: "Push built container images to GHCR"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose & Catalog YAMLs
+        run: |
+          python3 -c "import yaml, json; yaml.safe_load(open('containers-catalog.yaml')); yaml.safe_load(open('docker-compose.yml')); list(yaml.safe_load_all(open('k8s/synaptic-containers-fleet.yaml'))); json.load(open('.devcontainer/devcontainer.json')); json.load(open('.devcontainer/codespaces_metadata.json')); print('All YAML & Codespaces JSON manifests valid!')"
+          docker compose -f docker-compose.yml --profile all config -q
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' || inputs.push_ghcr == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build All Model & Agent Containers
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: |
+          chmod +x scripts/build_all_containers.sh
+          if [[ "${{ github.event_name }}" == "push" || "${{ inputs.push_ghcr }}" == "true" ]]; then
+            ./scripts/build_all_containers.sh --push
+          else
+            ./scripts/build_all_containers.sh
+          fi

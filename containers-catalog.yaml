@@ -1,0 +1,330 @@
+# Master Synaptic 3-Way Matrix Container Fleet Catalog (YAML)
+generatedAt: "2026-12-23T20:32:46Z"
+summary:
+  totalModelContainers: 21
+  totalStandaloneAgentContainers: 12
+  totalMultiAgentClusterStacks: 13
+modelContainers:
+  - containerId: ctr-local-intel-onemkl-hyper-router
+    modelId: "intel-onemkl-hyper-kernel-router"
+    displayName: "Cobo-San Intel oneMKL Hyper-Kernel Tensor Router Container"
+    provider: "local-intel-onemkl"
+    port: 8089
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-intel-onemkl-hyper-router
+  - containerId: ctr-local-qenta-llama33-70b
+    modelId: "Llama-3.3-70B-Instruct"
+    displayName: "QENTA Executive Director \u2014 Llama 3.3 70B Local/GGUF Container"
+    provider: "local-llama-cpp-vllm"
+    port: 8090
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-qenta-llama33-70b
+  - containerId: ctr-local-qenta-qwen25-coder-32b
+    modelId: "Qwen-2.5-Coder-32B"
+    displayName: "QENTA Code SDK Manager \u2014 Qwen 2.5 Coder 32B Local Container"
+    provider: "local-llama-cpp-vllm"
+    port: 8091
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-qenta-qwen25-coder-32b
+  - containerId: ctr-local-qenta-deepseek-r1-70b
+    modelId: "DeepSeek-R1-70B-Security-Engine"
+    displayName: "QENTA Cybersecurity Director \u2014 DeepSeek-R1 70B Local Container"
+    provider: "local-llama-cpp-vllm"
+    port: 8092
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-qenta-deepseek-r1-70b
+  - containerId: ctr-local-uao-codestral-22b
+    modelId: "Codestral-22B-v0.1-Q5_K_M"
+    displayName: "UAO Quad-Router #4 \u2014 Codestral 22B Fast Subagent GGUF Container"
+    provider: "local-llama-cpp-vllm"
+    port: 8093
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-uao-codestral-22b
+  - containerId: ctr-local-qenta-whisper-piper
+    modelId: "Whisper.cpp+Piper-TTS"
+    displayName: "QENTA Voice Dialogue \u2014 Whisper.cpp STT + Piper TTS Local Container"
+    provider: "local-whisper-piper"
+    port: 8094
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-qenta-whisper-piper
+  - containerId: ctr-local-qwen25-coder-7b-edge
+    modelId: "Qwen2.5-Coder-7B-Instruct"
+    displayName: "Edge Subagent \u2014 Qwen 2.5 Coder 7B Instruct Low-Latency Container"
+    provider: "local-llama-cpp-vllm"
+    port: 8095
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-qwen25-coder-7b-edge
+  - containerId: ctr-local-qenta-llava-qwen2vl
+    modelId: "LLaVA-v1.6+Qwen2-VL"
+    displayName: "QENTA Vision Terminal \u2014 LLaVA 1.6 / Qwen2-VL Local Container"
+    provider: "local-vlm"
+    port: 8096
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-qenta-llava-qwen2vl
+  - containerId: ctr-local-qenta-flux-musicgen
+    modelId: "FLUX.1-schnell+Meta-MusicGen"
+    displayName: "QENTA Media Studio \u2014 FLUX.1-schnell + MusicGen Local Container"
+    provider: "local-diffusers-audiocraft"
+    port: 8097
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-qenta-flux-musicgen
+  - containerId: ctr-local-gemma4-31b-sovereign
+    modelId: "gemma-4-31b-it+gemma-4-26b-a4b-it"
+    displayName: "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container"
+    provider: "local-airgapped-gguf"
+    port: 8098
+    gpuRequired: True
+    path: .agents/containers/models/ctr-local-gemma4-31b-sovereign
+  - containerId: ctr-local-living-avx2-simd
+    modelId: "avx2-native-simd-cpu-engine"
+    displayName: "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container"
+    provider: "local-cmake-avx2"
+    port: 8098
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-living-avx2-simd
+  - containerId: ctr-local-sovereign-kernel-llm
+    modelId: "sovereign-airgapped-gemma3-4b-it"
+    displayName: "Sovereign Air-Gapped Kernel \u2014 Local Gemma 3 4B Instruct Container"
+    provider: "local-airgapped-gguf"
+    port: 8099
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-sovereign-kernel-llm
+  - containerId: ctr-ext-microsoft-foundry-gateway
+    modelId: "foundry-multi-model-catalog-bridge"
+    displayName: "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container"
+    provider: "cross-project-foundry"
+    port: 8100
+    gpuRequired: False
+    path: .agents/containers/models/ctr-ext-microsoft-foundry-gateway
+  - containerId: ctr-model-gemini-4-carbon
+    modelId: "gemini-4-carbon"
+    displayName: "Gemini 4 Carbon Frontier Reasoning Container"
+    provider: "google-genai"
+    port: 9101
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-gemini-4-carbon
+  - containerId: ctr-model-gemini-4-neon
+    modelId: "gemini-4-neon"
+    displayName: "Gemini 4 Neon Flagship Fast-Reasoning Container"
+    provider: "google-genai"
+    port: 9102
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-gemini-4-neon
+  - containerId: ctr-model-gemini-helium
+    modelId: "gemini-helium"
+    displayName: "Gemini Helium High-Velocity Subagent Container"
+    provider: "google-genai"
+    port: 9103
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-gemini-helium
+  - containerId: ctr-model-gemini-4-hydrogen
+    modelId: "gemini-4-hydrogen"
+    displayName: "Gemini 4 Hydrogen Universal Executor Container"
+    provider: "google-genai"
+    port: 9104
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-gemini-4-hydrogen
+  - containerId: ctr-model-hybrid-embeddings
+    modelId: "gemini-embedding-2+all-MiniLM-L6-v2"
+    displayName: "Dual-Space Semantic Vectorizer Container"
+    provider: "hybrid-google-genai+sentence-transformers"
+    port: 9105
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-hybrid-embeddings
+  - containerId: ctr-model-gemini-live-omni
+    modelId: "gemini-live-1+gemini-omni-flash"
+    displayName: "Multimodal Live Duplex & Omni Media Container"
+    provider: "google-genai"
+    port: 9106
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-gemini-live-omni
+  - containerId: ctr-model-synaptic-brain-net
+    modelId: "synaptic-self-healing-net-v1"
+    displayName: "PyTorch SynapticSelfHealingNet Neural Brain Container"
+    provider: "local-pytorch"
+    port: 9107
+    gpuRequired: False
+    path: .agents/containers/models/ctr-model-synaptic-brain-net
+  - containerId: ctr-model-local-lora-sft
+    modelId: "local-lora-sft-adapter"
+    displayName: "Air-Gapped Local GPU LoRA SFT & Inference Container"
+    provider: "local-transformers-peft"
+    port: 9108
+    gpuRequired: True
+    path: .agents/containers/models/ctr-model-local-lora-sft
+agentContainers:
+  - containerId: ctr-agent-dynamic-quad-model-router
+    agentSlug: dynamic-quad-model-router-agent
+    displayName: "UAO Dynamic Quad-Model Classifier & Prompt Router Agent"
+    role: "Routes Tasks Across Ports 8090-8093 (Llama-70B, Qwen-32B, DeepSeek-70B, Codestral-22B)"
+    boundModel: "intel-onemkl-hyper-kernel-router"
+    sourceProject: "Living Repository (UAO Router)"
+    port: 8080
+    path: .agents/containers/agents/ctr-agent-dynamic-quad-model-router
+  - containerId: ctr-agent-master-assembly-orchestrator
+    agentSlug: master-assembly-orchestrator-agent
+    displayName: "Cobo-San Master Assembly Orchestrator Agent (Port 8081)"
+    role: "Cluster Leader & Mirror Manager Coordinator"
+    boundModel: "Llama-3.3-70B-Instruct"
+    sourceProject: "Living Repository (Cluster Org Chart)"
+    port: 8081
+    path: .agents/containers/agents/ctr-agent-master-assembly-orchestrator
+  - containerId: ctr-agent-mirror1-skill-manager
+    agentSlug: mirror-1-skill-manager-agent
+    displayName: "Cobo-San Mirror 1 Skill Manager Agent (Port 8082)"
+    role: "Manages & Synchronizes 63+ Antigravity/Gemini Skills"
+    boundModel: "Codestral-22B-v0.1-Q5_K_M"
+    sourceProject: "Living Repository (Cluster Org Chart)"
+    port: 8082
+    path: .agents/containers/agents/ctr-agent-mirror1-skill-manager
+  - containerId: ctr-agent-mirror2-vector-manager
+    agentSlug: mirror-2-vector-manager-agent
+    displayName: "Cobo-San Mirror 2 Vector Node Manager Agent (Port 8083)"
+    role: "Manages 62+ Vector Nodes & Space-Isolated Embeddings"
+    boundModel: "gemini-embedding-2+all-MiniLM-L6-v2"
+    sourceProject: "Living Repository (Cluster Org Chart)"
+    port: 8083
+    path: .agents/containers/agents/ctr-agent-mirror2-vector-manager
+  - containerId: ctr-agent-mirror3-env-manager
+    agentSlug: mirror-3-env-manager-agent
+    displayName: "Cobo-San Mirror 3 Environment & Extensions Manager Agent (Port 8084)"
+    role: "Manages 741+ Extensions, Plugins & Runtime Dependencies"
+    boundModel: "Qwen-2.5-Coder-32B"
+    sourceProject: "Living Repository (Cluster Org Chart)"
+    port: 8084
+    path: .agents/containers/agents/ctr-agent-mirror3-env-manager
+  - containerId: ctr-agent-rag-cosine-search
+    agentSlug: agent-rag-cosine-search-agent
+    displayName: "Cobo-San Agent RAG Cosine Vector Search Engine (Port 8085)"
+    role: "3-Plane DuckDB + Cosine MMR Low-Token Context Retriever"
+    boundModel: "gemini-embedding-2+all-MiniLM-L6-v2"
+    sourceProject: "Living Repository (Cluster Org Chart)"
+    port: 8085
+    path: .agents/containers/agents/ctr-agent-rag-cosine-search
+  - containerId: ctr-agent-synaptic-architect
+    agentSlug: synaptic-architect-agent
+    displayName: "Synaptic 3-Way Matrix Architect & Self-Healing Coordinator Agent"
+    role: "Workspace Customization Architect, 3-Plane Search & Repair Planner"
+    boundModel: "gemini-4-carbon"
+    sourceProject: "Synaptic 3-Way Matrix Core"
+    port: 8100
+    path: .agents/containers/agents/ctr-agent-synaptic-architect
+  - containerId: ctr-agent-consensus-verification-loop
+    agentSlug: consensus-verification-loop-agent
+    displayName: "Cobo-San Consensus Verification Loop Agent"
+    role: "Multi-Model Quorum & Hallucination Consensus Verifier"
+    boundModel: "DeepSeek-R1-70B-Security-Engine"
+    sourceProject: "Living Repository (Cobo-San)"
+    port: 8101
+    path: .agents/containers/agents/ctr-agent-consensus-verification-loop
+  - containerId: ctr-agent-qenta-captain-23qubit
+    agentSlug: qenta-captain-23qubit-agent
+    displayName: "QENTA-PRIME Captain Agent (23-Qubit Ring-Buffer Itinerant AI)"
+    role: "17-Tier Itinerant Drift & 23-Qubit Superposition Loop Navigator"
+    boundModel: "Llama-3.3-70B-Instruct"
+    sourceProject: "QENTA-PRIME Project Sources"
+    port: 8102
+    path: .agents/containers/agents/ctr-agent-qenta-captain-23qubit
+  - containerId: ctr-agent-ddh-integrity-vault-lock
+    agentSlug: ddh-model-integrity-vault-lock-agent
+    displayName: "DDH Model Integrity Hasher & Systemwide Read-Only Vault Lock Agent"
+    role: "SHA-256 GGUF Weight Verification & Immutable Vault Guardian"
+    boundModel: "sovereign-airgapped-gemma3-4b-it"
+    sourceProject: "Living Repository (Bin & Cobo-San)"
+    port: 8103
+    path: .agents/containers/agents/ctr-agent-ddh-integrity-vault-lock
+  - containerId: ctr-agent-embedded-tracer-telemetry
+    agentSlug: embedded-tracer-telemetry-agent
+    displayName: "Antigravity Core Embedded Tracer & Execution Telemetry Agent"
+    role: "Span Tracing, Runtime Diagnostics & Anomaly Telemetry Emitter"
+    boundModel: "synaptic-self-healing-net-v1"
+    sourceProject: "Anaconda Google Project (.antigravity-core)"
+    port: 8104
+    path: .agents/containers/agents/ctr-agent-embedded-tracer-telemetry
+  - containerId: ctr-agent-custom-grant-bots-pwsh
+    agentSlug: custom-grant-bots-pwsh-agent
+    displayName: "Custom Grant Bots Automated Discovery & Alerting PowerShell Agent"
+    role: "Scheduled Grant Scanning, Scoring & Dry-Run/Live Pipeline Runner"
+    boundModel: "gemini-4-neon"
+    sourceProject: "MyDrive Root Agent Manual (Agent.md)"
+    port: 8105
+    path: .agents/containers/agents/ctr-agent-custom-grant-bots-pwsh
+clusterStacks:
+  - clusterId: cluster-antigravity-orchestrator
+    displayName: "Antigravity Planner-Executor-Verifier Cluster"
+    topology: "hierarchical-planner-fanout"
+    coordinatorContainer: ctr-model-gemini-4-neon
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-antigravity-orchestrator/docker-compose.cluster.yml
+  - clusterId: cluster-qenta-multimodal-directors
+    displayName: "QENTA Synaptic Multimodal Director & Managers Cluster"
+    topology: "dual-bus-multiplexed-directors"
+    coordinatorContainer: ctr-model-gemini-4-carbon
+    replicas: 5
+    composePath: .agents/containers/clusters/cluster-qenta-multimodal-directors/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-cobo-7microservice-golden-stack
+    displayName: "Cobo Golden System 7-Microservice Stack (Cockpit HUD + 13-Kernel MCP + Alma/Ubuntu/FreeBSD)"
+    topology: "decoupled-7-microservice-mesh"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 7
+    composePath: .agents/containers/clusters/cluster-rebuilt-cobo-7microservice-golden-stack/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-cobo-mirror-assembly-ring
+    displayName: "Cobo-San Master Assembly & Tri-Mirror Managers Cluster (Ports 8081-8085)"
+    topology: "leader-tri-mirror-rag-ring"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 5
+    composePath: .agents/containers/clusters/cluster-rebuilt-cobo-mirror-assembly-ring/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-hyperv-architect
+    displayName: "Hyper-V Architect & PowerShell Conductor Containerized Cluster"
+    topology: "conductor-worker-pipeline"
+    coordinatorContainer: ctr-local-qenta-qwen25-coder-32b
+    replicas: 2
+    composePath: .agents/containers/clusters/cluster-rebuilt-hyperv-architect/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-living-repo-avx2-cobo
+    displayName: "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster"
+    topology: "local-simd-worker-ring"
+    coordinatorContainer: ctr-local-living-avx2-simd
+    replicas: 3
+    composePath: .agents/containers/clusters/cluster-rebuilt-living-repo-avx2-cobo/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-microsoft-foundry-mesh
+    displayName: "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster"
+    topology: "federated-gateway-cluster"
+    coordinatorContainer: ctr-ext-microsoft-foundry-gateway
+    replicas: 2
+    composePath: .agents/containers/clusters/cluster-rebuilt-microsoft-foundry-mesh/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-qenta-v17-quantum-mesh
+    displayName: "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster"
+    topology: "dual-bus-multiplexed-mesh"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 6
+    composePath: .agents/containers/clusters/cluster-rebuilt-qenta-v17-quantum-mesh/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-sovereign-alma-freebsd
+    displayName: "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster"
+    topology: "multi-os-container-fleet"
+    coordinatorContainer: ctr-local-sovereign-kernel-llm
+    replicas: 3
+    composePath: .agents/containers/clusters/cluster-rebuilt-sovereign-alma-freebsd/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-uao-airgapped-vectors
+    displayName: "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster"
+    topology: "airgapped-prospective-stream"
+    coordinatorContainer: ctr-local-sovereign-kernel-llm
+    replicas: 2
+    composePath: .agents/containers/clusters/cluster-rebuilt-uao-airgapped-vectors/docker-compose.cluster.yml
+  - clusterId: cluster-remote-colab-compute-pool
+    displayName: "Remote Sandbox & Colab GPU Compute Cluster"
+    topology: "elastic-worker-pool"
+    coordinatorContainer: ctr-model-gemini-4-neon
+    replicas: 3
+    composePath: .agents/containers/clusters/cluster-remote-colab-compute-pool/docker-compose.cluster.yml
+  - clusterId: cluster-skill-and-extension-forge
+    displayName: "Autonomous Skill, Tool & Extension Forge Cluster"
+    topology: "staged-pipeline"
+    coordinatorContainer: ctr-model-gemini-4-neon
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-skill-and-extension-forge/docker-compose.cluster.yml
+  - clusterId: cluster-synaptic-3way-self-healing
+    displayName: "3-Way Matrix ETL, Self-Healing & Teaching Cluster"
+    topology: "closed-loop-ring"
+    coordinatorContainer: ctr-model-synaptic-brain-net
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-synaptic-3way-self-healing/docker-compose.cluster.yml

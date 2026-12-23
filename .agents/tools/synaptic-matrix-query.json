@@ -1,0 +1,24 @@
+{
+  "name": "synaptic_matrix_query",
+  "description": "Search the 3-Way Parallel Matrix (Vectors + DuckDB Metadata + Raw Blobs) and optionally record teaching reward feedback.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Semantic search query"
+      },
+      "category_filter": {
+        "type": "string",
+        "description": "Optional domain filter across the 9 categories"
+      },
+      "top_k": {
+        "type": "integer",
+        "description": "Number of results (default 5)"
+      }
+    },
+    "required": [
+      "query"
+    ]
+  }
+}

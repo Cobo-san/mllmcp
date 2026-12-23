@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-model-hybrid-embeddings",
+  "model_id": "gemini-embedding-2+all-MiniLM-L6-v2",
+  "display_name": "Dual-Space Semantic Vectorizer Container",
+  "provider": "hybrid-google-genai+sentence-transformers",
+  "modality": "text,image,audio,video,pdf",
+  "context_window": 8192,
+  "thinking_levels": [],
+  "base_image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime",
+  "port": 9105,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "4g",
+  "fallback_model_id": "all-MiniLM-L6-v2",
+  "api_mode": "models.embed_content+local_encode",
+  "status": "active",
+  "metadata": {
+    "spaces": [
+      "local_minilm_l6_v2_384d",
+      "gemini_embedding_2_768d"
+    ],
+    "mrl_dimensions": [
+      384,
+      768,
+      1536,
+      3072
+    ],
+    "space_isolation_enforced": true
+  },
+  "created_at": "2026-12-23T20:32:41Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

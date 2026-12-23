@@ -1,0 +1,56 @@
+services:
+  vault-extractor:
+    build: ../../models/ctr-model-synaptic-brain-net
+    container_name: cluster-synaptic-3way-self-healing--vault-extractor
+    environment:
+      - CLUSTER_ID=cluster-synaptic-3way-self-healing
+      - AGENT_NAME=vault-extractor
+      - AGENT_ROLE=Incremental SHA-256 Drive Ingestion
+      - TARGET_MODEL=local-etl
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  parallel-vectorizer:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-synaptic-3way-self-healing--parallel-vectorizer
+    environment:
+      - CLUSTER_ID=cluster-synaptic-3way-self-healing
+      - AGENT_NAME=parallel-vectorizer
+      - AGENT_ROLE=Space-Isolated L2 Embedding Sync
+      - TARGET_MODEL=all-MiniLM-L6-v2
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  neural-healer:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-synaptic-3way-self-healing--neural-healer
+    environment:
+      - CLUSTER_ID=cluster-synaptic-3way-self-healing
+      - AGENT_NAME=neural-healer
+      - AGENT_ROLE=Denoising Anomaly & Taxonomy Repair
+      - TARGET_MODEL=synaptic-self-healing-net-v1
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  curriculum-teacher:
+    build: ../../models/ctr-model-local-lora-sft
+    container_name: cluster-synaptic-3way-self-healing--curriculum-teacher
+    environment:
+      - CLUSTER_ID=cluster-synaptic-3way-self-healing
+      - AGENT_NAME=curriculum-teacher
+      - AGENT_ROLE=Syllabus Gap Drill & SFT Dataset Builder
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+networks:
+  synaptic_mesh_net:
+    driver: bridge

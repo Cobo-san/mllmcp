@@ -1,0 +1,100 @@
+{
+  "_updated_at": "2026-12-23T19:21:02Z",
+  "total_memories": 1,
+  "memories": {
+    "architecture-and-3way-matrix-memory": {
+      "memory_id": "architecture-and-3way-matrix-memory",
+      "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
+      "updated_at": "2026-12-23T19:35:07Z",
+      "tags": [
+        "architecture",
+        "3way-matrix",
+        "token-minimization",
+        "duckdb",
+        "sqlite"
+      ],
+      "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
+      "sha256": "3c8e2c03efca25f665fa5df8b82d5e07f4cec14edcb7365486d061660fe02c0b",
+      "bytes": 1127
+    },
+    "session-rebuild-and-container-fleet-memory": {
+      "memory_id": "session-rebuild-and-container-fleet-memory",
+      "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
+      "updated_at": "2026-12-23T19:35:07Z",
+      "tags": [
+        "rebuild",
+        "drive-mount",
+        "containers",
+        "sqlite-wal",
+        "dat-ledger"
+      ],
+      "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
+      "sha256": "bc53478b49eeb600cd35e971b2d1ff035bb5a3e82a561374ed8c15ec5fbe69a7",
+      "bytes": 1106
+    },
+    "latest-notebook-checkpoint-memory": {
+      "memory_id": "latest-notebook-checkpoint-memory",
+      "title": "Latest Notebook Rebuild & Persistence Checkpoint",
+      "updated_at": "2026-12-23T20:29:08Z",
+      "tags": [
+        "checkpoint",
+        "dat-ledger",
+        "memory",
+        "metadata"
+      ],
+      "local_path": "/content/memory/latest-notebook-checkpoint-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/latest-notebook-checkpoint-memory.md",
+      "sha256": "906881ba9606fa01eef6792289a43aa4ff5349c5d223acad1a88f9dda6df56b9",
+      "bytes": 488
+    },
+    "storage-and-token-minimization-adr": {
+      "memory_id": "storage-and-token-minimization-adr",
+      "title": "Token-Minimized Storage & Dual Ephemeral-Colab Backup ADR",
+      "updated_at": "2026-12-23T19:35:49Z",
+      "tags": [
+        "adr",
+        "token-minimization",
+        "drive-backup",
+        "git-bundle"
+      ],
+      "local_path": "/content/memory/storage-and-token-minimization-adr.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/storage-and-token-minimization-adr.md",
+      "sha256": "a2dce349d07b075ece6635f50105e981c9ee69250cce321ee3abe5e5a5715442",
+      "bytes": 482
+    },
+    "cross-project-container-rebuild-memory": {
+      "memory_id": "cross-project-container-rebuild-memory",
+      "title": "Page 2 Cross-Project Local Models & Cluster Containers Rebuild State",
+      "updated_at": "2026-12-23T19:41:44Z",
+      "tags": [
+        "page2",
+        "local-models",
+        "clusters",
+        "containers",
+        "rebuild"
+      ],
+      "local_path": "/content/memory/cross-project-container-rebuild-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/cross-project-container-rebuild-memory.md",
+      "sha256": "75c4375d0c40806308e50c86ce85171311e3107dad6a8946f3d5c45d2150e19a",
+      "bytes": 638
+    },
+    "complete-drive-containers-and-codespaces-memory": {
+      "memory_id": "complete-drive-containers-and-codespaces-memory",
+      "title": "Complete Drive Models, Agents & Clusters Container Fleet + GitHub Codespaces Stack",
+      "updated_at": "2026-12-23T19:52:57Z",
+      "tags": [
+        "containers",
+        "docker-compose",
+        "kubernetes",
+        "codespaces",
+        "github"
+      ],
+      "local_path": "/content/memory/complete-drive-containers-and-codespaces-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/complete-drive-containers-and-codespaces-memory.md",
+      "sha256": "b811f5df80c881ef56fa5f8488a155a2619e57d29d9a53e5b7b91429146ea24e",
+      "bytes": 813
+    }
+  }
+}

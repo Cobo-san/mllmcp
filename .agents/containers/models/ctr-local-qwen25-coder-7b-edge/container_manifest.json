@@ -1,0 +1,31 @@
+{
+  "container_id": "ctr-local-qwen25-coder-7b-edge",
+  "source_project": "Living Repository & Edge Subagent Pool",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/dynamic_multi_model_router.py",
+  "model_id": "Qwen2.5-Coder-7B-Instruct",
+  "display_name": "Edge Subagent — Qwen 2.5 Coder 7B Instruct Low-Latency Container",
+  "provider": "local-llama-cpp-vllm",
+  "runtime_stack": "llama.cpp / vLLM Lightweight Edge Coding Worker",
+  "modality": "code,text",
+  "context_window": 131072,
+  "base_image": "ghcr.io/ggerganov/llama.cpp:server",
+  "port": 8095,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "8g",
+  "quantization": "Q5_K_M",
+  "fallback_model_id": "gemini-4-hydrogen",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Living Repository & Edge Subagent Pool",
+    "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/dynamic_multi_model_router.py",
+    "runtime_stack": "llama.cpp / vLLM Lightweight Edge Coding Worker",
+    "quantization": "Q5_K_M"
+  },
+  "created_at": "2026-12-23T20:32:43Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

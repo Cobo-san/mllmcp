@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-gemini-live-omni
+  provider: "google-genai"
+spec:
+  modelId: "gemini-live-1+gemini-omni-flash"
+  displayName: "Multimodal Live Duplex & Omni Media Container"
+  modality: "realtime_audio,realtime_video,tts,music,image_gen"
+  port: 9106
+  gpuRequired: False
+  cpuLimit: "2.0"
+  memoryLimit: "4g"
+  fallbackModelId: "gemini-helium"

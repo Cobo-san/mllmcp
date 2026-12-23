@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-gemini-4-carbon
+  provider: "google-genai"
+spec:
+  modelId: "gemini-4-carbon"
+  displayName: "Gemini 4 Carbon Frontier Reasoning Container"
+  modality: "text,code,image,audio,video,pdf"
+  port: 9101
+  gpuRequired: False
+  cpuLimit: "2.0"
+  memoryLimit: "2g"
+  fallbackModelId: "gemini-4-neon"

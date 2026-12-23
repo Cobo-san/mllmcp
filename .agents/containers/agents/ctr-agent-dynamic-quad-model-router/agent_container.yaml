@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-dynamic-quad-model-router
+  agentSlug: dynamic-quad-model-router-agent
+  sourceProject: "Living Repository (UAO Router)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/bin/dynamic_multi_model_router(1).py"
+spec:
+  displayName: "UAO Dynamic Quad-Model Classifier & Prompt Router Agent"
+  role: "Routes Tasks Across Ports 8090-8093 (Llama-70B, Qwen-32B, DeepSeek-70B, Codestral-22B)"
+  boundModel: "intel-onemkl-hyper-kernel-router"
+  fallbackModel: "gemini-helium"
+  port: 8080
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

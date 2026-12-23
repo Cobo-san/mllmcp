@@ -1,0 +1,52 @@
+{
+  "cluster_id": "cluster-rebuilt-cobo-mirror-assembly-ring",
+  "source_project": "Living Repository (Cluster Agent Org Chart)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md",
+  "display_name": "Cobo-San Master Assembly & Tri-Mirror Managers Cluster (Ports 8081-8085)",
+  "topology": "leader-tri-mirror-rag-ring",
+  "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+  "worker_model_containers": [
+    "ctr-local-uao-codestral-22b",
+    "ctr-model-hybrid-embeddings",
+    "ctr-local-qenta-qwen25-coder-32b"
+  ],
+  "agents_roster": [
+    {
+      "name": "master-assembly-orchestrator",
+      "role": "Port 8081 Master Assembly Leader",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "mirror-1-skill-manager",
+      "role": "Port 8082 Skill Registry Mirror",
+      "model": "Codestral-22B-v0.1-Q5_K_M"
+    },
+    {
+      "name": "mirror-2-vector-manager",
+      "role": "Port 8083 62-Node Vector Mirror",
+      "model": "all-MiniLM-L6-v2"
+    },
+    {
+      "name": "mirror-3-env-manager",
+      "role": "Port 8084 741-Extension Env Mirror",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "agent-rag-cosine-search",
+      "role": "Port 8085 Cosine MMR Search Engine",
+      "model": "gemini-embedding-2"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8081/mcp",
+    "http://localhost:8085/rag"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:rw"
+  ],
+  "network_bus": "cobo_mirror_assembly_bus",
+  "replicas": 5,
+  "status": "rebuilt_ready",
+  "created_at": "2026-12-23T20:32:46Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

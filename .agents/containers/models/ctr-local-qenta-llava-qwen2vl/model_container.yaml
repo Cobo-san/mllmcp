@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qenta-llava-qwen2vl
+  provider: "local-vlm"
+spec:
+  modelId: "LLaVA-v1.6+Qwen2-VL"
+  displayName: "QENTA Vision Terminal \u2014 LLaVA 1.6 / Qwen2-VL Local Container"
+  modality: "image,video_frames,text"
+  port: 8096
+  gpuRequired: True
+  cpuLimit: "4.0"
+  memoryLimit: "16g"
+  fallbackModelId: "gemini-4-neon"

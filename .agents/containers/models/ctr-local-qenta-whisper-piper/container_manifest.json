@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-local-qenta-whisper-piper",
+  "source_project": "QENTA-PRIME Project Sources",
+  "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+  "model_id": "Whisper.cpp+Piper-TTS",
+  "display_name": "QENTA Voice Dialogue — Whisper.cpp STT + Piper TTS Local Container",
+  "provider": "local-whisper-piper",
+  "runtime_stack": "C++ Whisper.cpp + ONNX Piper Neural TTS",
+  "modality": "audio_stt,audio_tts",
+  "context_window": 16384,
+  "base_image": "ubuntu:24.04",
+  "port": 8094,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "4g",
+  "quantization": "INT8_ONNX",
+  "fallback_model_id": "gemini-live-1",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "QENTA-PRIME Project Sources",
+    "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+    "runtime_stack": "C++ Whisper.cpp + ONNX Piper Neural TTS",
+    "quantization": "INT8_ONNX",
+    "zero_api_tokens": true
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

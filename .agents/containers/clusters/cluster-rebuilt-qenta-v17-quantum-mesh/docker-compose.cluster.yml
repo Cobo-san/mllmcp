@@ -1,0 +1,69 @@
+services:
+  qenta-exec-director:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-qenta-v17-quantum-mesh--qenta-exec-director
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-qenta-v17-quantum-mesh
+      - AGENT_NAME=qenta-exec-director
+      - AGENT_ROLE=Port 8090 Executive Arbitration
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - qenta_synaptic_dual_bus
+
+  qenta-code-sdk-adk:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-qenta-v17-quantum-mesh--qenta-code-sdk-adk
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-qenta-v17-quantum-mesh
+      - AGENT_NAME=qenta-code-sdk-adk
+      - AGENT_ROLE=Port 8091 Code & SDK Synthesis
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - qenta_synaptic_dual_bus
+
+  qenta-cyber-sec:
+    build: ../../models/ctr-local-qenta-deepseek-r1-70b
+    container_name: cluster-rebuilt-qenta-v17-quantum-mesh--qenta-cyber-sec
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-qenta-v17-quantum-mesh
+      - AGENT_NAME=qenta-cyber-sec
+      - AGENT_ROLE=Port 8092 Security Governance
+      - TARGET_MODEL=DeepSeek-R1-70B-Security-Engine
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - qenta_synaptic_dual_bus
+
+  qenta-voice-vision:
+    build: ../../models/ctr-local-qenta-whisper-piper
+    container_name: cluster-rebuilt-qenta-v17-quantum-mesh--qenta-voice-vision
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-qenta-v17-quantum-mesh
+      - AGENT_NAME=qenta-voice-vision
+      - AGENT_ROLE=Ports 8094/8096 Audio & Vision
+      - TARGET_MODEL=LLaVA-v1.6+Qwen2-VL
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - qenta_synaptic_dual_bus
+
+  qenta-dual-bus-router:
+    build: ../../models/ctr-local-qenta-llava-qwen2vl
+    container_name: cluster-rebuilt-qenta-v17-quantum-mesh--qenta-dual-bus-router
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-qenta-v17-quantum-mesh
+      - AGENT_NAME=qenta-dual-bus-router
+      - AGENT_ROLE=Ports 8080-8082 Synaptic IPC Multiplexer
+      - TARGET_MODEL=avx2-native-simd-cpu-engine
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - qenta_synaptic_dual_bus
+
+networks:
+  qenta_synaptic_dual_bus:
+    driver: bridge

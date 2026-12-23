@@ -1,0 +1,52 @@
+{
+  "cluster_id": "cluster-synaptic-3way-self-healing",
+  "display_name": "3-Way Matrix ETL, Self-Healing & Teaching Cluster",
+  "topology": "closed-loop-ring",
+  "coordinator_model_container": "ctr-model-synaptic-brain-net",
+  "worker_model_containers": [
+    "ctr-model-hybrid-embeddings",
+    "ctr-model-gemini-helium",
+    "ctr-model-local-lora-sft"
+  ],
+  "agents_roster": [
+    {
+      "name": "vault-extractor",
+      "role": "Incremental SHA-256 Drive Ingestion",
+      "model": "local-etl"
+    },
+    {
+      "name": "parallel-vectorizer",
+      "role": "Space-Isolated L2 Embedding Sync",
+      "model": "all-MiniLM-L6-v2"
+    },
+    {
+      "name": "neural-healer",
+      "role": "Denoising Anomaly & Taxonomy Repair",
+      "model": "synaptic-self-healing-net-v1"
+    },
+    {
+      "name": "curriculum-teacher",
+      "role": "Syllabus Gap Drill & SFT Dataset Builder",
+      "model": "gemini-helium"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://gemini-api-docs-mcp.dev"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "synaptic_mesh_net",
+  "replicas": 4,
+  "status": "active",
+  "metadata": {
+    "feedback_method": "record_teaching_feedback_ema",
+    "planes": [
+      "raw",
+      "vectors",
+      "metadata"
+    ]
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

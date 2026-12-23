@@ -1,0 +1,60 @@
+services:
+  skill-architect:
+    build: ../../models/ctr-model-gemini-4-neon
+    container_name: cluster-skill-and-extension-forge--skill-architect
+    environment:
+      - CLUSTER_ID=cluster-skill-and-extension-forge
+      - AGENT_NAME=skill-architect
+      - AGENT_ROLE=YAML Frontmatter & Progressive Disclosure Design
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "/content/.agents:/workspace/.agents:rw"
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  tool-scripter:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-skill-and-extension-forge--tool-scripter
+    environment:
+      - CLUSTER_ID=cluster-skill-and-extension-forge
+      - AGENT_NAME=tool-scripter
+      - AGENT_ROLE=Executable Scripts & JSON Function Schemas
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/.agents:/workspace/.agents:rw"
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  plugin-validator:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-skill-and-extension-forge--plugin-validator
+    environment:
+      - CLUSTER_ID=cluster-skill-and-extension-forge
+      - AGENT_NAME=plugin-validator
+      - AGENT_ROLE=agy plugin validate & Hook Root Verification
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/.agents:/workspace/.agents:rw"
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+  matrix-registrar:
+    build: ../../models/ctr-model-synaptic-brain-net
+    container_name: cluster-skill-and-extension-forge--matrix-registrar
+    environment:
+      - CLUSTER_ID=cluster-skill-and-extension-forge
+      - AGENT_NAME=matrix-registrar
+      - AGENT_ROLE=SQLite + Parquet + Vector Persistence
+      - TARGET_MODEL=synaptic-self-healing-net-v1
+    volumes:
+      - "/content/.agents:/workspace/.agents:rw"
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_mesh_net
+
+networks:
+  synaptic_mesh_net:
+    driver: bridge

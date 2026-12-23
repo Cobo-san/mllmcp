@@ -1,0 +1,45 @@
+{
+  "cluster_id": "cluster-rebuilt-living-repo-avx2-cobo",
+  "source_project": "Living Repository (Antigravity Vault)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository",
+  "display_name": "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster",
+  "topology": "local-simd-worker-ring",
+  "coordinator_model_container": "ctr-local-living-avx2-simd",
+  "worker_model_containers": [
+    "ctr-model-hybrid-embeddings",
+    "ctr-model-synaptic-brain-net"
+  ],
+  "agents_roster": [
+    {
+      "name": "avx2-kernel-runner",
+      "role": "SIMD C++ Tensor Compute",
+      "model": "avx2-native-simd-cpu-engine"
+    },
+    {
+      "name": "cobo-san-specialist",
+      "role": "Domain Automation & Golden Snapshots",
+      "model": "sovereign-airgapped-gemma3-4b-it"
+    },
+    {
+      "name": "anaconda-rag-indexer",
+      "role": "Offline Knowledge & Vector Sync",
+      "model": "all-MiniLM-L6-v2"
+    }
+  ],
+  "mcp_endpoints": [
+    "local_ipc://living-repo-mcp:8085"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "living_repo_simd_bus",
+  "replicas": 3,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Living Repository (Antigravity Vault)",
+    "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

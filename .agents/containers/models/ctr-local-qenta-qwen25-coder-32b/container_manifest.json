@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-local-qenta-qwen25-coder-32b",
+  "source_project": "QENTA-PRIME Project Sources",
+  "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+  "model_id": "Qwen-2.5-Coder-32B",
+  "display_name": "QENTA Code SDK Manager — Qwen 2.5 Coder 32B Local Container",
+  "provider": "local-llama-cpp-vllm",
+  "runtime_stack": "vLLM / GGUF Code & ADK Synthesis Engine",
+  "modality": "code,text",
+  "context_window": 131072,
+  "base_image": "ghcr.io/ggerganov/llama.cpp:server-cuda",
+  "port": 8091,
+  "gpu_required": 1,
+  "cpu_limit": "6.0",
+  "memory_limit": "24g",
+  "quantization": "Q4_K_M",
+  "fallback_model_id": "gemini-helium",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "QENTA-PRIME Project Sources",
+    "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+    "runtime_stack": "vLLM / GGUF Code & ADK Synthesis Engine",
+    "quantization": "Q4_K_M",
+    "zero_api_tokens": true
+  },
+  "created_at": "2026-12-23T20:32:42Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

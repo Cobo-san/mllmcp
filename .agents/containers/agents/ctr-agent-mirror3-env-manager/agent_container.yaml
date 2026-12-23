@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-mirror3-env-manager
+  agentSlug: mirror-3-env-manager-agent
+  sourceProject: "Living Repository (Cluster Org Chart)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md"
+spec:
+  displayName: "Cobo-San Mirror 3 Environment & Extensions Manager Agent (Port 8084)"
+  role: "Manages 741+ Extensions, Plugins & Runtime Dependencies"
+  boundModel: "Qwen-2.5-Coder-32B"
+  fallbackModel: "gemini-4-hydrogen"
+  port: 8084
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

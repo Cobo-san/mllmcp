@@ -1,0 +1,43 @@
+services:
+  sovereign-kernel-builder:
+    build: ../../models/ctr-local-sovereign-kernel-llm
+    container_name: cluster-rebuilt-sovereign-alma-freebsd--sovereign-kernel-builder
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-sovereign-alma-freebsd
+      - AGENT_NAME=sovereign-kernel-builder
+      - AGENT_ROLE=Kernel & Container Image Hardening
+      - TARGET_MODEL=sovereign-airgapped-gemma3-4b-it
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - sovereign_os_bus
+
+  alma-instance-manager:
+    build: ../../models/ctr-local-living-avx2-simd
+    container_name: cluster-rebuilt-sovereign-alma-freebsd--alma-instance-manager
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-sovereign-alma-freebsd
+      - AGENT_NAME=alma-instance-manager
+      - AGENT_ROLE=AlmaLinux RootFS & Snapshot Lifecycle
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - sovereign_os_bus
+
+  freebsd-jail-orchestrator:
+    build: ../../models/ctr-model-gemini-4-neon
+    container_name: cluster-rebuilt-sovereign-alma-freebsd--freebsd-jail-orchestrator
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-sovereign-alma-freebsd
+      - AGENT_NAME=freebsd-jail-orchestrator
+      - AGENT_ROLE=FreeBSD Notebook Deployment
+      - TARGET_MODEL=avx2-native-simd-cpu-engine
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - sovereign_os_bus
+
+networks:
+  sovereign_os_bus:
+    driver: bridge

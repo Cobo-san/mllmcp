@@ -1,0 +1,31 @@
+{
+  "container_id": "ctr-local-intel-onemkl-hyper-router",
+  "source_project": "Living Repository (Cobo-San oneMKL Engine)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/intel_onemkl_hyper_kernel_router.py",
+  "model_id": "intel-onemkl-hyper-kernel-router",
+  "display_name": "Cobo-San Intel oneMKL Hyper-Kernel Tensor Router Container",
+  "provider": "local-intel-onemkl",
+  "runtime_stack": "Intel oneMKL + AVX2 Vectorized CPU Kernel & Dynamic Multi-Model Router",
+  "modality": "routing,embeddings,tensor-compute",
+  "context_window": 65536,
+  "base_image": "python:3.12-slim",
+  "port": 8089,
+  "gpu_required": 0,
+  "cpu_limit": "8.0",
+  "memory_limit": "12g",
+  "quantization": "FP32_BF16_MKL",
+  "fallback_model_id": "ctr-local-living-avx2-simd",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Living Repository (Cobo-San oneMKL Engine)",
+    "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/intel_onemkl_hyper_kernel_router.py",
+    "runtime_stack": "Intel oneMKL + AVX2 Vectorized CPU Kernel & Dynamic Multi-Model Router",
+    "quantization": "FP32_BF16_MKL"
+  },
+  "created_at": "2026-12-23T20:32:43Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

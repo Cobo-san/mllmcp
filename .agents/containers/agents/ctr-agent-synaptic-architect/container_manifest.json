@@ -1,0 +1,14 @@
+{
+  "slug": "synaptic-architect-agent",
+  "container_id": "ctr-agent-synaptic-architect",
+  "display_name": "Synaptic 3-Way Matrix Architect & Self-Healing Coordinator Agent",
+  "role": "Workspace Customization Architect, 3-Plane Search & Repair Planner",
+  "source_project": "Synaptic 3-Way Matrix Core",
+  "source_artifact": ".agents/agents/synaptic-architect-agent.json",
+  "bound_model": "gemini-4-carbon",
+  "fallback_model": "gemini-4-neon",
+  "port": 8100,
+  "agent_slug": "synaptic-architect-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-23T20:32:43Z"
+}
