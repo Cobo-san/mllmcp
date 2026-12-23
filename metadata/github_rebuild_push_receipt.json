@@ -1,9 +1,9 @@
 {
-  "_updated_at": "2026-12-23T20:28:56Z",
+  "_updated_at": "2026-12-23T20:33:01Z",
   "_schema": "synaptic.metadata.v1",
   "stack": {
     "repo_dir": "/content/agy_github_backup_repo",
-    "git_head": "5bcb2ed",
+    "git_head": "2b1408f",
     "drive_git_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/agy_customizations.bundle",
     "model_containers_count": 21,
     "agent_containers_count": 12,
@@ -20,7 +20,7 @@
   },
   "secret_audit": {
     "clean": true,
-    "scanned_files": 242,
+    "scanned_files": 243,
     "leaks_count": 0,
     "leaks": []
   },
@@ -29,6 +29,6 @@
     "remote_url": "https://github.com/ItsaFugazi/rebuild.git",
     "returncode": 0,
     "stdout": "branch 'main' set up to track 'github/main'.",
-    "stderr": "To https://github.com/ItsaFugazi/rebuild.git\n + d70cd92...74c99e7 main -> main (forced update)"
+    "stderr": "To https://github.com/ItsaFugazi/rebuild.git\n + 74c99e7...7b3f306 main -> main (forced update)"
   }
 }
