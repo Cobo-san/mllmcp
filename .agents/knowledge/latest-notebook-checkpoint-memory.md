@@ -1,7 +1,7 @@
 ---
 memory_id: latest-notebook-checkpoint-memory
 title: "Latest Notebook Rebuild & Persistence Checkpoint"
-updated_at: 2026-12-23T20:33:18Z
+updated_at: 2026-12-25T07:09:10Z
 tags: ["checkpoint", "dat-ledger", "memory", "metadata"]
 ---
 

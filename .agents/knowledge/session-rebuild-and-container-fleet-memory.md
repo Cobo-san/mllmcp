@@ -1,7 +1,7 @@
 ---
 memory_id: session-rebuild-and-container-fleet-memory
 title: "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet"
-updated_at: 2026-12-23T19:35:07Z
+updated_at: 2026-12-25T06:45:17Z
 tags: ["rebuild", "drive-mount", "containers", "sqlite-wal", "dat-ledger"]
 ---
 

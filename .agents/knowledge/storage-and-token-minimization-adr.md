@@ -1,7 +1,7 @@
 ---
 memory_id: storage-and-token-minimization-adr
 title: "Token-Minimized Storage & Dual Ephemeral-Colab Backup ADR"
-updated_at: 2026-12-23T19:35:49Z
+updated_at: 2026-12-25T07:33:53Z
 tags: ["adr", "token-minimization", "drive-backup", "git-bundle"]
 ---
 
