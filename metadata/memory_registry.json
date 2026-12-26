@@ -95,6 +95,24 @@
       "agents_knowledge_path": "/content/.agents/knowledge/complete-drive-containers-and-codespaces-memory.md",
       "sha256": "b811f5df80c881ef56fa5f8488a155a2619e57d29d9a53e5b7b91429146ea24e",
       "bytes": 813
+    },
+    "01234-microllm-nested-mcp-servers-pin": {
+      "memory_id": "01234-microllm-nested-mcp-servers-pin",
+      "title": "01234 MicroLLM — Nested Sub-1B llama.cpp & Termux-API FastMCP Mesh",
+      "updated_at": "2026-12-26T05:04:23Z",
+      "tags": [
+        "01234-microllm",
+        "fastmcp",
+        "termux-api",
+        "llama-cpp",
+        "tailscale",
+        "crostini",
+        "sub-1b"
+      ],
+      "local_path": "/content/memory/01234-microllm-nested-mcp-servers-pin.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/01234-microllm-nested-mcp-servers-pin.md",
+      "sha256": "220b6fce01a51c0aece6422acbae8f7f280062c8ca5675fd798db9928bb5356e",
+      "bytes": 1570
     }
   }
 }
