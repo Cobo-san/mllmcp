@@ -39,10 +39,14 @@ def build_notebook_cells() -> list[dict]:
     markers = (
         "SECTION 7B: NESTED MICRO-LLM",
         "## 7B. Nested Sub-1B Micro-LLM",
+        "## 7B. Build Nested Sub-1B Micro-LLM",
         "SECTION 7C: SMOKE TEST & SFT REFINING",
         "## 7C. Nested Micro-LLM Smoke Test",
         "SECTION 7D: HOT-REBUILD",
         "## 7D. Hot-Rebuild",
+        "## 7D. Iterative Refining",
+        "SECTION 7E: PORTABLE USB EXPORT",
+        "## 7E. Portable USB Vault Export",
     )
     cleaned_cells = []
     for c in cells:
@@ -192,7 +196,51 @@ def build_notebook_cells() -> list[dict]:
         ],
     }
 
-    new_block = [md_7b, code_7b, md_7c, code_7c, md_7d, code_7d]
+    new_block = [
+        md_7b,
+        code_7b,
+        md_7c,
+        code_7c,
+        md_7d,
+        code_7d,
+        {
+            "cell_type": "markdown",
+            "id": "sec7e_usb_readonly_md",
+            "metadata": {"id": "sec7e_usb_readonly_md"},
+            "source": [
+                f"## 7E. Portable USB Vault Export (DB + Repo + External Directories) & Read-Only Lock ({bt}chmod 444{bt})\n",
+                f"Packages {bt}mllmcp.ipynb{bt}, the complete **3-Way Matrix database** ({bt}matrix_metadata.sqlite{bt} + 10 DuckDB Parquets + vectors + blobs + SFT datasets), all **61 container bundles** (including extracted {bt}.md{bt}/{bt}.txt{bt}/{bt}.dat{bt} cluster {bt}source_docs/{bt}), and all **external Drive directories** into {bt}USB_PORTABLE_EXPORT_MLLMCP/{bt} + {bt}MLLMCP_SYNAPTIC_3WAY_USB_VAULT.tar.gz{bt} (with {bt}sync_to_usb.sh{bt} & {bt}Sync-ToUSBDrive.ps1{bt}), then locks verified files to **read-only**.\n",
+            ],
+        },
+        {
+            "cell_type": "code",
+            "id": "sec7e_usb_readonly_code",
+            "metadata": {"id": "sec7e_usb_readonly_code"},
+            "execution_count": None,
+            "outputs": [],
+            "source": [
+                "# === SECTION 7E: PORTABLE USB EXPORT (DB + REPO + EXTERNAL DIRS) & VERIFIED READ-ONLY LOCK ===\n",
+                "import subprocess, sys\n",
+                "from pathlib import Path\n",
+                "\n",
+                'MICROLLM_DIR = Path("/content/nested_microllm_mcp")\n',
+                "\n",
+                "# Unlock temporarily if re-running a fresh export/rebuild\n",
+                'subprocess.run([sys.executable, str(MICROLLM_DIR / "lock_verified_readonly.py"), "--unlock"], check=True)\n',
+                "\n",
+                'print("=== [1/3] Ingesting Any Remaining Drive .md/.txt/.dat Cluster Stacks ===")\n',
+                'subprocess.run([sys.executable, str(MICROLLM_DIR / "ingest_missing_drive_cluster_stacks.py")], check=True)\n',
+                "\n",
+                'print("=== [2/3] Packaging Complete USB Vault (Notebooks + 3-Way Matrix DB + 61 Containers + External Directories) ===")\n',
+                'usb_out = subprocess.run([sys.executable, str(MICROLLM_DIR / "package_usb_portable_vault.py")], capture_output=True, text=True, check=True)\n',
+                "print(usb_out.stdout)\n",
+                "\n",
+                'print("=== [3/3] Locking Verified Scripts, Containers & Manifests to Read-Only (0444 / 0555) ===")\n',
+                'lock_out = subprocess.run([sys.executable, str(MICROLLM_DIR / "lock_verified_readonly.py"), "--lock"], capture_output=True, text=True, check=True)\n',
+                "print(lock_out.stdout)\n",
+            ],
+        },
+    ]
     for offset, cell in enumerate(new_block):
         cells.insert(insert_idx + offset, cell)
 

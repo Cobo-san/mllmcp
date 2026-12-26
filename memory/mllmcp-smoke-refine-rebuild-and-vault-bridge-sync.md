@@ -1,7 +1,7 @@
 ---
 memory_id: mllmcp-smoke-refine-rebuild-and-vault-bridge-sync
 title: "mllmcp \u2014 Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync"
-updated_at: 2026-12-26T05:26:08Z
+updated_at: 2026-12-26T05:38:29Z
 tags: ["mllmcp", "01234-microllm", "smoke-test", "sft-refining", "hot-rebuild", "synaptic-vault-bridge"]
 ---
 

@@ -35,6 +35,8 @@ LOCK_TARGETS: list[Path] = [
     Path("/content/synaptic_vault_sync.py"),
     Path("/content/AGENTS.md"),
     Path("/content/local_and_project_containers_page.html"),
+    Path("/content/MLLMCP_SYNAPTIC_3WAY_USB_VAULT.tar.gz"),
+    Path("/content/usb_portable_export_mllmcp"),
     Path("/content/nested_microllm_mcp"),
     Path("/content/.agents"),
     Path("/content/agy_github_backup_repo"),
