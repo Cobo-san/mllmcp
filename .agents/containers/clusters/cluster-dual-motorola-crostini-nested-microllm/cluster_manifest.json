@@ -46,6 +46,6 @@
     "pin_id": "01234-microllm",
     "transport": "streamable-http"
   },
-  "created_at": "2026-12-26T05:00:46Z",
+  "created_at": "2026-12-26T05:23:42Z",
   "matrix_persistence": "matrix_metadata.sqlite"
 }

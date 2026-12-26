@@ -47,6 +47,6 @@
   "network_bus": "cobo_mirror_assembly_bus",
   "replicas": 5,
   "status": "rebuilt_ready",
-  "created_at": "2026-12-26T05:00:06Z",
+  "created_at": "2026-12-26T05:23:05Z",
   "matrix_persistence": "matrix_metadata.sqlite"
 }
