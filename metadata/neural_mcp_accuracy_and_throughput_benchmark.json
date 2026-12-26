@@ -1,0 +1,78 @@
+{
+  "_updated_at": "2026-12-26T05:43:46Z",
+  "_schema": "synaptic.metadata.v1",
+  "goal_prompt": "Verify accuracy across nested quantized sub-1B Micro-LLM MCP servers, neural networking build, and 3-Way Matrix retrieval while spending $0 and maximizing throughput.",
+  "goal_route": {
+    "target": "kernel_log",
+    "confidence": 0.9327,
+    "raw_score": 0.6964,
+    "backend": "hybrid_minilm384+synaptic_neural_latent128"
+  },
+  "top_packed_anchors": [
+    {
+      "chunk_uid": "chk_0f7029d93a3312dc",
+      "category": "knowledge",
+      "rank_score": 0.6407,
+      "packed_tokens": 122,
+      "raw_tokens": 476,
+      "source": ".agents/knowledge/01234-microllm-nested-mcp-pin.md"
+    },
+    {
+      "chunk_uid": "chk_389e2b7dd7052ff7",
+      "category": "tools",
+      "rank_score": 0.5506,
+      "packed_tokens": 120,
+      "raw_tokens": 157,
+      "source": ".agents/tools/synaptic-matrix-query.json"
+    },
+    {
+      "chunk_uid": "chk_77c92f5cedf19274",
+      "category": "agents",
+      "rank_score": 0.5667,
+      "packed_tokens": 123,
+      "raw_tokens": 186,
+      "source": "Antigravity_Gemini_Cloud_Vault/living_repository/golden_images/GOLDEN_IMAGE_QENTA_PRIME_20260726_084810/artifacts/23qubit_superposition_network_loop.md"
+    }
+  ],
+  "token_savings_pct": 85.89,
+  "performance_evaluation": {
+    "api_dollar_spend_usd": 0.0,
+    "api_tokens_spent": 0,
+    "intent_routing_benchmark": {
+      "test_cases": 18,
+      "baseline_keyword_accuracy_pct": 66.67,
+      "neural_hybrid_accuracy_pct": 100.0,
+      "accuracy_gain_pct_points": 33.33,
+      "batch_latency_ms_uncached": 517.3,
+      "batch_throughput_qps_uncached": 34.8,
+      "batch_latency_ms_cached": 15.4,
+      "batch_throughput_qps_cached": 1168.9,
+      "neural_checkpoint_loaded": true
+    },
+    "retrieval_and_packing_benchmark": {
+      "queries_tested": 4,
+      "corpus_chunks": 3535,
+      "legacy_duckdb_disk_ms": 2142.15,
+      "optimized_mmap_blas_uncached_ms": 345.24,
+      "optimized_mmap_blas_cached_ms": 40.98,
+      "speedup_uncached_x": 6.2,
+      "speedup_cached_x": 52.27,
+      "avg_raw_baseline_tokens": 8767.0,
+      "avg_packed_tokens": 365.5,
+      "avg_token_savings_pct": 92.82
+    }
+  },
+  "resources": {
+    "matrix_drive_root": "/content/drive/MyDrive/3way matrix",
+    "vault_bridge_root": "/content/drive/MyDrive/synaptic vault bridge",
+    "usb_portable_root": "/content/drive/MyDrive/USB_PORTABLE_EXPORT_MLLMCP",
+    "colab_notebook": "/content/drive/MyDrive/Colab Notebooks/mllmcp.ipynb",
+    "mcp_mesh_ports": {
+      "phone_edge_xt2271dl": "http://127.0.0.1:8000/mcp",
+      "microllm_llama_worker_xt2615": "http://127.0.0.1:8010/mcp",
+      "crostini_nested_router": "http://127.0.0.1:8020/mcp",
+      "llama_cpp_sub1b_server": "http://127.0.0.1:8080/v1/chat/completions"
+    },
+    "custom_resources": []
+  }
+}

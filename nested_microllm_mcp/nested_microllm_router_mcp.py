@@ -15,6 +15,7 @@ Key token-minimization design:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from pathlib import Path
@@ -145,6 +146,24 @@ async def relay_condensed_alert(raw_alert: str, target_phone: str = "xt2271dl", 
         {"title": title, "content": summary},
     )
     return json.dumps({"summary": summary, "condense_step": condensed, "notify_step": notify_res}, indent=2)
+
+
+@mcp.tool()
+async def nested_batch_dispatch(commands_json: str, preferred_phone: str = "xt2271dl") -> str:
+    """High-throughput concurrent batch router: dispatches a JSON array of commands in parallel via asyncio.gather."""
+    try:
+        commands = json.loads(commands_json)
+        if not isinstance(commands, list):
+            commands = [str(commands)]
+    except Exception:
+        commands = [ln.strip() for ln in commands_json.splitlines() if ln.strip()]
+
+    async def _one(cmd_str: str) -> dict[str, Any]:
+        raw = await nested_dispatch.fn(user_text=str(cmd_str), preferred_phone=preferred_phone) if hasattr(nested_dispatch, "fn") else await nested_dispatch(user_text=str(cmd_str), preferred_phone=preferred_phone)
+        return json.loads(raw)
+
+    results = await asyncio.gather(*[_one(str(c)) for c in commands])
+    return json.dumps({"batch_count": len(results), "results": results}, indent=2)
 
 
 def main() -> None:

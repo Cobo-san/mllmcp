@@ -27,19 +27,61 @@ mcp = FastMCP("MicroLLM-Workers")
 LLAMA_URL = os.environ.get("LLAMA_URL", "http://127.0.0.1:8080/v1/chat/completions")
 LLAMA_HEALTH_URL = os.environ.get("LLAMA_HEALTH_URL", "http://127.0.0.1:8080/health")
 MODEL_ALIAS = os.environ.get("MICROLLM_MODEL", "qwen2.5-0.5b-instruct-q4_k_m.gguf")
-TIMEOUT = float(os.environ.get("LLAMA_TIMEOUT", "30.0"))
+TIMEOUT = float(os.environ.get("LLAMA_TIMEOUT", "4.0"))
 FALLBACK_RULES = os.environ.get("MICROLLM_FALLBACK_RULES", "1") == "1"
+USE_NEURAL_PROTOTYPE_FALLBACK = os.environ.get("MICROLLM_NEURAL_FALLBACK", "1") == "1"
+
+# Persistent pooled HTTP client + cached neural router (zero TCP handshake or cold-load tax per request)
+_SHARED_HTTP_CLIENT: httpx.AsyncClient | None = None
+_NEURAL_ROUTER_SINGLETON: Any = None
+
+
+def _get_http_client() -> httpx.AsyncClient:
+    global _SHARED_HTTP_CLIENT
+    if _SHARED_HTTP_CLIENT is None or _SHARED_HTTP_CLIENT.is_closed:
+        _SHARED_HTTP_CLIENT = httpx.AsyncClient(
+            timeout=TIMEOUT,
+            limits=httpx.Limits(max_keepalive_connections=16, max_connections=32),
+        )
+    return _SHARED_HTTP_CLIENT
+
+
+def _get_neural_router() -> Any:
+    global _NEURAL_ROUTER_SINGLETON
+    if _NEURAL_ROUTER_SINGLETON is not None:
+        return _NEURAL_ROUTER_SINGLETON
+    if not USE_NEURAL_PROTOTYPE_FALLBACK:
+        return None
+    try:
+        import sys
+        if "/content" not in sys.path:
+            sys.path.insert(0, "/content")
+        from synaptic_neural_mcp_optimizer import SynapticNeuralMCPClassifier, ZeroOverheadVectorCache
+        from synaptic_matrix_brain import PersistentSynapticMatrix, VectorizationEngine
+        mat = PersistentSynapticMatrix(local_root="/content/3way_matrix_local", drive_matrix_root=None)
+        vec = VectorizationEngine(backend="local_minilm")
+        _NEURAL_ROUTER_SINGLETON = SynapticNeuralMCPClassifier(ZeroOverheadVectorCache(mat, vec))
+    except Exception:
+        _NEURAL_ROUTER_SINGLETON = False
+    return _NEURAL_ROUTER_SINGLETON or None
 
 
 def _heuristic_route(user_text: str) -> dict[str, Any]:
     low = user_text.lower()
-    if any(k in low for k in ("battery", "clipboard", "toast", "notify", "notification", "wifi", "speak", "tts", "phone")):
+    if any(k in low for k in ("battery", "clipboard", "toast", "notify", "notification", "wifi", "speak", "tts", "phone", "handset", "motorola", "xt2271dl", "xt2615")):
         return {"target": "phone_hw", "confidence": 0.91, "backend": "deterministic_fallback"}
-    if any(k in low for k in ("chrome", "browser", "tab", "dom", "click", "url", "page", "form")):
+    if any(k in low for k in ("chrome", "browser", "tab", "dom", "click", "url", "page", "form", "website", "chromebook", "html")):
         return {"target": "chrome_dom", "confidence": 0.9, "backend": "deterministic_fallback"}
-    if any(k in low for k in ("kernel", "duckdb", "sqlite", "matrix", "log", "ledger", "vector", "parquet")):
+    if any(k in low for k in ("kernel", "duckdb", "sqlite", "matrix", "log", "ledger", "vector", "parquet", "neural", "healing", "container", "sft")):
         return {"target": "kernel_log", "confidence": 0.89, "backend": "deterministic_fallback"}
     return {"target": "unknown", "confidence": 0.5, "backend": "deterministic_fallback"}
+
+
+def _smart_local_route(user_text: str) -> dict[str, Any]:
+    nr = _get_neural_router()
+    if nr is not None:
+        return nr.classify_one(user_text)
+    return _heuristic_route(user_text)
 
 
 def _heuristic_condense(raw_text: str) -> dict[str, Any]:
@@ -60,15 +102,15 @@ async def _llama_json(system: str, prompt: str, max_tokens: int = 128) -> dict[s
         "response_format": {"type": "json_object"},
     }
     try:
-        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
-            res = await client.post(LLAMA_URL, json=payload)
-            res.raise_for_status()
-            content = res.json()["choices"][0]["message"]["content"].strip()
-            parsed = json.loads(content)
-            if isinstance(parsed, dict):
-                parsed.setdefault("backend", "llama-server")
-                return parsed
-            return {"result": parsed, "backend": "llama-server"}
+        client = _get_http_client()
+        res = await client.post(LLAMA_URL, json=payload)
+        res.raise_for_status()
+        content = res.json()["choices"][0]["message"]["content"].strip()
+        parsed = json.loads(content)
+        if isinstance(parsed, dict):
+            parsed.setdefault("backend", "llama-server")
+            return parsed
+        return {"result": parsed, "backend": "llama-server"}
     except Exception as exc:
         return {"error": str(exc)}
 
@@ -85,7 +127,7 @@ async def route_intent(user_text: str) -> str:
         max_tokens=64,
     )
     if "error" in result and FALLBACK_RULES:
-        fallback = _heuristic_route(user_text)
+        fallback = _smart_local_route(user_text)
         fallback["llama_note"] = result["error"]
         return json.dumps(fallback)
     return json.dumps(result)

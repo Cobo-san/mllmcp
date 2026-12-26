@@ -139,11 +139,12 @@ def build_usb_package() -> dict:
     ]
     counts["01_notebooks"] = sum(1 for s in nb_sources if _copy_file_safe(s, nb_dir / s.name))
 
-    # 2. 02_database_3way_matrix
+    # 2. 02_database_3way_matrix (copy SQLite + 10 DuckDB Parquets + Vectors + Neural + Datasets + Raw Parquets/Ledger; raw_chunks.parquet already embeds every raw blob so we skip 3,535 tiny FUSE blob files!)
     db_dir = LOCAL_USB_STAGE / "02_database_3way_matrix"
     counts["02_database_3way_matrix"] = _copy_tree_filtered(
         Path("/content/3way_matrix_local"),
         db_dir,
+        exclude_dirs={"blobs"},
         max_file_bytes=250 * 1024 * 1024,
     )
 
@@ -392,9 +393,8 @@ echo "Workspace, 3-Way Matrix DB, Containers & Nested Micro-LLM MCP fully restor
     mirrored_locations: list[str] = []
     for dm in DRIVE_USB_MIRRORS:
         if dm.parent.exists():
-            if dm.exists():
-                shutil.rmtree(dm)
-            shutil.copytree(LOCAL_USB_STAGE, dm)
+            dm.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(LOCAL_USB_STAGE, dm, dirs_exist_ok=True)
             shutil.copy2(tar_local, dm.parent / tar_local.name)
             (dm.parent / f"{tar_local.name}.sha256").write_text(f"{tar_sha256}  {tar_local.name}\n", encoding="utf-8")
             mirrored_locations.append(str(dm))

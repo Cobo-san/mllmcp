@@ -5,7 +5,7 @@
     "architecture-and-3way-matrix-memory": {
       "memory_id": "architecture-and-3way-matrix-memory",
       "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
-      "updated_at": "2026-12-26T05:22:08Z",
+      "updated_at": "2026-12-26T05:43:22Z",
       "tags": [
         "architecture",
         "3way-matrix",
@@ -15,13 +15,13 @@
       ],
       "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
-      "sha256": "07ffd337ffb29e42190c566ce77e9546b1e4319d3e242059385b563ece3dc91b",
+      "sha256": "cf0875b9a292a7bb63b8b7a0a91abc980b4ed788640bfd37635c68e7d7b77dd7",
       "bytes": 1127
     },
     "session-rebuild-and-container-fleet-memory": {
       "memory_id": "session-rebuild-and-container-fleet-memory",
       "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
-      "updated_at": "2026-12-26T05:22:08Z",
+      "updated_at": "2026-12-26T05:43:22Z",
       "tags": [
         "rebuild",
         "drive-mount",
@@ -31,7 +31,7 @@
       ],
       "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
-      "sha256": "831fb80b38a311ed3967420b982a202cdad858b2ec69492bf54f79344ecc40f4",
+      "sha256": "45d53a6c60e62b0bed9cb5d30d34ffc63c9ea42616a5a09229d3f210edebb038",
       "bytes": 1106
     },
     "latest-notebook-checkpoint-memory": {
@@ -117,7 +117,7 @@
     "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync": {
       "memory_id": "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync",
       "title": "mllmcp — Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync",
-      "updated_at": "2026-12-26T05:38:29Z",
+      "updated_at": "2026-12-26T05:47:22Z",
       "tags": [
         "mllmcp",
         "01234-microllm",
@@ -128,7 +128,7 @@
       ],
       "local_path": "/content/memory/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
       "agents_knowledge_path": "/content/.agents/knowledge/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
-      "sha256": "810c4e98131e51ee242bb2aac6b1a910e8f3176fb4a19c566c30fd8afabcc05f",
+      "sha256": "74e1e11257e8404d03504e28dd37e5a06e35f5609025fcc0e6a77c70c7bf23ae",
       "bytes": 1398
     }
   }
