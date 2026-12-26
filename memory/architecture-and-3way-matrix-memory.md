@@ -1,7 +1,7 @@
 ---
 memory_id: architecture-and-3way-matrix-memory
 title: "3-Way Synaptic Matrix Architecture & Token-Minimization Memory"
-updated_at: 2026-12-23T19:35:07Z
+updated_at: 2026-12-26T04:33:53Z
 tags: ["architecture", "3way-matrix", "token-minimization", "duckdb", "sqlite"]
 ---
 

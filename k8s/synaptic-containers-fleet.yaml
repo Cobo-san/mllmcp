@@ -7,6 +7,48 @@ metadata:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: ctr-local-microllm-qwen25-05b-llama-cpp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-local-microllm-qwen25-05b-llama-cpp
+    synaptic.tier: model
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-local-microllm-qwen25-05b-llama-cpp
+  template:
+    metadata:
+      labels:
+        app: ctr-local-microllm-qwen25-05b-llama-cpp
+        synaptic.tier: model
+    spec:
+      containers:
+        - name: ctr-local-microllm-qwen25-05b-llama-cpp
+          image: ghcr.io/synaptic-matrix/ctr-local-microllm-qwen25-05b-llama-cpp:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-local-microllm-qwen25-05b-llama-cpp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-local-microllm-qwen25-05b-llama-cpp
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
   name: ctr-local-intel-onemkl-hyper-router
   namespace: synaptic-3way-matrix
   labels:
@@ -44,132 +86,6 @@ spec:
     - protocol: TCP
       port: 8089
       targetPort: 8089
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-qenta-llama33-70b
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-llama33-70b
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-llama33-70b
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-llama33-70b
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-llama33-70b
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-llama33-70b:latest
-          ports:
-            - containerPort: 8090
-          env:
-            - name: PORT
-              value: "8090"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-llama33-70b
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-llama33-70b
-  ports:
-    - protocol: TCP
-      port: 8090
-      targetPort: 8090
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-qenta-qwen25-coder-32b
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-qwen25-coder-32b
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-qwen25-coder-32b
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-qwen25-coder-32b
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-qwen25-coder-32b
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-qwen25-coder-32b:latest
-          ports:
-            - containerPort: 8091
-          env:
-            - name: PORT
-              value: "8091"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-qwen25-coder-32b
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-qwen25-coder-32b
-  ports:
-    - protocol: TCP
-      port: 8091
-      targetPort: 8091
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-qenta-deepseek-r1-70b
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-deepseek-r1-70b
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-deepseek-r1-70b
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-deepseek-r1-70b
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-deepseek-r1-70b
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-deepseek-r1-70b:latest
-          ports:
-            - containerPort: 8092
-          env:
-            - name: PORT
-              value: "8092"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-deepseek-r1-70b
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-deepseek-r1-70b
-  ports:
-    - protocol: TCP
-      port: 8092
-      targetPort: 8092
 
 ---
 apiVersion: apps/v1
@@ -217,48 +133,6 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ctr-local-qenta-whisper-piper
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-whisper-piper
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-whisper-piper
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-whisper-piper
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-whisper-piper
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-whisper-piper:latest
-          ports:
-            - containerPort: 8094
-          env:
-            - name: PORT
-              value: "8094"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-whisper-piper
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-whisper-piper
-  ports:
-    - protocol: TCP
-      port: 8094
-      targetPort: 8094
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
   name: ctr-local-qwen25-coder-7b-edge
   namespace: synaptic-3way-matrix
   labels:
@@ -301,90 +175,6 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ctr-local-qenta-llava-qwen2vl
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-llava-qwen2vl
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-llava-qwen2vl
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-llava-qwen2vl
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-llava-qwen2vl
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-llava-qwen2vl:latest
-          ports:
-            - containerPort: 8096
-          env:
-            - name: PORT
-              value: "8096"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-llava-qwen2vl
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-llava-qwen2vl
-  ports:
-    - protocol: TCP
-      port: 8096
-      targetPort: 8096
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-qenta-flux-musicgen
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-qenta-flux-musicgen
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-qenta-flux-musicgen
-  template:
-    metadata:
-      labels:
-        app: ctr-local-qenta-flux-musicgen
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-qenta-flux-musicgen
-          image: ghcr.io/synaptic-matrix/ctr-local-qenta-flux-musicgen:latest
-          ports:
-            - containerPort: 8097
-          env:
-            - name: PORT
-              value: "8097"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-qenta-flux-musicgen
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-qenta-flux-musicgen
-  ports:
-    - protocol: TCP
-      port: 8097
-      targetPort: 8097
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
   name: ctr-local-gemma4-31b-sovereign
   namespace: synaptic-3way-matrix
   labels:
@@ -422,132 +212,6 @@ spec:
     - protocol: TCP
       port: 8098
       targetPort: 8098
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-living-avx2-simd
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-living-avx2-simd
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-living-avx2-simd
-  template:
-    metadata:
-      labels:
-        app: ctr-local-living-avx2-simd
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-living-avx2-simd
-          image: ghcr.io/synaptic-matrix/ctr-local-living-avx2-simd:latest
-          ports:
-            - containerPort: 8098
-          env:
-            - name: PORT
-              value: "8098"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-living-avx2-simd
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-living-avx2-simd
-  ports:
-    - protocol: TCP
-      port: 8098
-      targetPort: 8098
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-local-sovereign-kernel-llm
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-local-sovereign-kernel-llm
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-local-sovereign-kernel-llm
-  template:
-    metadata:
-      labels:
-        app: ctr-local-sovereign-kernel-llm
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-local-sovereign-kernel-llm
-          image: ghcr.io/synaptic-matrix/ctr-local-sovereign-kernel-llm:latest
-          ports:
-            - containerPort: 8099
-          env:
-            - name: PORT
-              value: "8099"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-local-sovereign-kernel-llm
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-local-sovereign-kernel-llm
-  ports:
-    - protocol: TCP
-      port: 8099
-      targetPort: 8099
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ctr-ext-microsoft-foundry-gateway
-  namespace: synaptic-3way-matrix
-  labels:
-    app: ctr-ext-microsoft-foundry-gateway
-    synaptic.tier: model
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: ctr-ext-microsoft-foundry-gateway
-  template:
-    metadata:
-      labels:
-        app: ctr-ext-microsoft-foundry-gateway
-        synaptic.tier: model
-    spec:
-      containers:
-        - name: ctr-ext-microsoft-foundry-gateway
-          image: ghcr.io/synaptic-matrix/ctr-ext-microsoft-foundry-gateway:latest
-          ports:
-            - containerPort: 8100
-          env:
-            - name: PORT
-              value: "8100"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ctr-ext-microsoft-foundry-gateway
-  namespace: synaptic-3way-matrix
-spec:
-  selector:
-    app: ctr-ext-microsoft-foundry-gateway
-  ports:
-    - protocol: TCP
-      port: 8100
-      targetPort: 8100
 
 ---
 apiVersion: apps/v1
@@ -884,6 +548,132 @@ spec:
     - protocol: TCP
       port: 9108
       targetPort: 9108
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-termux-phone-edge-mcp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-termux-phone-edge-mcp
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-termux-phone-edge-mcp
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-termux-phone-edge-mcp
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-termux-phone-edge-mcp
+          image: ghcr.io/synaptic-matrix/ctr-agent-termux-phone-edge-mcp:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PORT
+              value: "8000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-termux-phone-edge-mcp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-termux-phone-edge-mcp
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-microllm-llama-worker-mcp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-microllm-llama-worker-mcp
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-microllm-llama-worker-mcp
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-microllm-llama-worker-mcp
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-microllm-llama-worker-mcp
+          image: ghcr.io/synaptic-matrix/ctr-agent-microllm-llama-worker-mcp:latest
+          ports:
+            - containerPort: 8010
+          env:
+            - name: PORT
+              value: "8010"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-microllm-llama-worker-mcp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-microllm-llama-worker-mcp
+  ports:
+    - protocol: TCP
+      port: 8010
+      targetPort: 8010
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-nested-microllm-crostini-router
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-nested-microllm-crostini-router
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-nested-microllm-crostini-router
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-nested-microllm-crostini-router
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-nested-microllm-crostini-router
+          image: ghcr.io/synaptic-matrix/ctr-agent-nested-microllm-crostini-router:latest
+          ports:
+            - containerPort: 8020
+          env:
+            - name: PORT
+              value: "8020"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-nested-microllm-crostini-router
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-nested-microllm-crostini-router
+  ports:
+    - protocol: TCP
+      port: 8020
+      targetPort: 8020
 
 ---
 apiVersion: apps/v1

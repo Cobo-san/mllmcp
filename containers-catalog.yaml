@@ -1,10 +1,17 @@
 # Master Synaptic 3-Way Matrix Container Fleet Catalog (YAML)
-generatedAt: "2026-12-23T20:37:50Z"
+generatedAt: "2026-12-26T05:00:52Z"
 summary:
-  totalModelContainers: 21
-  totalStandaloneAgentContainers: 12
-  totalMultiAgentClusterStacks: 13
+  totalModelContainers: 13
+  totalStandaloneAgentContainers: 15
+  totalMultiAgentClusterStacks: 8
 modelContainers:
+  - containerId: ctr-local-microllm-qwen25-05b-llama-cpp
+    modelId: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    displayName: "Sub-1B Micro-LLM llama-server Edge Worker (Qwen2.5-0.5B Q4_K_M)"
+    provider: "local-llama-cpp-termux-or-docker"
+    port: 8080
+    gpuRequired: False
+    path: .agents/containers/models/ctr-local-microllm-qwen25-05b-llama-cpp
   - containerId: ctr-local-intel-onemkl-hyper-router
     modelId: "intel-onemkl-hyper-kernel-router"
     displayName: "Cobo-San Intel oneMKL Hyper-Kernel Tensor Router Container"
@@ -12,27 +19,6 @@ modelContainers:
     port: 8089
     gpuRequired: False
     path: .agents/containers/models/ctr-local-intel-onemkl-hyper-router
-  - containerId: ctr-local-qenta-llama33-70b
-    modelId: "Llama-3.3-70B-Instruct"
-    displayName: "QENTA Executive Director \u2014 Llama 3.3 70B Local/GGUF Container"
-    provider: "local-llama-cpp-vllm"
-    port: 8090
-    gpuRequired: True
-    path: .agents/containers/models/ctr-local-qenta-llama33-70b
-  - containerId: ctr-local-qenta-qwen25-coder-32b
-    modelId: "Qwen-2.5-Coder-32B"
-    displayName: "QENTA Code SDK Manager \u2014 Qwen 2.5 Coder 32B Local Container"
-    provider: "local-llama-cpp-vllm"
-    port: 8091
-    gpuRequired: True
-    path: .agents/containers/models/ctr-local-qenta-qwen25-coder-32b
-  - containerId: ctr-local-qenta-deepseek-r1-70b
-    modelId: "DeepSeek-R1-70B-Security-Engine"
-    displayName: "QENTA Cybersecurity Director \u2014 DeepSeek-R1 70B Local Container"
-    provider: "local-llama-cpp-vllm"
-    port: 8092
-    gpuRequired: True
-    path: .agents/containers/models/ctr-local-qenta-deepseek-r1-70b
   - containerId: ctr-local-uao-codestral-22b
     modelId: "Codestral-22B-v0.1-Q5_K_M"
     displayName: "UAO Quad-Router #4 \u2014 Codestral 22B Fast Subagent GGUF Container"
@@ -40,13 +26,6 @@ modelContainers:
     port: 8093
     gpuRequired: True
     path: .agents/containers/models/ctr-local-uao-codestral-22b
-  - containerId: ctr-local-qenta-whisper-piper
-    modelId: "Whisper.cpp+Piper-TTS"
-    displayName: "QENTA Voice Dialogue \u2014 Whisper.cpp STT + Piper TTS Local Container"
-    provider: "local-whisper-piper"
-    port: 8094
-    gpuRequired: False
-    path: .agents/containers/models/ctr-local-qenta-whisper-piper
   - containerId: ctr-local-qwen25-coder-7b-edge
     modelId: "Qwen2.5-Coder-7B-Instruct"
     displayName: "Edge Subagent \u2014 Qwen 2.5 Coder 7B Instruct Low-Latency Container"
@@ -54,20 +33,6 @@ modelContainers:
     port: 8095
     gpuRequired: False
     path: .agents/containers/models/ctr-local-qwen25-coder-7b-edge
-  - containerId: ctr-local-qenta-llava-qwen2vl
-    modelId: "LLaVA-v1.6+Qwen2-VL"
-    displayName: "QENTA Vision Terminal \u2014 LLaVA 1.6 / Qwen2-VL Local Container"
-    provider: "local-vlm"
-    port: 8096
-    gpuRequired: True
-    path: .agents/containers/models/ctr-local-qenta-llava-qwen2vl
-  - containerId: ctr-local-qenta-flux-musicgen
-    modelId: "FLUX.1-schnell+Meta-MusicGen"
-    displayName: "QENTA Media Studio \u2014 FLUX.1-schnell + MusicGen Local Container"
-    provider: "local-diffusers-audiocraft"
-    port: 8097
-    gpuRequired: True
-    path: .agents/containers/models/ctr-local-qenta-flux-musicgen
   - containerId: ctr-local-gemma4-31b-sovereign
     modelId: "gemma-4-31b-it+gemma-4-26b-a4b-it"
     displayName: "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container"
@@ -75,27 +40,6 @@ modelContainers:
     port: 8098
     gpuRequired: True
     path: .agents/containers/models/ctr-local-gemma4-31b-sovereign
-  - containerId: ctr-local-living-avx2-simd
-    modelId: "avx2-native-simd-cpu-engine"
-    displayName: "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container"
-    provider: "local-cmake-avx2"
-    port: 8098
-    gpuRequired: False
-    path: .agents/containers/models/ctr-local-living-avx2-simd
-  - containerId: ctr-local-sovereign-kernel-llm
-    modelId: "sovereign-airgapped-gemma3-4b-it"
-    displayName: "Sovereign Air-Gapped Kernel \u2014 Local Gemma 3 4B Instruct Container"
-    provider: "local-airgapped-gguf"
-    port: 8099
-    gpuRequired: False
-    path: .agents/containers/models/ctr-local-sovereign-kernel-llm
-  - containerId: ctr-ext-microsoft-foundry-gateway
-    modelId: "foundry-multi-model-catalog-bridge"
-    displayName: "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container"
-    provider: "cross-project-foundry"
-    port: 8100
-    gpuRequired: False
-    path: .agents/containers/models/ctr-ext-microsoft-foundry-gateway
   - containerId: ctr-model-gemini-4-carbon
     modelId: "gemini-4-carbon"
     displayName: "Gemini 4 Carbon Frontier Reasoning Container"
@@ -153,6 +97,30 @@ modelContainers:
     gpuRequired: True
     path: .agents/containers/models/ctr-model-local-lora-sft
 agentContainers:
+  - containerId: ctr-agent-termux-phone-edge-mcp
+    agentSlug: termux-phone-edge-mcp-agent
+    displayName: "Android Termux-API Edge FastMCP Server (XT2271DL / XT2615-1)"
+    role: "Stateless Hardware Telemetry, Clipboard, Notification, Toast & TTS FastMCP Host"
+    boundModel: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    sourceProject: "01234 microllm Nested Edge Mesh"
+    port: 8000
+    path: .agents/containers/agents/ctr-agent-termux-phone-edge-mcp
+  - containerId: ctr-agent-microllm-llama-worker-mcp
+    agentSlug: microllm-llama-worker-mcp-agent
+    displayName: "Micro-LLM Mixture-of-Small-Experts FastMCP Worker"
+    role: "Strict-JSON Intent Router, Alert Condenser & Tool-Arg Extractor over llama-server"
+    boundModel: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    sourceProject: "01234 microllm Nested Edge Mesh"
+    port: 8010
+    path: .agents/containers/agents/ctr-agent-microllm-llama-worker-mcp
+  - containerId: ctr-agent-nested-microllm-crostini-router
+    agentSlug: nested-microllm-crostini-router-agent
+    displayName: "Crostini Nested Micro-LLM MCP Router & Synaptic Kernel Relay"
+    role: "Zero-Schema-Bloat Nested MCP Dispatcher across Dual Phones, ChromeOS DOM & 3-Way Matrix"
+    boundModel: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    sourceProject: "01234 microllm Nested Edge Mesh"
+    port: 8020
+    path: .agents/containers/agents/ctr-agent-nested-microllm-crostini-router
   - containerId: ctr-agent-dynamic-quad-model-router
     agentSlug: dynamic-quad-model-router-agent
     displayName: "UAO Dynamic Quad-Model Classifier & Prompt Router Agent"
@@ -256,6 +224,12 @@ clusterStacks:
     coordinatorContainer: ctr-model-gemini-4-neon
     replicas: 4
     composePath: .agents/containers/clusters/cluster-antigravity-orchestrator/docker-compose.cluster.yml
+  - clusterId: cluster-dual-motorola-crostini-nested-microllm
+    displayName: "01234 MicroLLM \u2014 Dual Motorola Tailscale Edge + Crostini Nested FastMCP Cluster"
+    topology: "tailscale-nested-microllm-router-mesh"
+    coordinatorContainer: ctr-local-microllm-qwen25-05b-llama-cpp
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-dual-motorola-crostini-nested-microllm/docker-compose.cluster.yml
   - clusterId: cluster-qenta-multimodal-directors
     displayName: "QENTA Synaptic Multimodal Director & Managers Cluster"
     topology: "dual-bus-multiplexed-directors"
@@ -274,42 +248,6 @@ clusterStacks:
     coordinatorContainer: ctr-local-qenta-llama33-70b
     replicas: 5
     composePath: .agents/containers/clusters/cluster-rebuilt-cobo-mirror-assembly-ring/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-hyperv-architect
-    displayName: "Hyper-V Architect & PowerShell Conductor Containerized Cluster"
-    topology: "conductor-worker-pipeline"
-    coordinatorContainer: ctr-local-qenta-qwen25-coder-32b
-    replicas: 2
-    composePath: .agents/containers/clusters/cluster-rebuilt-hyperv-architect/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-living-repo-avx2-cobo
-    displayName: "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster"
-    topology: "local-simd-worker-ring"
-    coordinatorContainer: ctr-local-living-avx2-simd
-    replicas: 3
-    composePath: .agents/containers/clusters/cluster-rebuilt-living-repo-avx2-cobo/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-microsoft-foundry-mesh
-    displayName: "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster"
-    topology: "federated-gateway-cluster"
-    coordinatorContainer: ctr-ext-microsoft-foundry-gateway
-    replicas: 2
-    composePath: .agents/containers/clusters/cluster-rebuilt-microsoft-foundry-mesh/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-qenta-v17-quantum-mesh
-    displayName: "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster"
-    topology: "dual-bus-multiplexed-mesh"
-    coordinatorContainer: ctr-local-qenta-llama33-70b
-    replicas: 6
-    composePath: .agents/containers/clusters/cluster-rebuilt-qenta-v17-quantum-mesh/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-sovereign-alma-freebsd
-    displayName: "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster"
-    topology: "multi-os-container-fleet"
-    coordinatorContainer: ctr-local-sovereign-kernel-llm
-    replicas: 3
-    composePath: .agents/containers/clusters/cluster-rebuilt-sovereign-alma-freebsd/docker-compose.cluster.yml
-  - clusterId: cluster-rebuilt-uao-airgapped-vectors
-    displayName: "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster"
-    topology: "airgapped-prospective-stream"
-    coordinatorContainer: ctr-local-sovereign-kernel-llm
-    replicas: 2
-    composePath: .agents/containers/clusters/cluster-rebuilt-uao-airgapped-vectors/docker-compose.cluster.yml
   - clusterId: cluster-remote-colab-compute-pool
     displayName: "Remote Sandbox & Colab GPU Compute Cluster"
     topology: "elastic-worker-pool"

@@ -1,18 +1,19 @@
 {
-  "_updated_at": "2026-12-23T20:33:18Z",
+  "_updated_at": "2026-12-25T07:34:09Z",
   "_schema": "synaptic.metadata.v1",
   "drive_mounted": true,
   "has_catalog_df": false,
   "catalog_assets": null,
   "matrix_chunks": 3430,
   "forge_ready": true,
-  "page2_rebuilder_ready": true,
+  "page2_rebuilder_ready": false,
   "memory_markdown_files": [
     "/content/memory/architecture-and-3way-matrix-memory.md",
     "/content/memory/complete-drive-containers-and-codespaces-memory.md",
     "/content/memory/cross-project-container-rebuild-memory.md",
     "/content/memory/latest-notebook-checkpoint-memory.md",
     "/content/memory/session-rebuild-and-container-fleet-memory.md",
+    "/content/memory/start-from-here-resume-checkpoint.md",
     "/content/memory/storage-and-token-minimization-adr.md"
   ],
   "metadata_json_files": [

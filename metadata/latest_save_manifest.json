@@ -1,11 +1,11 @@
 {
-  "latest_seq": 42,
-  "latest_timestamp": "2026-12-23T20:33:18Z",
-  "latest_event_type": "notebook_final_save_checkpoint",
-  "latest_component": "section_13_save_ledger",
-  "latest_record_sha256": "93da929bbcbf8babc82f624183cf109baae21ef33642d730523f18c6211ba314",
+  "latest_seq": 63,
+  "latest_timestamp": "2026-12-26T04:33:54Z",
+  "latest_event_type": "session_mount_and_rebuild",
+  "latest_component": "section_0_bootstrap",
+  "latest_record_sha256": "bec14dcd9ee1944e7aff6f0d85a0fc76c7cc9c0ff1cc5581f35e73edf3173a53",
   "local_dat_path": "/content/logs/synaptic_save_ledger.dat",
   "drive_dat_path": "/content/drive/MyDrive/3way matrix/persistence_state/logs/synaptic_save_ledger.dat",
   "drive_synced": true,
-  "local_dat_bytes": 36371
+  "local_dat_bytes": 56586
 }

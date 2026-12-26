@@ -5,7 +5,7 @@
     "architecture-and-3way-matrix-memory": {
       "memory_id": "architecture-and-3way-matrix-memory",
       "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
-      "updated_at": "2026-12-23T19:35:07Z",
+      "updated_at": "2026-12-26T04:33:53Z",
       "tags": [
         "architecture",
         "3way-matrix",
@@ -15,13 +15,13 @@
       ],
       "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
-      "sha256": "3c8e2c03efca25f665fa5df8b82d5e07f4cec14edcb7365486d061660fe02c0b",
+      "sha256": "1bd6a503a237b1bc7f2d4485c332b1bc2defa69db3a2a165a08d42c20605ad2c",
       "bytes": 1127
     },
     "session-rebuild-and-container-fleet-memory": {
       "memory_id": "session-rebuild-and-container-fleet-memory",
       "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
-      "updated_at": "2026-12-23T19:35:07Z",
+      "updated_at": "2026-12-26T04:33:53Z",
       "tags": [
         "rebuild",
         "drive-mount",
@@ -31,13 +31,13 @@
       ],
       "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
-      "sha256": "bc53478b49eeb600cd35e971b2d1ff035bb5a3e82a561374ed8c15ec5fbe69a7",
+      "sha256": "ced9bfa723bb8f1baf8b1fe952e8345fdd9f4a26dc8988a84871b12b1a112519",
       "bytes": 1106
     },
     "latest-notebook-checkpoint-memory": {
       "memory_id": "latest-notebook-checkpoint-memory",
       "title": "Latest Notebook Rebuild & Persistence Checkpoint",
-      "updated_at": "2026-12-23T20:33:18Z",
+      "updated_at": "2026-12-25T07:34:09Z",
       "tags": [
         "checkpoint",
         "dat-ledger",
@@ -46,13 +46,13 @@
       ],
       "local_path": "/content/memory/latest-notebook-checkpoint-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/latest-notebook-checkpoint-memory.md",
-      "sha256": "ca5b3f9e3997dae8714c5fb63339d9b17c6a471166fb0af1224a88d5112784b1",
+      "sha256": "a2136631b91091b21d381b0570983fb3191aa5a41fa2659a03c5f0b921f21e28",
       "bytes": 488
     },
     "storage-and-token-minimization-adr": {
       "memory_id": "storage-and-token-minimization-adr",
       "title": "Token-Minimized Storage & Dual Ephemeral-Colab Backup ADR",
-      "updated_at": "2026-12-23T19:35:49Z",
+      "updated_at": "2026-12-25T07:33:53Z",
       "tags": [
         "adr",
         "token-minimization",
@@ -61,7 +61,7 @@
       ],
       "local_path": "/content/memory/storage-and-token-minimization-adr.md",
       "agents_knowledge_path": "/content/.agents/knowledge/storage-and-token-minimization-adr.md",
-      "sha256": "a2dce349d07b075ece6635f50105e981c9ee69250cce321ee3abe5e5a5715442",
+      "sha256": "4a628c467ebdbbd7cb92b06978db69b47d0661ccefccc550956540845bd0656e",
       "bytes": 482
     },
     "cross-project-container-rebuild-memory": {

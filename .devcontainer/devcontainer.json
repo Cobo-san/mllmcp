@@ -14,6 +14,9 @@
     "storage": "64gb"
   },
   "forwardPorts": [
+    8000,
+    8010,
+    8020,
     8080,
     8081,
     8082,
@@ -21,24 +24,16 @@
     8084,
     8085,
     8089,
-    8090,
-    8091,
-    8092,
     8093,
-    8094,
     8095,
-    8096,
-    8097,
     8098,
-    8099,
     8100,
     8101,
     8102,
     8103,
     8104,
     8105,
-    8198,
-    8200,
+    8180,
     9101,
     9102,
     9103,
@@ -49,56 +44,24 @@
     9108
   ],
   "portsAttributes": {
+    "8080": {
+      "label": "MODEL: ctr-local-microllm-qwen25-05b-llama-cpp",
+      "onAutoForward": "silent"
+    },
     "8089": {
       "label": "MODEL: ctr-local-intel-onemkl-hyper-router",
-      "onAutoForward": "silent"
-    },
-    "8090": {
-      "label": "MODEL: ctr-local-qenta-llama33-70b",
-      "onAutoForward": "silent"
-    },
-    "8091": {
-      "label": "MODEL: ctr-local-qenta-qwen25-coder-32b",
-      "onAutoForward": "silent"
-    },
-    "8092": {
-      "label": "MODEL: ctr-local-qenta-deepseek-r1-70b",
       "onAutoForward": "silent"
     },
     "8093": {
       "label": "MODEL: ctr-local-uao-codestral-22b",
       "onAutoForward": "silent"
     },
-    "8094": {
-      "label": "MODEL: ctr-local-qenta-whisper-piper",
-      "onAutoForward": "silent"
-    },
     "8095": {
       "label": "MODEL: ctr-local-qwen25-coder-7b-edge",
       "onAutoForward": "silent"
     },
-    "8096": {
-      "label": "MODEL: ctr-local-qenta-llava-qwen2vl",
-      "onAutoForward": "silent"
-    },
-    "8097": {
-      "label": "MODEL: ctr-local-qenta-flux-musicgen",
-      "onAutoForward": "silent"
-    },
     "8098": {
       "label": "MODEL: ctr-local-gemma4-31b-sovereign",
-      "onAutoForward": "silent"
-    },
-    "8198": {
-      "label": "MODEL: ctr-local-living-avx2-simd",
-      "onAutoForward": "silent"
-    },
-    "8099": {
-      "label": "MODEL: ctr-local-sovereign-kernel-llm",
-      "onAutoForward": "silent"
-    },
-    "8100": {
-      "label": "MODEL: ctr-ext-microsoft-foundry-gateway",
       "onAutoForward": "silent"
     },
     "9101": {
@@ -133,7 +96,19 @@
       "label": "MODEL: ctr-model-local-lora-sft",
       "onAutoForward": "silent"
     },
-    "8080": {
+    "8000": {
+      "label": "AGENT: ctr-agent-termux-phone-edge-mcp",
+      "onAutoForward": "silent"
+    },
+    "8010": {
+      "label": "AGENT: ctr-agent-microllm-llama-worker-mcp",
+      "onAutoForward": "silent"
+    },
+    "8020": {
+      "label": "AGENT: ctr-agent-nested-microllm-crostini-router",
+      "onAutoForward": "silent"
+    },
+    "8180": {
       "label": "AGENT: ctr-agent-dynamic-quad-model-router",
       "onAutoForward": "silent"
     },
@@ -157,7 +132,7 @@
       "label": "AGENT: ctr-agent-rag-cosine-search",
       "onAutoForward": "silent"
     },
-    "8200": {
+    "8100": {
       "label": "AGENT: ctr-agent-synaptic-architect",
       "onAutoForward": "silent"
     },
