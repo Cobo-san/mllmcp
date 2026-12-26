@@ -1,0 +1,1451 @@
+{
+  "_updated_at": "2026-12-26T20:57:45Z",
+  "_schema": "synaptic.metadata.v1",
+  "manifest_path": "/content/nested_microllm_mcp/agent.md",
+  "manifest_audit": {
+    "exists": true,
+    "size_bytes": 1511,
+    "frontmatter": {
+      "name": "multi-agent-qc-architect",
+      "description": "Core Quality Control and Hand-off coordinator for the Synaptic 3-Way Matrix and nested Micro-LLM Edge meshes."
+    },
+    "frontmatter_valid": true
+  },
+  "volatile_ram_mirror": {
+    "volatile_root": "/dev/shm/3way_matrix_volatile",
+    "volatile_sqlite_path": "/dev/shm/3way_matrix_volatile/metadata/matrix_metadata.sqlite",
+    "sqlite_integrity": "ok",
+    "mirrored_parquets": 9,
+    "agent_containers_count": 19,
+    "agent_cluster_containers_count": 20,
+    "status": "VOLATILE_CACHE_HOT"
+  },
+  "artifacts_and_vm_stack": {
+    "gguf_model": {
+      "path": "/content/nested_microllm_mcp/models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "exists": true,
+      "size_bytes": 491400032,
+      "magic": "GGUF",
+      "gguf_version": 3,
+      "valid_gguf_header": true
+    },
+    "gcloud_vm_compose": {
+      "path": "/content/gcloud_mcp_deployment/docker-compose.yml",
+      "exists": true,
+      "yaml_valid": true,
+      "services_checked": {
+        "llama-server": {
+          "present": true,
+          "ports": [
+            "8080:8080"
+          ],
+          "port_match": true
+        },
+        "phone-mcp": {
+          "present": true,
+          "ports": [
+            "8000:8000"
+          ],
+          "port_match": true
+        },
+        "microllm-mcp": {
+          "present": true,
+          "ports": [
+            "8010:8010"
+          ],
+          "port_match": true
+        },
+        "nested-router": {
+          "present": true,
+          "ports": [
+            "8020:8020"
+          ],
+          "port_match": true
+        }
+      },
+      "mlock_enabled": true,
+      "threads_4_configured": true,
+      "all_ports_aligned": true
+    }
+  },
+  "sqlite_health": {
+    "path": "/content/3way_matrix_local/metadata/matrix_metadata.sqlite",
+    "timeout_seconds_tested": 30.0,
+    "integrity_check": "ok",
+    "journal_mode": "wal",
+    "foreign_key_violations": 0
+  },
+  "duckdb_parquet_parity": {
+    "agent_containers_sqlite": 19,
+    "agent_containers_parquet": 19,
+    "agent_ids_exact_match": true,
+    "cluster_containers_sqlite": 20,
+    "cluster_containers_parquet": 20,
+    "cluster_ids_exact_match": true,
+    "model_containers_count": 22,
+    "cross_project_rebuilds_count": 39,
+    "cross_project_rebuilds_valid": 39,
+    "k8s_manifest_resources": 83,
+    "catalog_keys": [
+      "generatedAt",
+      "summary",
+      "modelContainers",
+      "agentContainers",
+      "clusterStacks"
+    ]
+  },
+  "summary_39_schemas": {
+    "standalone_agents_total": 19,
+    "standalone_agents_valid": 19,
+    "clusters_total": 20,
+    "clusters_valid": 20,
+    "combined_registered_entities": 39,
+    "combined_valid_entities": 39,
+    "all_39_schemas_valid": true
+  },
+  "summary_39_connectivity": {
+    "standalone_agents_probed": 19,
+    "standalone_agents_online": 19,
+    "clusters_dispatched": 20,
+    "clusters_verified": 20,
+    "total_entities_checked": 39,
+    "total_entities_passed": 39,
+    "all_39_connectivity_passed": true
+  },
+  "port_authority_registry_check": {
+    "taskset_cpu_affinity_applied": "0-1",
+    "port_8080_audit": {
+      "canonical_port": 8080,
+      "host_port_listening": true,
+      "llama_server_binary_present": false,
+      "gguf_weights_ready": true,
+      "note": "Port :8080 on Colab host VM is bound by Colab runtime Node proxy; MicroLLM Worker (:8010) seamlessly activates hybrid MiniLM-384 + 128-D SynapticSelfHealingNet neural fallback when llama-server is containerized/offline."
+    },
+    "mcp_servers": {
+      "ctr-agent-termux-phone-edge-mcp": {
+        "port": 8000,
+        "endpoint": "http://127.0.0.1:8000/mcp",
+        "reachable": true,
+        "tool_count": 7,
+        "tools": [
+          "get_battery_status",
+          "get_wifi_info",
+          "read_clipboard",
+          "write_clipboard",
+          "send_notification",
+          "toast_message",
+          "speak_text"
+        ],
+        "battery_probe_ok": true,
+        "wifi_probe_ok": true
+      },
+      "ctr-agent-microllm-llama-worker-mcp": {
+        "port": 8010,
+        "endpoint": "http://127.0.0.1:8010/mcp",
+        "reachable": true,
+        "tool_count": 4,
+        "tools": [
+          "route_intent",
+          "condense_notification",
+          "draft_tool_args",
+          "worker_health"
+        ],
+        "worker_health": {
+          "mcp_server": "MicroLLM-Workers",
+          "llama_url": "http://127.0.0.1:8080/v1/chat/completions",
+          "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "llama_server_online": false,
+          "fallback_rules_enabled": true,
+          "detail": ""
+        },
+        "sample_route": {
+          "target": "kernel_log",
+          "confidence": 0.9047,
+          "raw_score": 0.7289,
+          "backend": "hybrid_minilm384+synaptic_neural_latent128",
+          "llama_note": "Client error '404 Not Found' for url 'http://127.0.0.1:8080/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+        },
+        "sample_condense": {
+          "summary": "Quality control schema and connectivity verification completed across all 39",
+          "backend": "deterministic_fallback",
+          "llama_note": "Client error '404 Not Found' for url 'http://127.0.0.1:8080/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+        }
+      },
+      "ctr-agent-nested-microllm-crostini-router": {
+        "port": 8020,
+        "endpoint": "http://127.0.0.1:8020/mcp",
+        "reachable": true,
+        "tool_count": 4,
+        "tools": [
+          "list_mesh_topology",
+          "nested_dispatch",
+          "relay_condensed_alert",
+          "nested_batch_dispatch"
+        ],
+        "topology_probe": {
+          "xt2271dl": {
+            "url": "http://127.0.0.1:8000/mcp",
+            "reachable": true,
+            "tool_count": 7,
+            "tools": [
+              "get_battery_status",
+              "get_wifi_info",
+              "read_clipboard",
+              "write_clipboard",
+              "send_notification",
+              "toast_message",
+              "speak_text"
+            ]
+          },
+          "xt2615_1": {
+            "url": "http://127.0.0.1:8001/mcp",
+            "reachable": false,
+            "error": "Client failed to connect: All connection attempts failed"
+          },
+          "microllm": {
+            "url": "http://127.0.0.1:8010/mcp",
+            "reachable": true,
+            "tool_count": 4,
+            "tools": [
+              "route_intent",
+              "condense_notification",
+              "draft_tool_args",
+              "worker_health"
+            ]
+          },
+          "chrome_dom": {
+            "url": "http://127.0.0.1:8030/mcp",
+            "reachable": false,
+            "error": "Client failed to connect: All connection attempts failed"
+          }
+        },
+        "nested_dispatch_phone_ok": true,
+        "nested_dispatch_kernel_ok": true,
+        "relay_condensed_alert_ok": true
+      }
+    }
+  },
+  "goal_evaluation": {
+    "api_dollar_spend_usd": 0.0,
+    "api_tokens_spent": 0,
+    "intent_routing_benchmark": {
+      "test_cases": 18,
+      "baseline_keyword_accuracy_pct": 88.89,
+      "neural_hybrid_accuracy_pct": 100.0,
+      "accuracy_gain_pct_points": 11.11,
+      "batch_latency_ms_uncached": 145.01,
+      "batch_throughput_qps_uncached": 124.1,
+      "batch_latency_ms_cached": 1.44,
+      "batch_throughput_qps_cached": 12491.8,
+      "neural_checkpoint_loaded": true
+    },
+    "retrieval_and_packing_benchmark": {
+      "queries_tested": 4,
+      "corpus_chunks": 3536,
+      "legacy_duckdb_disk_ms": 396.18,
+      "optimized_mmap_blas_uncached_ms": 105.55,
+      "optimized_mmap_blas_cached_ms": 11.06,
+      "speedup_uncached_x": 3.75,
+      "speedup_cached_x": 35.82,
+      "avg_raw_baseline_tokens": 8692.5,
+      "avg_packed_tokens": 366.5,
+      "avg_token_savings_pct": 92.47
+    }
+  },
+  "agent_entities": [
+    {
+      "entity_index": 1,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-consensus-verification-loop",
+      "slug": "consensus-verification-loop-agent",
+      "display_name": "Cobo-San Consensus Verification Loop Agent",
+      "port": 8101,
+      "bound_model": "DeepSeek-R1-70B-Security-Engine",
+      "fallback_model": "gemini-4-carbon",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 2,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-custom-grant-bots-pwsh",
+      "slug": "custom-grant-bots-pwsh-agent",
+      "display_name": "Custom Grant Bots Automated Discovery & Alerting PowerShell Agent",
+      "port": 8105,
+      "bound_model": "gemini-4-neon",
+      "fallback_model": "Qwen-2.5-Coder-32B",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 3,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-ddh-integrity-vault-lock",
+      "slug": "ddh-model-integrity-vault-lock-agent",
+      "display_name": "DDH Model Integrity Hasher & Systemwide Read-Only Vault Lock Agent",
+      "port": 8103,
+      "bound_model": "sovereign-airgapped-gemma3-4b-it",
+      "fallback_model": "gemini-helium",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 4,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-dynamic-quad-model-router",
+      "slug": "dynamic-quad-model-router-agent",
+      "display_name": "UAO Dynamic Quad-Model Classifier & Prompt Router Agent",
+      "port": 8080,
+      "bound_model": "intel-onemkl-hyper-kernel-router",
+      "fallback_model": "gemini-helium",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 5,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-embedded-tracer-telemetry",
+      "slug": "embedded-tracer-telemetry-agent",
+      "display_name": "Antigravity Core Embedded Tracer & Execution Telemetry Agent",
+      "port": 8104,
+      "bound_model": "synaptic-self-healing-net-v1",
+      "fallback_model": "gemini-4-hydrogen",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 6,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-kernel-exo-p2p-genomics-mcp",
+      "slug": "kernel-exo-p2p-genomics-mcp-agent",
+      "display_name": "Exo Local P2P llama.cpp Cluster Mesh & CEGR ScriptManager Genomics MCP Agent (Port 8109 / GUI 52415)",
+      "port": 8109,
+      "bound_model": "Codestral-22B-v0.1-Q5_K_M",
+      "fallback_model": "gemini-helium",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 7,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-kernel-memory-dataflow-validation-mcp",
+      "slug": "kernel-memory-dataflow-validation-mcp-agent",
+      "display_name": "Locutus Neuro-Dataflow Memory, Binary IPC & Zero-Error Validation MCP Agent (Ports 8101-8103)",
+      "port": 8103,
+      "bound_model": "synaptic-self-healing-net-v1",
+      "fallback_model": "gemini-helium",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 8,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-kernel-weblauncher-spark-mcp",
+      "slug": "kernel-weblauncher-spark-antigravity-mcp-agent",
+      "display_name": "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108)",
+      "port": 8106,
+      "bound_model": "Llama-3.3-70B-Instruct",
+      "fallback_model": "gemini-4-neon",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 9,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-locutus-709-tridrive-clone",
+      "slug": "kernel-locutus-709-tridrive-clone-agent",
+      "display_name": "Locutus_709 (Agent_709) Tri-Drive Read-Only Replicated Clone MCP Agent (Port 8709)",
+      "port": 8709,
+      "bound_model": "Qwen-2.5-Coder-32B",
+      "fallback_model": "gemini-4-neon",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 10,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-master-assembly-orchestrator",
+      "slug": "master-assembly-orchestrator-agent",
+      "display_name": "Cobo-San Master Assembly Orchestrator Agent (Port 8081)",
+      "port": 8081,
+      "bound_model": "Llama-3.3-70B-Instruct",
+      "fallback_model": "gemini-4-neon",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 11,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-microllm-llama-worker-mcp",
+      "slug": "microllm-llama-worker-mcp-agent",
+      "display_name": "Micro-LLM Mixture-of-Small-Experts FastMCP Worker",
+      "port": 8010,
+      "bound_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "fallback_model": "gemini-4-hydrogen",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 12,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-mirror1-skill-manager",
+      "slug": "mirror-1-skill-manager-agent",
+      "display_name": "Cobo-San Mirror 1 Skill Manager Agent (Port 8082)",
+      "port": 8082,
+      "bound_model": "Codestral-22B-v0.1-Q5_K_M",
+      "fallback_model": "gemini-helium",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 13,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-mirror2-vector-manager",
+      "slug": "mirror-2-vector-manager-agent",
+      "display_name": "Cobo-San Mirror 2 Vector Node Manager Agent (Port 8083)",
+      "port": 8083,
+      "bound_model": "gemini-embedding-2+all-MiniLM-L6-v2",
+      "fallback_model": "gemini-helium",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 14,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-mirror3-env-manager",
+      "slug": "mirror-3-env-manager-agent",
+      "display_name": "Cobo-San Mirror 3 Environment & Extensions Manager Agent (Port 8084)",
+      "port": 8084,
+      "bound_model": "Qwen-2.5-Coder-32B",
+      "fallback_model": "gemini-4-hydrogen",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 15,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-nested-microllm-crostini-router",
+      "slug": "nested-microllm-crostini-router-agent",
+      "display_name": "Crostini Nested Micro-LLM MCP Router & Synaptic Kernel Relay",
+      "port": 8020,
+      "bound_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "fallback_model": "gemini-helium",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 16,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-qenta-captain-23qubit",
+      "slug": "qenta-captain-23qubit-agent",
+      "display_name": "QENTA-PRIME Captain Agent (23-Qubit Ring-Buffer Itinerant AI)",
+      "port": 8102,
+      "bound_model": "Llama-3.3-70B-Instruct",
+      "fallback_model": "gemini-4-carbon",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 17,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-rag-cosine-search",
+      "slug": "agent-rag-cosine-search-agent",
+      "display_name": "Cobo-San Agent RAG Cosine Vector Search Engine (Port 8085)",
+      "port": 8085,
+      "bound_model": "gemini-embedding-2+all-MiniLM-L6-v2",
+      "fallback_model": "synaptic-self-healing-net-v1",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 18,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-synaptic-architect",
+      "slug": "synaptic-architect-agent",
+      "display_name": "Synaptic 3-Way Matrix Architect & Self-Healing Coordinator Agent",
+      "port": 8100,
+      "bound_model": "gemini-4-carbon",
+      "fallback_model": "gemini-4-neon",
+      "status": "rebuilt_ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 19,
+      "entity_kind": "standalone_agent_container",
+      "id": "ctr-agent-termux-phone-edge-mcp",
+      "slug": "termux-phone-edge-mcp-agent",
+      "display_name": "Android Termux-API Edge FastMCP Server (XT2271DL / XT2615-1)",
+      "port": 8000,
+      "bound_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "fallback_model": "gemini-4-hydrogen",
+      "status": "ready",
+      "in_fleet_compose": true,
+      "entrypoint_syntax_ok": true,
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    }
+  ],
+  "agent_connectivity": [
+    {
+      "id": "ctr-agent-consensus-verification-loop",
+      "registered_port": 8101,
+      "probed_port": 8101,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 283.01,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-custom-grant-bots-pwsh",
+      "registered_port": 8105,
+      "probed_port": 8105,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 258.26,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-ddh-integrity-vault-lock",
+      "registered_port": 8103,
+      "probed_port": 8103,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 253.38,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-dynamic-quad-model-router",
+      "registered_port": 8080,
+      "probed_port": 19003,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 258.22,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-embedded-tracer-telemetry",
+      "registered_port": 8104,
+      "probed_port": 8104,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 256.25,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-kernel-exo-p2p-genomics-mcp",
+      "registered_port": 8109,
+      "probed_port": 8109,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": null,
+      "latency_ms": 254.01,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-kernel-memory-dataflow-validation-mcp",
+      "registered_port": 8103,
+      "probed_port": 8103,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": null,
+      "latency_ms": 261.02,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-kernel-weblauncher-spark-mcp",
+      "registered_port": 8106,
+      "probed_port": 8106,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": null,
+      "latency_ms": 254.38,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-locutus-709-tridrive-clone",
+      "registered_port": 8709,
+      "probed_port": 8709,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": null,
+      "latency_ms": 258.08,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-master-assembly-orchestrator",
+      "registered_port": 8081,
+      "probed_port": 8081,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 256.12,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-microllm-llama-worker-mcp",
+      "registered_port": 8010,
+      "probed_port": 8010,
+      "protocol": "streamable-http-fastmcp",
+      "reachable": true,
+      "tool_count": 4,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-mirror1-skill-manager",
+      "registered_port": 8082,
+      "probed_port": 8082,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 285.87,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-mirror2-vector-manager",
+      "registered_port": 8083,
+      "probed_port": 8083,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 255.59,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-mirror3-env-manager",
+      "registered_port": 8084,
+      "probed_port": 8084,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 253.02,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-nested-microllm-crostini-router",
+      "registered_port": 8020,
+      "probed_port": 8020,
+      "protocol": "streamable-http-fastmcp",
+      "reachable": true,
+      "tool_count": 4,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-qenta-captain-23qubit",
+      "registered_port": 8102,
+      "probed_port": 8102,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 255.19,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-rag-cosine-search",
+      "registered_port": 8085,
+      "probed_port": 8085,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 268.05,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-synaptic-architect",
+      "registered_port": 8100,
+      "probed_port": 8100,
+      "protocol": "http-json-gateway",
+      "reachable": true,
+      "identity_verified": true,
+      "post_dispatch_ok": true,
+      "latency_ms": 253.32,
+      "status": "ONLINE_VERIFIED"
+    },
+    {
+      "id": "ctr-agent-termux-phone-edge-mcp",
+      "registered_port": 8000,
+      "probed_port": 8000,
+      "protocol": "streamable-http-fastmcp",
+      "reachable": true,
+      "tool_count": 7,
+      "status": "ONLINE_VERIFIED"
+    }
+  ],
+  "cluster_entities": [
+    {
+      "entity_index": 20,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-antigravity-orchestrator",
+      "display_name": "Antigravity Planner-Executor-Verifier Cluster",
+      "topology": "hierarchical-planner-fanout",
+      "coordinator_model_container": "ctr-model-gemini-4-neon",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "https://gemini-api-docs-mcp.dev",
+        "https://colaboratory.googleapis.com/mcp"
+      ],
+      "replicas": 4,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 21,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-dual-motorola-crostini-nested-microllm",
+      "display_name": "01234 MicroLLM — Dual Motorola Tailscale Edge + Crostini Nested FastMCP Cluster",
+      "topology": "tailscale-nested-microllm-router-mesh",
+      "coordinator_model_container": "ctr-local-microllm-qwen25-05b-llama-cpp",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://<tailscale-xt2271dl>:8000/mcp",
+        "http://<tailscale-xt2615-1>:8000/mcp",
+        "http://<tailscale-xt2615-1>:8010/mcp",
+        "http://127.0.0.1:8020/mcp"
+      ],
+      "replicas": 4,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 22,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-qenta-multimodal-directors",
+      "display_name": "QENTA Synaptic Multimodal Director & Managers Cluster",
+      "topology": "dual-bus-multiplexed-directors",
+      "coordinator_model_container": "ctr-model-gemini-4-carbon",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 5,
+      "mcp_endpoints": [
+        "synaptic_dual_bus://router:8082",
+        "https://gemini-api-docs-mcp.dev"
+      ],
+      "replicas": 5,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 23,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-anaconda-fastbuild-intel-aipc",
+      "display_name": "Anaconda Master AI Platform (16D Vector RAG + On-Prem PSM) & Intel AI PC OpenVINO 2026.2 Fast-Build Cluster",
+      "topology": "4tier-anaconda-openvino-fastbuild-mesh",
+      "coordinator_model_container": "ctr-local-intel-onemkl-hyper-router",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://localhost:8089/openvino_onemkl",
+        "http://localhost:8108/anaconda_studio"
+      ],
+      "replicas": 4,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 24,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-cobo-7microservice-golden-stack",
+      "display_name": "Cobo Golden System 7-Microservice Stack (Cockpit HUD + 13-Kernel MCP + Alma/Ubuntu/FreeBSD)",
+      "topology": "decoupled-7-microservice-mesh",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 7,
+      "mcp_endpoints": [
+        "http://localhost:9999/orchestrator",
+        "http://localhost:8080/mcp-router"
+      ],
+      "replicas": 7,
+      "status": "rebuilt_ready",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 25,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-cobo-mirror-assembly-ring",
+      "display_name": "Cobo-San Master Assembly & Tri-Mirror Managers Cluster (Ports 8081-8085)",
+      "topology": "leader-tri-mirror-rag-ring",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 5,
+      "mcp_endpoints": [
+        "http://localhost:8081/mcp",
+        "http://localhost:8085/rag"
+      ],
+      "replicas": 5,
+      "status": "rebuilt_ready",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 26,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-freebsd15-8tier-ddh-ramstream",
+      "display_name": "FreeBSD 15 Bare-Metal Hyper-V 8-Tier Parallel Matrix & DDR5 RAM-Stream / Read-Only NVMe (:ro / chmod 444) Cluster",
+      "topology": "8tier-ddr5-ramstream-ddh-readonly-stack",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://localhost:8088/freebsd15_bridge",
+        "http://localhost:8089/ddr5_ramstream"
+      ],
+      "replicas": 4,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 27,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-hyperv-architect",
+      "display_name": "Hyper-V Architect & PowerShell Conductor Containerized Cluster",
+      "topology": "conductor-worker-pipeline",
+      "coordinator_model_container": "ctr-local-qenta-qwen25-coder-32b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 1,
+      "roster_agent_count": 2,
+      "mcp_endpoints": [
+        "pwsh_mcp://hyperv-conductor:8088"
+      ],
+      "replicas": 2,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 28,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-living-repo-avx2-cobo",
+      "display_name": "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster",
+      "topology": "local-simd-worker-ring",
+      "coordinator_model_container": "ctr-local-living-avx2-simd",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 2,
+      "roster_agent_count": 3,
+      "mcp_endpoints": [
+        "local_ipc://living-repo-mcp:8085"
+      ],
+      "replicas": 3,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 29,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-locutus-prime-709-tridrive",
+      "display_name": "Locutus Prime Neural Gateway (19-20 MCP Kernels / 105 Routes) & Locutus_709 Tri-Drive Read-Only Clone Cluster",
+      "topology": "tri-drive-readonly-neural-gateway",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://localhost:8090/locutus_prime",
+        "http://localhost:8709/kernel_locutus_709_mcp",
+        "http://localhost:8100/conductor"
+      ],
+      "replicas": 4,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 30,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-microsoft-foundry-mesh",
+      "display_name": "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster",
+      "topology": "federated-gateway-cluster",
+      "coordinator_model_container": "ctr-ext-microsoft-foundry-gateway",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 2,
+      "roster_agent_count": 2,
+      "mcp_endpoints": [
+        "https://gemini-api-docs-mcp.dev"
+      ],
+      "replicas": 2,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 31,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-multimodal-av-voice-tunnel-bridge",
+      "display_name": "Multi-Modal Voice/Vision/Video Production Pipeline (Ports 8094-8099) & Synaptic Vault HTTPS/Tunnel MCP Bridge Cluster",
+      "topology": "multimodal-av-and-vault-tunnel-bridge",
+      "coordinator_model_container": "ctr-model-gemini-live-omni",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://localhost:8094/voice_mcp",
+        "http://localhost:8096/vision_mcp",
+        "http://localhost:8097/media_mcp",
+        "http://localhost:8112/vault_bridge_mcp"
+      ],
+      "replicas": 4,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 32,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-neuro-dataflow-3node-loops",
+      "display_name": "Locutus Neuro-Dataflow 3-Node Cluster Hierarchy (2 Loop Agents/Node + Memory/Dataflow/Validation MCPs)",
+      "topology": "conductor-3node-dual-loop-neuro-dataflow",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 5,
+      "mcp_endpoints": [
+        "http://localhost:8100/conductor",
+        "http://localhost:8101/kernel_memory_mcp",
+        "http://localhost:8102/kernel_dataflow_mcp",
+        "http://localhost:8103/kernel_validation_mcp"
+      ],
+      "replicas": 9,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 33,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-qenta-v17-quantum-mesh",
+      "display_name": "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster",
+      "topology": "dual-bus-multiplexed-mesh",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 5,
+      "roster_agent_count": 5,
+      "mcp_endpoints": [
+        "synaptic_ipc://dual-bus-router:8082",
+        "https://gemini-api-docs-mcp.dev"
+      ],
+      "replicas": 6,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 34,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-sovereign-alma-freebsd",
+      "display_name": "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster",
+      "topology": "multi-os-container-fleet",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 2,
+      "roster_agent_count": 3,
+      "mcp_endpoints": [
+        "https://colaboratory.googleapis.com/mcp"
+      ],
+      "replicas": 3,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 35,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-uao-airgapped-vectors",
+      "display_name": "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster",
+      "topology": "airgapped-prospective-stream",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 2,
+      "roster_agent_count": 2,
+      "mcp_endpoints": [
+        "synaptic_stream://3way-matrix-io/synaptic_io.stream"
+      ],
+      "replicas": 2,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 36,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-rebuilt-weblauncher-spark-exo-p2p",
+      "display_name": "Antigravity WebLauncher, Spark Gemini, Anaconda Studio & Exo P2P Cluster Stack (Ports 8106-8109 & GUI 52415)",
+      "topology": "weblauncher-spark-exo-p2p-mesh",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "http://localhost:8106/weblauncher",
+        "http://localhost:8107/spark_gemini",
+        "http://localhost:8108/antigravity",
+        "http://localhost:8109/exo_cluster",
+        "http://localhost:52415"
+      ],
+      "replicas": 4,
+      "status": "rebuilt_active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 37,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-remote-colab-compute-pool",
+      "display_name": "Remote Sandbox & Colab GPU Compute Cluster",
+      "topology": "elastic-worker-pool",
+      "coordinator_model_container": "ctr-model-gemini-4-neon",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 2,
+      "roster_agent_count": 3,
+      "mcp_endpoints": [
+        "https://colaboratory.googleapis.com/mcp"
+      ],
+      "replicas": 3,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 38,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-skill-and-extension-forge",
+      "display_name": "Autonomous Skill, Tool & Extension Forge Cluster",
+      "topology": "staged-pipeline",
+      "coordinator_model_container": "ctr-model-gemini-4-neon",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "https://gemini-api-docs-mcp.dev"
+      ],
+      "replicas": 4,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    },
+    {
+      "entity_index": 39,
+      "entity_kind": "multi_agent_cluster_container",
+      "id": "cluster-synaptic-3way-self-healing",
+      "display_name": "3-Way Matrix ETL, Self-Healing & Teaching Cluster",
+      "topology": "closed-loop-ring",
+      "coordinator_model_container": "ctr-model-synaptic-brain-net",
+      "coordinator_registered_in_model_containers": true,
+      "worker_count": 3,
+      "roster_agent_count": 4,
+      "mcp_endpoints": [
+        "https://gemini-api-docs-mcp.dev"
+      ],
+      "replicas": 4,
+      "status": "active",
+      "drive_mirror_ok": true,
+      "repo_mirror_ok": true,
+      "schema_valid": true,
+      "errors": []
+    }
+  ],
+  "cluster_connectivity": [
+    {
+      "id": "cluster-antigravity-orchestrator",
+      "display_name": "Antigravity Planner-Executor-Verifier Cluster",
+      "topology": "hierarchical-planner-fanout",
+      "coordinator_container": "ctr-model-gemini-4-neon",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 7213.4,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-dual-motorola-crostini-nested-microllm",
+      "display_name": "01234 MicroLLM — Dual Motorola Tailscale Edge + Crostini Nested FastMCP Cluster",
+      "topology": "tailscale-nested-microllm-router-mesh",
+      "coordinator_container": "ctr-local-microllm-qwen25-05b-llama-cpp",
+      "bound_models_count": 3,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 267.85,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-qenta-multimodal-directors",
+      "display_name": "QENTA Synaptic Multimodal Director & Managers Cluster",
+      "topology": "dual-bus-multiplexed-directors",
+      "coordinator_container": "ctr-model-gemini-4-carbon",
+      "bound_models_count": 4,
+      "routed_agents_count": 5,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 241.6,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-anaconda-fastbuild-intel-aipc",
+      "display_name": "Anaconda Master AI Platform (16D Vector RAG + On-Prem PSM) & Intel AI PC OpenVINO 2026.2 Fast-Build Cluster",
+      "topology": "4tier-anaconda-openvino-fastbuild-mesh",
+      "coordinator_container": "ctr-local-intel-onemkl-hyper-router",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 282.89,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-cobo-7microservice-golden-stack",
+      "display_name": "Cobo Golden System 7-Microservice Stack (Cockpit HUD + 13-Kernel MCP + Alma/Ubuntu/FreeBSD)",
+      "topology": "decoupled-7-microservice-mesh",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 6,
+      "routed_agents_count": 7,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 250.61,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-cobo-mirror-assembly-ring",
+      "display_name": "Cobo-San Master Assembly & Tri-Mirror Managers Cluster (Ports 8081-8085)",
+      "topology": "leader-tri-mirror-rag-ring",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 5,
+      "routed_agents_count": 5,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 265.02,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-freebsd15-8tier-ddh-ramstream",
+      "display_name": "FreeBSD 15 Bare-Metal Hyper-V 8-Tier Parallel Matrix & DDR5 RAM-Stream / Read-Only NVMe (:ro / chmod 444) Cluster",
+      "topology": "8tier-ddr5-ramstream-ddh-readonly-stack",
+      "coordinator_container": "ctr-local-sovereign-kernel-llm",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 240.87,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-hyperv-architect",
+      "display_name": "Hyper-V Architect & PowerShell Conductor Containerized Cluster",
+      "topology": "conductor-worker-pipeline",
+      "coordinator_container": "ctr-local-qenta-qwen25-coder-32b",
+      "bound_models_count": 2,
+      "routed_agents_count": 2,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 233.88,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-living-repo-avx2-cobo",
+      "display_name": "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster",
+      "topology": "local-simd-worker-ring",
+      "coordinator_container": "ctr-local-living-avx2-simd",
+      "bound_models_count": 3,
+      "routed_agents_count": 3,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 226.34,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-locutus-prime-709-tridrive",
+      "display_name": "Locutus Prime Neural Gateway (19-20 MCP Kernels / 105 Routes) & Locutus_709 Tri-Drive Read-Only Clone Cluster",
+      "topology": "tri-drive-readonly-neural-gateway",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 250.45,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-microsoft-foundry-mesh",
+      "display_name": "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster",
+      "topology": "federated-gateway-cluster",
+      "coordinator_container": "ctr-ext-microsoft-foundry-gateway",
+      "bound_models_count": 2,
+      "routed_agents_count": 2,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 260.54,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-multimodal-av-voice-tunnel-bridge",
+      "display_name": "Multi-Modal Voice/Vision/Video Production Pipeline (Ports 8094-8099) & Synaptic Vault HTTPS/Tunnel MCP Bridge Cluster",
+      "topology": "multimodal-av-and-vault-tunnel-bridge",
+      "coordinator_container": "ctr-model-gemini-live-omni",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 254.65,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-neuro-dataflow-3node-loops",
+      "display_name": "Locutus Neuro-Dataflow 3-Node Cluster Hierarchy (2 Loop Agents/Node + Memory/Dataflow/Validation MCPs)",
+      "topology": "conductor-3node-dual-loop-neuro-dataflow",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 5,
+      "routed_agents_count": 5,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 278.14,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-qenta-v17-quantum-mesh",
+      "display_name": "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster",
+      "topology": "dual-bus-multiplexed-mesh",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 5,
+      "routed_agents_count": 5,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 242.18,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-sovereign-alma-freebsd",
+      "display_name": "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster",
+      "topology": "multi-os-container-fleet",
+      "coordinator_container": "ctr-local-sovereign-kernel-llm",
+      "bound_models_count": 3,
+      "routed_agents_count": 3,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 231.15,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-uao-airgapped-vectors",
+      "display_name": "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster",
+      "topology": "airgapped-prospective-stream",
+      "coordinator_container": "ctr-local-sovereign-kernel-llm",
+      "bound_models_count": 2,
+      "routed_agents_count": 2,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 211.85,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-rebuilt-weblauncher-spark-exo-p2p",
+      "display_name": "Antigravity WebLauncher, Spark Gemini, Anaconda Studio & Exo P2P Cluster Stack (Ports 8106-8109 & GUI 52415)",
+      "topology": "weblauncher-spark-exo-p2p-mesh",
+      "coordinator_container": "ctr-local-qenta-llama33-70b",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 274.16,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-remote-colab-compute-pool",
+      "display_name": "Remote Sandbox & Colab GPU Compute Cluster",
+      "topology": "elastic-worker-pool",
+      "coordinator_container": "ctr-model-gemini-4-neon",
+      "bound_models_count": 3,
+      "routed_agents_count": 3,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 267.34,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-skill-and-extension-forge",
+      "display_name": "Autonomous Skill, Tool & Extension Forge Cluster",
+      "topology": "staged-pipeline",
+      "coordinator_container": "ctr-model-gemini-4-neon",
+      "bound_models_count": 3,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 251.8,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    },
+    {
+      "id": "cluster-synaptic-3way-self-healing",
+      "display_name": "3-Way Matrix ETL, Self-Healing & Teaching Cluster",
+      "topology": "closed-loop-ring",
+      "coordinator_container": "ctr-model-synaptic-brain-net",
+      "bound_models_count": 4,
+      "routed_agents_count": 4,
+      "retrieved_context_anchors": 4,
+      "dispatch_latency_ms": 216.7,
+      "dispatch_logged": true,
+      "status": "DISPATCH_VERIFIED"
+    }
+  ]
+}

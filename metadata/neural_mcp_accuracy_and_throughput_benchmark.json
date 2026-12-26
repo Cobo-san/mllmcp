@@ -1,40 +1,40 @@
 {
-  "_updated_at": "2026-12-26T05:56:23Z",
+  "_updated_at": "2026-12-26T20:54:18Z",
   "_schema": "synaptic.metadata.v1",
-  "goal_prompt": "plugin install check",
+  "goal_prompt": "Read the manifest in /content/nested_microllm_mcp/agent.md and execute schema and connectivity checks across the 39 registered entities",
   "goal_route": {
-    "target": "chrome_dom",
-    "confidence": 0.4692,
-    "raw_score": 0.4717,
+    "target": "kernel_log",
+    "confidence": 0.5783,
+    "raw_score": 0.4327,
     "backend": "hybrid_minilm384+synaptic_neural_latent128"
   },
   "top_packed_anchors": [
     {
-      "chunk_uid": "chk_3993bd93e1f46124",
-      "category": "automation",
-      "rank_score": 0.5788,
-      "packed_tokens": 120,
-      "raw_tokens": 952,
-      "source": "AnacondaDocsBackend.ps1"
-    },
-    {
-      "chunk_uid": "chk_757ec6781cfc56bc",
+      "chunk_uid": "chk_85f530575b418694",
       "category": "knowledge",
-      "rank_score": 0.5783,
-      "packed_tokens": 120,
-      "raw_tokens": 120,
-      "source": "skills/microsoft-foundry/foundry-agent/create/references/tool-azure-ai-search.md"
+      "rank_score": 0.6138,
+      "packed_tokens": 119,
+      "raw_tokens": 132,
+      "source": "skills/microsoft-foundry/foundry-agent/create/references/sdk-operations.md"
     },
     {
-      "chunk_uid": "chk_7caee2e48c9a1a93",
-      "category": "agents",
-      "rank_score": 0.5359,
+      "chunk_uid": "chk_88957dba07fc3941",
+      "category": "clusters",
+      "rank_score": 0.6045,
       "packed_tokens": 119,
-      "raw_tokens": 567,
-      "source": "Antigravity_Gemini_Cloud_Vault/living_repository/.dat link/CMakeConfigureLog.yaml"
+      "raw_tokens": 436,
+      "source": ".agents/containers/clusters/cluster-dual-motorola-crostini-nested-microllm/cluster_manifest.json"
+    },
+    {
+      "chunk_uid": "chk_6818437291505faa",
+      "category": "knowledge",
+      "rank_score": 0.6002,
+      "packed_tokens": 119,
+      "raw_tokens": 223,
+      "source": "skills/microsoft-foundry/foundry-agent/trace/references/analyze-failures.md"
     }
   ],
-  "token_savings_pct": 86.79,
+  "token_savings_pct": 86.26,
   "performance_evaluation": {
     "api_dollar_spend_usd": 0.0,
     "api_tokens_spent": 0,
@@ -43,20 +43,20 @@
       "baseline_keyword_accuracy_pct": 88.89,
       "neural_hybrid_accuracy_pct": 100.0,
       "accuracy_gain_pct_points": 11.11,
-      "batch_latency_ms_uncached": 214.23,
-      "batch_throughput_qps_uncached": 84.0,
-      "batch_latency_ms_cached": 1.99,
-      "batch_throughput_qps_cached": 9041.1,
+      "batch_latency_ms_uncached": 145.01,
+      "batch_throughput_qps_uncached": 124.1,
+      "batch_latency_ms_cached": 1.44,
+      "batch_throughput_qps_cached": 12491.8,
       "neural_checkpoint_loaded": true
     },
     "retrieval_and_packing_benchmark": {
       "queries_tested": 4,
-      "corpus_chunks": 3537,
-      "legacy_duckdb_disk_ms": 608.64,
-      "optimized_mmap_blas_uncached_ms": 169.52,
-      "optimized_mmap_blas_cached_ms": 18.75,
-      "speedup_uncached_x": 3.59,
-      "speedup_cached_x": 32.46,
+      "corpus_chunks": 3536,
+      "legacy_duckdb_disk_ms": 396.18,
+      "optimized_mmap_blas_uncached_ms": 105.55,
+      "optimized_mmap_blas_cached_ms": 11.06,
+      "speedup_uncached_x": 3.75,
+      "speedup_cached_x": 35.82,
       "avg_raw_baseline_tokens": 8692.5,
       "avg_packed_tokens": 366.5,
       "avg_token_savings_pct": 92.47
