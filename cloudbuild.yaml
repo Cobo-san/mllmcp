@@ -1,0 +1,52 @@
+timeout: 3600s
+substitutions:
+  _GAR_LOCATION: us-central1
+  _GAR_DOCKER_REPO: mllmcp-containers
+  _GAR_GENERIC_REPO: mllmcp-bundles
+  _IMAGE_TAG: latest
+steps:
+- id: ensure-gar-repositories
+  name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+  entrypoint: bash
+  args:
+  - -c
+  - gcloud artifacts repositories describe ${_GAR_DOCKER_REPO} --location=${_GAR_LOCATION}
+    >/dev/null 2>&1 || gcloud artifacts repositories create ${_GAR_DOCKER_REPO} --repository-format=docker
+    --location=${_GAR_LOCATION} --description='mllmcp & Synaptic 3-Way Matrix Model
+    and Agent Containers'; gcloud artifacts repositories describe ${_GAR_GENERIC_REPO}
+    --location=${_GAR_LOCATION} >/dev/null 2>&1 || gcloud artifacts repositories create
+    ${_GAR_GENERIC_REPO} --repository-format=generic --location=${_GAR_LOCATION} --description='mllmcp
+    Cluster Stacks, Zstd Parquets, Skills & SFT Datasets'
+- id: build-and-push-41-oci-containers
+  name: gcr.io/cloud-builders/docker
+  entrypoint: bash
+  args:
+  - -c
+  - "set -euo pipefail\nPREFIX=\"${_GAR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_GAR_DOCKER_REPO}\"\
+    \nfor mdir in .agents/containers/models/*/; do\n  cid=$(basename \"$mdir\")\n\
+    \  df=\"${mdir}Dockerfile.codespaces\"; [[ -f \"$df\" ]] || df=\"${mdir}Dockerfile\"\
+    \n  docker build -f \"$df\" -t \"${PREFIX}/${cid}:${_IMAGE_TAG}\" \"$mdir\"\n\
+    \  docker push \"${PREFIX}/${cid}:${_IMAGE_TAG}\"\ndone\nfor adir in .agents/containers/agents/*/;\
+    \ do\n  cid=$(basename \"$adir\")\n  docker build -f \"${adir}Dockerfile\" -t\
+    \ \"${PREFIX}/${cid}:${_IMAGE_TAG}\" \"$adir\"\n  docker push \"${PREFIX}/${cid}:${_IMAGE_TAG}\"\
+    \ndone\n"
+- id: upload-generic-bundles-to-gar
+  name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+  entrypoint: bash
+  args:
+  - -c
+  - 'set -euo pipefail
+
+    tar -czf /workspace/antigravity-skills-plugins.tar.gz .agents/skills .agents/plugins
+    .agents/rules
+
+    tar -czf /workspace/sub1b-sft-datasets.tar.gz datasets matrix_data artifact-registry.yaml
+    containers-catalog.yaml
+
+    gcloud artifacts generic upload --location=${_GAR_LOCATION} --repository=${_GAR_GENERIC_REPO}
+    --package=antigravity-skills-plugins --version=v1.0.0 --source=/workspace/antigravity-skills-plugins.tar.gz
+
+    gcloud artifacts generic upload --location=${_GAR_LOCATION} --repository=${_GAR_GENERIC_REPO}
+    --package=sub1b-sft-datasets --version=v1.0.0 --source=/workspace/sub1b-sft-datasets.tar.gz
+
+    '

@@ -21,6 +21,7 @@ Builds, deploys, and verifies **Nested Micro-LLM & Termux-API FastMCP Servers** 
 - `start_edge_ai.sh` — `Termux:Boot` wake-lock & watchdog supervisor
 - `install_termux_stack.sh` — One-shot Termux venv & package installer
 - `test_mesh.py` — Deterministic Tailscale & `--local-smoke` mesh verifier
+- `fast_append_indexer.py` — Cross-system O(1) byte-offset `.dat` / `append_ledger.jsonl` cursor indexer + SQLite WAL secondary B-Tree index accelerator (`--index-all`, `--append`, `--lookup-seq`)
 
 ## Colab / Cloud VM QC & Connectivity Verification Notes
 - **Pre-Flight**: Install `"mcp[cli]" fastmcp httpx pyyaml` if missing on fresh Colab runtimes, and hydrate scripts into `/content/nested_microllm_mcp/` without overwriting `agent.md` or `models/*.gguf`.

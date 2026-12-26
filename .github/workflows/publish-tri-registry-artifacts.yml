@@ -1,0 +1,86 @@
+name: Publish Artifacts to Google Artifact Registry, GitHub GHCR & Docker Hub
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish_google_gar:
+        description: 'Push to Google Cloud Artifact Registry (requires GCP_PROJECT_ID & GCP_SA_KEY secrets)'
+        required: false
+        default: 'true'
+      publish_dockerhub:
+        description: 'Push to Docker Hub (requires DOCKERHUB_USERNAME & DOCKERHUB_TOKEN secrets)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+jobs:
+  publish-tri-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mllmcp repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 & Build Wheel/SDist + Tarball Bundles
+        run: |
+          python3 -m pip install --upgrade pip build twine pyyaml
+          python3 -m build
+          mkdir -p dist_bundles
+          tar -czf dist_bundles/mllmcp-skills-and-plugins-v1.0.0.tar.gz .agents/skills .agents/plugins .agents/rules
+          tar -czf dist_bundles/mllmcp-20-cluster-stacks-v1.0.0.tar.gz .agents/containers/clusters
+          tar -czf dist_bundles/mllmcp-matrix-metadata-and-sft-v1.0.0.tar.gz datasets matrix_data artifact-registry.yaml containers-catalog.yaml
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to Docker Hub (if DOCKERHUB_TOKEN configured)
+        if: env.DOCKERHUB_TOKEN != ''
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME || github.repository_owner }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Authenticate to Google Cloud Artifact Registry (if GCP_SA_KEY configured)
+        if: env.GCP_SA_KEY != ''
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Build & Push All 41 Model + Agent Containers to GHCR (+ Docker Hub + Google GAR)
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME || github.repository_owner }}
+          HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          HAS_GCP: ${{ secrets.GCP_SA_KEY != '' && secrets.GCP_PROJECT_ID != '' }}
+        run: |
+          FLAGS='--github'
+          if [[ "$HAS_DOCKERHUB" == 'true' ]]; then FLAGS="$FLAGS --dockerhub"; fi
+          if [[ "$HAS_GCP" == 'true' ]]; then
+            gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+            FLAGS="$FLAGS --google"
+          fi
+          ./scripts/register_all_artifact_registries.sh $FLAGS
+
+      - name: Publish Python Wheel & Artifact Bundles to GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*
+            dist_bundles/*
+            artifact-registry.yaml
