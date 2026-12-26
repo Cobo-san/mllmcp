@@ -1,0 +1,82 @@
+{
+  "_updated_at": "2026-12-26T05:51:16Z",
+  "_schema": "synaptic.metadata.v1",
+  "task": "Verify nested quantized sub-1B Micro-LLM MCP mesh, neural self-healing brain, and curriculum class generation",
+  "route": {
+    "target": "kernel_log",
+    "confidence": 0.9161,
+    "raw_score": 0.5537,
+    "backend": "hybrid_minilm384+synaptic_neural_latent128"
+  },
+  "cluster_dispatch": {
+    "cluster_id": "cluster-synaptic-3way-self-healing",
+    "display_name": "3-Way Matrix ETL, Self-Healing & Teaching Cluster",
+    "topology": "closed-loop-ring",
+    "coordinator_container": "ctr-model-synaptic-brain-net",
+    "routed_agents": [
+      "vault-extractor",
+      "parallel-vectorizer",
+      "neural-healer",
+      "curriculum-teacher"
+    ],
+    "bound_models": [
+      "local-etl",
+      "all-MiniLM-L6-v2",
+      "synaptic-self-healing-net-v1",
+      "gemini-helium"
+    ],
+    "parallel_context_anchors": [
+      {
+        "chunk_uid": "chk_c14dacdf8eeb048a",
+        "primary_category": "knowledge",
+        "synaptic_rank": 0.6100999712944031,
+        "rel_path": ".agents/knowledge/synaptic-masterclass-mcp.md"
+      },
+      {
+        "chunk_uid": "chk_0b654d1cef682fae",
+        "primary_category": "knowledge",
+        "synaptic_rank": 0.5552999973297119,
+        "rel_path": ".agents/knowledge/nested-microllm-neural-mcp-bridge.md"
+      },
+      {
+        "chunk_uid": "chk_e0f59105d45a69d7",
+        "primary_category": "agents",
+        "synaptic_rank": 0.47940000891685486,
+        "rel_path": ".agents/agents/nested-microllm-crostini-router-agent.json"
+      },
+      {
+        "chunk_uid": "chk_694ab526c4d340c9",
+        "primary_category": "agents",
+        "synaptic_rank": 0.47920000553131104,
+        "rel_path": ".agents/agents/nested-microllm-crostini-router-agent.json"
+      }
+    ],
+    "timestamp": "2026-12-26T05:51:16Z"
+  },
+  "packed_anchors": [
+    {
+      "chunk_uid": "chk_0b654d1cef682fae",
+      "category": "knowledge",
+      "rank_score": 0.6948,
+      "packed_tokens": 123,
+      "raw_tokens": 138,
+      "source": ".agents/knowledge/nested-microllm-neural-mcp-bridge.md"
+    },
+    {
+      "chunk_uid": "chk_c14dacdf8eeb048a",
+      "category": "knowledge",
+      "rank_score": 0.6799,
+      "packed_tokens": 121,
+      "raw_tokens": 557,
+      "source": ".agents/knowledge/synaptic-masterclass-mcp.md"
+    },
+    {
+      "chunk_uid": "chk_88957dba07fc3941",
+      "category": "clusters",
+      "rank_score": 0.5781,
+      "packed_tokens": 119,
+      "raw_tokens": 436,
+      "source": ".agents/containers/clusters/cluster-dual-motorola-crostini-nested-microllm/cluster_manifest.json"
+    }
+  ]
+}

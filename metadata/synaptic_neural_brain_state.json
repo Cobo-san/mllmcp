@@ -1,0 +1,14 @@
+{
+  "_updated_at": "2026-12-26T05:51:09Z",
+  "_schema": "synaptic.metadata.v1",
+  "run_id": "rebuild_20261226_055055",
+  "total_chunks": 3536,
+  "space_id": "local_minilm_l6_v2_384d",
+  "vector_dim": 384,
+  "final_train_loss": 0.33124,
+  "healed_tags_count": 0,
+  "repair_queue_count": 458,
+  "curriculum_examples": 3532,
+  "checkpoint_path": "/content/3way_matrix_local/neural/self_healing_brain.pt",
+  "drive_checkpoint_path": "/content/drive/MyDrive/3way matrix/neural/self_healing_brain.pt"
+}

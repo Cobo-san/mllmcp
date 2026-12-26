@@ -389,14 +389,19 @@ echo "Workspace, 3-Way Matrix DB, Containers & Nested Micro-LLM MCP fully restor
         tf.add(LOCAL_USB_STAGE, arcname="MLLMCP_SYNAPTIC_3WAY_USB_VAULT")
     tar_sha256 = hashlib.sha256(tar_local.read_bytes()).hexdigest()
 
-    # Mirror unpacked USB directory tree + single-file .tar.gz archive to Google Drive & synaptic vault bridge
+    # Mirror single-file .tar.gz archive + SHA-256 + README + flash scripts to Google Drive & synaptic vault bridge
+    # (Avoids copying 2,000+ loose files over Google Drive FUSE while keeping 100% of the USB vault in the verified .tar.gz + local stage!)
     mirrored_locations: list[str] = []
     for dm in DRIVE_USB_MIRRORS:
         if dm.parent.exists():
             dm.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(LOCAL_USB_STAGE, dm, dirs_exist_ok=True)
+            shutil.copy2(tar_local, dm / tar_local.name)
+            (dm / f"{tar_local.name}.sha256").write_text(f"{tar_sha256}  {tar_local.name}\n", encoding="utf-8")
             shutil.copy2(tar_local, dm.parent / tar_local.name)
             (dm.parent / f"{tar_local.name}.sha256").write_text(f"{tar_sha256}  {tar_local.name}\n", encoding="utf-8")
+            # Also copy the flash/verify scripts & notebooks directly alongside the archive for instant access
+            shutil.copytree(usb_scripts_dir, dm / "06_usb_flash_and_verify_scripts", dirs_exist_ok=True)
+            shutil.copytree(nb_dir, dm / "01_notebooks", dirs_exist_ok=True)
             mirrored_locations.append(str(dm))
 
     # Also check if a physical USB mount exists at USB_MOUNT_PATH or /media/* or /mnt/usb*

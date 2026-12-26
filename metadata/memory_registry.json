@@ -5,7 +5,7 @@
     "architecture-and-3way-matrix-memory": {
       "memory_id": "architecture-and-3way-matrix-memory",
       "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
-      "updated_at": "2026-12-26T05:43:22Z",
+      "updated_at": "2026-12-26T05:50:34Z",
       "tags": [
         "architecture",
         "3way-matrix",
@@ -15,13 +15,13 @@
       ],
       "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
-      "sha256": "cf0875b9a292a7bb63b8b7a0a91abc980b4ed788640bfd37635c68e7d7b77dd7",
+      "sha256": "86735f9004cdd5e098078d866168825b6f278aaabd8f6122bd85b2e99d482620",
       "bytes": 1127
     },
     "session-rebuild-and-container-fleet-memory": {
       "memory_id": "session-rebuild-and-container-fleet-memory",
       "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
-      "updated_at": "2026-12-26T05:43:22Z",
+      "updated_at": "2026-12-26T05:50:34Z",
       "tags": [
         "rebuild",
         "drive-mount",
@@ -31,7 +31,7 @@
       ],
       "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
-      "sha256": "45d53a6c60e62b0bed9cb5d30d34ffc63c9ea42616a5a09229d3f210edebb038",
+      "sha256": "acccc79813aca9d8c4d1cb2dd90ee2fafeed6d3e9f929fdf457f0fe02edd4dde",
       "bytes": 1106
     },
     "latest-notebook-checkpoint-memory": {
@@ -117,7 +117,7 @@
     "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync": {
       "memory_id": "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync",
       "title": "mllmcp — Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync",
-      "updated_at": "2026-12-26T05:47:22Z",
+      "updated_at": "2026-12-26T05:51:26Z",
       "tags": [
         "mllmcp",
         "01234-microllm",
@@ -128,8 +128,38 @@
       ],
       "local_path": "/content/memory/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
       "agents_knowledge_path": "/content/.agents/knowledge/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
-      "sha256": "74e1e11257e8404d03504e28dd37e5a06e35f5609025fcc0e6a77c70c7bf23ae",
+      "sha256": "dc45f793e0705903f6a8ebfa06d597e6e2d16ef0b12d0ebb64a58293efa135d0",
       "bytes": 1398
+    },
+    "nested-microllm-neural-mcp-bridge": {
+      "memory_id": "nested-microllm-neural-mcp-bridge",
+      "title": "Nested-MicroLLM-Neural-MCP-Bridge",
+      "updated_at": "2026-12-26T05:50:48Z",
+      "tags": [
+        "createknowledge",
+        "3way-matrix",
+        "space-isolated",
+        "neural-mcp"
+      ],
+      "local_path": "/content/memory/nested-microllm-neural-mcp-bridge.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/nested-microllm-neural-mcp-bridge.md",
+      "sha256": "853433b4e83f20f285bf4bd6cc9f83bee72b044a9d85c77c9a43e12f0d952d01",
+      "bytes": 444
+    },
+    "synaptic-masterclass-mcp": {
+      "memory_id": "synaptic-masterclass-mcp",
+      "title": "Synaptic Curriculum Class :: MCP",
+      "updated_at": "2026-12-26T05:51:15Z",
+      "tags": [
+        "createclass",
+        "curriculum",
+        "sft",
+        "mcp"
+      ],
+      "local_path": "/content/memory/synaptic-masterclass-mcp.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/synaptic-masterclass-mcp.md",
+      "sha256": "6b972c7c96b219123741dd7a4f2a9f9a72d66fe11bf0fbbe22a69720e3d01ccc",
+      "bytes": 2231
     }
   }
 }
