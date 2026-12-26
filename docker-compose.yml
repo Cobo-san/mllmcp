@@ -42,6 +42,66 @@ services:
       - synaptic_fleet_net
     restart: unless-stopped
 
+  ctr-local-qenta-llama33-70b:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-llama33-70b
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-llama33-70b:latest
+    container_name: ctr-local-qenta-llama33-70b
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=Llama-3.3-70B-Instruct
+      - PORT=8090
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-qenta-qwen25-coder-32b:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-qwen25-coder-32b
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-qwen25-coder-32b:latest
+    container_name: ctr-local-qenta-qwen25-coder-32b
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=Qwen-2.5-Coder-32B
+      - PORT=8091
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8091:8091"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-qenta-deepseek-r1-70b:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-deepseek-r1-70b
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-deepseek-r1-70b:latest
+    container_name: ctr-local-qenta-deepseek-r1-70b
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=DeepSeek-R1-70B-Security-Engine
+      - PORT=8092
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8092:8092"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
   ctr-local-uao-codestral-22b:
     build:
       context: ./.agents/containers/models/ctr-local-uao-codestral-22b
@@ -56,6 +116,26 @@ services:
       - MATRIX_MOUNT=/matrix
     ports:
       - "8093:8093"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-qenta-whisper-piper:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-whisper-piper
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-whisper-piper:latest
+    container_name: ctr-local-qenta-whisper-piper
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=Whisper.cpp+Piper-TTS
+      - PORT=8094
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8094:8094"
     volumes:
       - ./matrix_data:/matrix:rw
     networks:
@@ -82,6 +162,46 @@ services:
       - synaptic_fleet_net
     restart: unless-stopped
 
+  ctr-local-qenta-llava-qwen2vl:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-llava-qwen2vl
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-llava-qwen2vl:latest
+    container_name: ctr-local-qenta-llava-qwen2vl
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=LLaVA-v1.6+Qwen2-VL
+      - PORT=8096
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-qenta-flux-musicgen:
+    build:
+      context: ./.agents/containers/models/ctr-local-qenta-flux-musicgen
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-qenta-flux-musicgen:latest
+    container_name: ctr-local-qenta-flux-musicgen
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=FLUX.1-schnell+Meta-MusicGen
+      - PORT=8097
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8097:8097"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
   ctr-local-gemma4-31b-sovereign:
     build:
       context: ./.agents/containers/models/ctr-local-gemma4-31b-sovereign
@@ -96,6 +216,66 @@ services:
       - MATRIX_MOUNT=/matrix
     ports:
       - "8098:8098"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-living-avx2-simd:
+    build:
+      context: ./.agents/containers/models/ctr-local-living-avx2-simd
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-living-avx2-simd:latest
+    container_name: ctr-local-living-avx2-simd
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=avx2-native-simd-cpu-engine
+      - PORT=8098
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8198:8098"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-local-sovereign-kernel-llm:
+    build:
+      context: ./.agents/containers/models/ctr-local-sovereign-kernel-llm
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-local-sovereign-kernel-llm:latest
+    container_name: ctr-local-sovereign-kernel-llm
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=sovereign-airgapped-gemma3-4b-it
+      - PORT=8099
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8099:8099"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-ext-microsoft-foundry-gateway:
+    build:
+      context: ./.agents/containers/models/ctr-ext-microsoft-foundry-gateway
+      dockerfile: ${SYNAPTIC_DOCKERFILE:-Dockerfile.codespaces}
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-ext-microsoft-foundry-gateway:latest
+    container_name: ctr-ext-microsoft-foundry-gateway
+    profiles: ["local-models", "models", "all"]
+    environment:
+      - MODEL_ID=foundry-multi-model-catalog-bridge
+      - PORT=8100
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8100:8100"
     volumes:
       - ./matrix_data:/matrix:rw
     networks:
@@ -465,7 +645,7 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - MATRIX_MOUNT=/matrix
     ports:
-      - "8100:8100"
+      - "8200:8100"
     volumes:
       - ./matrix_data:/matrix:rw
     networks:

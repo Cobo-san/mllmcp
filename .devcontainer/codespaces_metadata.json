@@ -1,12 +1,12 @@
 {
   "schema_version": "synaptic.codespaces.metadata.v1",
-  "generated_at": "2026-12-26T05:00:52Z",
+  "generated_at": "2026-12-26T05:23:47Z",
   "project": "Synaptic 3-Way Matrix — Complete Drive Models, Agents & Clusters Container Fleet",
   "counts": {
-    "model_containers": 13,
+    "model_containers": 22,
     "standalone_agent_containers": 15,
-    "multi_agent_cluster_containers": 8,
-    "total_deployable_units": 36
+    "multi_agent_cluster_containers": 14,
+    "total_deployable_units": 51
   },
   "entrypoints": {
     "master_docker_compose": "docker-compose.yml",
@@ -32,11 +32,39 @@
       "label": "Cobo-San Intel oneMKL Hyper-Kernel Tensor Router Container"
     },
     {
+      "id": "ctr-local-qenta-llama33-70b",
+      "type": "model",
+      "host_port": 8090,
+      "container_port": 8090,
+      "label": "QENTA Executive Director — Llama 3.3 70B Local/GGUF Container"
+    },
+    {
+      "id": "ctr-local-qenta-qwen25-coder-32b",
+      "type": "model",
+      "host_port": 8091,
+      "container_port": 8091,
+      "label": "QENTA Code SDK Manager — Qwen 2.5 Coder 32B Local Container"
+    },
+    {
+      "id": "ctr-local-qenta-deepseek-r1-70b",
+      "type": "model",
+      "host_port": 8092,
+      "container_port": 8092,
+      "label": "QENTA Cybersecurity Director — DeepSeek-R1 70B Local Container"
+    },
+    {
       "id": "ctr-local-uao-codestral-22b",
       "type": "model",
       "host_port": 8093,
       "container_port": 8093,
       "label": "UAO Quad-Router #4 — Codestral 22B Fast Subagent GGUF Container"
+    },
+    {
+      "id": "ctr-local-qenta-whisper-piper",
+      "type": "model",
+      "host_port": 8094,
+      "container_port": 8094,
+      "label": "QENTA Voice Dialogue — Whisper.cpp STT + Piper TTS Local Container"
     },
     {
       "id": "ctr-local-qwen25-coder-7b-edge",
@@ -46,11 +74,46 @@
       "label": "Edge Subagent — Qwen 2.5 Coder 7B Instruct Low-Latency Container"
     },
     {
+      "id": "ctr-local-qenta-llava-qwen2vl",
+      "type": "model",
+      "host_port": 8096,
+      "container_port": 8096,
+      "label": "QENTA Vision Terminal — LLaVA 1.6 / Qwen2-VL Local Container"
+    },
+    {
+      "id": "ctr-local-qenta-flux-musicgen",
+      "type": "model",
+      "host_port": 8097,
+      "container_port": 8097,
+      "label": "QENTA Media Studio — FLUX.1-schnell + MusicGen Local Container"
+    },
+    {
       "id": "ctr-local-gemma4-31b-sovereign",
       "type": "model",
       "host_port": 8098,
       "container_port": 8098,
       "label": "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container"
+    },
+    {
+      "id": "ctr-local-living-avx2-simd",
+      "type": "model",
+      "host_port": 8198,
+      "container_port": 8098,
+      "label": "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container"
+    },
+    {
+      "id": "ctr-local-sovereign-kernel-llm",
+      "type": "model",
+      "host_port": 8099,
+      "container_port": 8099,
+      "label": "Sovereign Air-Gapped Kernel — Local Gemma 3 4B Instruct Container"
+    },
+    {
+      "id": "ctr-ext-microsoft-foundry-gateway",
+      "type": "model",
+      "host_port": 8100,
+      "container_port": 8100,
+      "label": "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container"
     },
     {
       "id": "ctr-model-gemini-4-carbon",
@@ -174,7 +237,7 @@
     {
       "id": "ctr-agent-synaptic-architect",
       "type": "agent",
-      "host_port": 8100,
+      "host_port": 8200,
       "container_port": 8100,
       "label": "Synaptic 3-Way Matrix Architect & Self-Healing Coordinator Agent"
     },
@@ -232,12 +295,44 @@
       "gpu_required": 0
     },
     {
+      "container_id": "ctr-local-qenta-llama33-70b",
+      "model_id": "Llama-3.3-70B-Instruct",
+      "display_name": "QENTA Executive Director — Llama 3.3 70B Local/GGUF Container",
+      "provider": "local-llama-cpp-vllm",
+      "port": 8090,
+      "gpu_required": 1
+    },
+    {
+      "container_id": "ctr-local-qenta-qwen25-coder-32b",
+      "model_id": "Qwen-2.5-Coder-32B",
+      "display_name": "QENTA Code SDK Manager — Qwen 2.5 Coder 32B Local Container",
+      "provider": "local-llama-cpp-vllm",
+      "port": 8091,
+      "gpu_required": 1
+    },
+    {
+      "container_id": "ctr-local-qenta-deepseek-r1-70b",
+      "model_id": "DeepSeek-R1-70B-Security-Engine",
+      "display_name": "QENTA Cybersecurity Director — DeepSeek-R1 70B Local Container",
+      "provider": "local-llama-cpp-vllm",
+      "port": 8092,
+      "gpu_required": 1
+    },
+    {
       "container_id": "ctr-local-uao-codestral-22b",
       "model_id": "Codestral-22B-v0.1-Q5_K_M",
       "display_name": "UAO Quad-Router #4 — Codestral 22B Fast Subagent GGUF Container",
       "provider": "local-llama-cpp-vllm",
       "port": 8093,
       "gpu_required": 1
+    },
+    {
+      "container_id": "ctr-local-qenta-whisper-piper",
+      "model_id": "Whisper.cpp+Piper-TTS",
+      "display_name": "QENTA Voice Dialogue — Whisper.cpp STT + Piper TTS Local Container",
+      "provider": "local-whisper-piper",
+      "port": 8094,
+      "gpu_required": 0
     },
     {
       "container_id": "ctr-local-qwen25-coder-7b-edge",
@@ -248,12 +343,52 @@
       "gpu_required": 0
     },
     {
+      "container_id": "ctr-local-qenta-llava-qwen2vl",
+      "model_id": "LLaVA-v1.6+Qwen2-VL",
+      "display_name": "QENTA Vision Terminal — LLaVA 1.6 / Qwen2-VL Local Container",
+      "provider": "local-vlm",
+      "port": 8096,
+      "gpu_required": 1
+    },
+    {
+      "container_id": "ctr-local-qenta-flux-musicgen",
+      "model_id": "FLUX.1-schnell+Meta-MusicGen",
+      "display_name": "QENTA Media Studio — FLUX.1-schnell + MusicGen Local Container",
+      "provider": "local-diffusers-audiocraft",
+      "port": 8097,
+      "gpu_required": 1
+    },
+    {
       "container_id": "ctr-local-gemma4-31b-sovereign",
       "model_id": "gemma-4-31b-it+gemma-4-26b-a4b-it",
       "display_name": "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container",
       "provider": "local-airgapped-gguf",
       "port": 8098,
       "gpu_required": 1
+    },
+    {
+      "container_id": "ctr-local-living-avx2-simd",
+      "model_id": "avx2-native-simd-cpu-engine",
+      "display_name": "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container",
+      "provider": "local-cmake-avx2",
+      "port": 8098,
+      "gpu_required": 0
+    },
+    {
+      "container_id": "ctr-local-sovereign-kernel-llm",
+      "model_id": "sovereign-airgapped-gemma3-4b-it",
+      "display_name": "Sovereign Air-Gapped Kernel — Local Gemma 3 4B Instruct Container",
+      "provider": "local-airgapped-gguf",
+      "port": 8099,
+      "gpu_required": 0
+    },
+    {
+      "container_id": "ctr-ext-microsoft-foundry-gateway",
+      "model_id": "foundry-multi-model-catalog-bridge",
+      "display_name": "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container",
+      "provider": "cross-project-foundry",
+      "port": 8100,
+      "gpu_required": 0
     },
     {
       "container_id": "ctr-model-gemini-4-carbon",
@@ -492,6 +627,48 @@
       "topology": "leader-tri-mirror-rag-ring",
       "coordinator_model_container": "ctr-local-qenta-llama33-70b",
       "replicas": 5
+    },
+    {
+      "cluster_id": "cluster-rebuilt-hyperv-architect",
+      "display_name": "Hyper-V Architect & PowerShell Conductor Containerized Cluster",
+      "topology": "conductor-worker-pipeline",
+      "coordinator_model_container": "ctr-local-qenta-qwen25-coder-32b",
+      "replicas": 2
+    },
+    {
+      "cluster_id": "cluster-rebuilt-living-repo-avx2-cobo",
+      "display_name": "Living Repository AVX2 + Cobo-San + Master Unified Suite Cluster",
+      "topology": "local-simd-worker-ring",
+      "coordinator_model_container": "ctr-local-living-avx2-simd",
+      "replicas": 3
+    },
+    {
+      "cluster_id": "cluster-rebuilt-microsoft-foundry-mesh",
+      "display_name": "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster",
+      "topology": "federated-gateway-cluster",
+      "coordinator_model_container": "ctr-ext-microsoft-foundry-gateway",
+      "replicas": 2
+    },
+    {
+      "cluster_id": "cluster-rebuilt-qenta-v17-quantum-mesh",
+      "display_name": "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster",
+      "topology": "dual-bus-multiplexed-mesh",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "replicas": 6
+    },
+    {
+      "cluster_id": "cluster-rebuilt-sovereign-alma-freebsd",
+      "display_name": "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster",
+      "topology": "multi-os-container-fleet",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "replicas": 3
+    },
+    {
+      "cluster_id": "cluster-rebuilt-uao-airgapped-vectors",
+      "display_name": "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster",
+      "topology": "airgapped-prospective-stream",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "replicas": 2
     },
     {
       "cluster_id": "cluster-remote-colab-compute-pool",

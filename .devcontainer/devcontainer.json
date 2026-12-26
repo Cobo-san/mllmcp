@@ -24,9 +24,16 @@
     8084,
     8085,
     8089,
+    8090,
+    8091,
+    8092,
     8093,
+    8094,
     8095,
+    8096,
+    8097,
     8098,
+    8099,
     8100,
     8101,
     8102,
@@ -34,6 +41,8 @@
     8104,
     8105,
     8180,
+    8198,
+    8200,
     9101,
     9102,
     9103,
@@ -52,16 +61,52 @@
       "label": "MODEL: ctr-local-intel-onemkl-hyper-router",
       "onAutoForward": "silent"
     },
+    "8090": {
+      "label": "MODEL: ctr-local-qenta-llama33-70b",
+      "onAutoForward": "silent"
+    },
+    "8091": {
+      "label": "MODEL: ctr-local-qenta-qwen25-coder-32b",
+      "onAutoForward": "silent"
+    },
+    "8092": {
+      "label": "MODEL: ctr-local-qenta-deepseek-r1-70b",
+      "onAutoForward": "silent"
+    },
     "8093": {
       "label": "MODEL: ctr-local-uao-codestral-22b",
+      "onAutoForward": "silent"
+    },
+    "8094": {
+      "label": "MODEL: ctr-local-qenta-whisper-piper",
       "onAutoForward": "silent"
     },
     "8095": {
       "label": "MODEL: ctr-local-qwen25-coder-7b-edge",
       "onAutoForward": "silent"
     },
+    "8096": {
+      "label": "MODEL: ctr-local-qenta-llava-qwen2vl",
+      "onAutoForward": "silent"
+    },
+    "8097": {
+      "label": "MODEL: ctr-local-qenta-flux-musicgen",
+      "onAutoForward": "silent"
+    },
     "8098": {
       "label": "MODEL: ctr-local-gemma4-31b-sovereign",
+      "onAutoForward": "silent"
+    },
+    "8198": {
+      "label": "MODEL: ctr-local-living-avx2-simd",
+      "onAutoForward": "silent"
+    },
+    "8099": {
+      "label": "MODEL: ctr-local-sovereign-kernel-llm",
+      "onAutoForward": "silent"
+    },
+    "8100": {
+      "label": "MODEL: ctr-ext-microsoft-foundry-gateway",
       "onAutoForward": "silent"
     },
     "9101": {
@@ -132,7 +177,7 @@
       "label": "AGENT: ctr-agent-rag-cosine-search",
       "onAutoForward": "silent"
     },
-    "8100": {
+    "8200": {
       "label": "AGENT: ctr-agent-synaptic-architect",
       "onAutoForward": "silent"
     },

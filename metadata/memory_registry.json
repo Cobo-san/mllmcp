@@ -5,7 +5,7 @@
     "architecture-and-3way-matrix-memory": {
       "memory_id": "architecture-and-3way-matrix-memory",
       "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
-      "updated_at": "2026-12-26T04:33:53Z",
+      "updated_at": "2026-12-26T05:22:08Z",
       "tags": [
         "architecture",
         "3way-matrix",
@@ -15,13 +15,13 @@
       ],
       "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
-      "sha256": "1bd6a503a237b1bc7f2d4485c332b1bc2defa69db3a2a165a08d42c20605ad2c",
+      "sha256": "07ffd337ffb29e42190c566ce77e9546b1e4319d3e242059385b563ece3dc91b",
       "bytes": 1127
     },
     "session-rebuild-and-container-fleet-memory": {
       "memory_id": "session-rebuild-and-container-fleet-memory",
       "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
-      "updated_at": "2026-12-26T04:33:53Z",
+      "updated_at": "2026-12-26T05:22:08Z",
       "tags": [
         "rebuild",
         "drive-mount",
@@ -31,7 +31,7 @@
       ],
       "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
       "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
-      "sha256": "ced9bfa723bb8f1baf8b1fe952e8345fdd9f4a26dc8988a84871b12b1a112519",
+      "sha256": "831fb80b38a311ed3967420b982a202cdad858b2ec69492bf54f79344ecc40f4",
       "bytes": 1106
     },
     "latest-notebook-checkpoint-memory": {
