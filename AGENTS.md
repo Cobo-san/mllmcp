@@ -43,3 +43,9 @@
 - Always use the current Google Gen AI SDK (`google-genai` for Python, `@google/genai` for TypeScript/JavaScript). Never use legacy SDKs (`google-generativeai` or `@google/generative-ai`).
 - Use the Interactions API (`client.interactions.create`) for new applications unless a specific feature requires `generateContent`.
 - Use current recommended models (see https://aistudio.google.com/docs/models) and avoid deprecated models.
+
+## 4. Markdown Memory (`.md`), JSON Metadata (`.json`) & Append-Only Save Log (`.dat`)
+- **Memory Markdown Dir**: `/content/memory` & `/content/.agents/knowledge`
+- **Metadata JSON Dir**: `/content/metadata`
+- **Append-Only Save Log (`.dat`)**: `/content/logs/synaptic_save_ledger.dat` (hash-chained NDJSON appended on every save)
+- **Drive Persistence Mirror**: `/content/drive/MyDrive/3way matrix/persistence_state`

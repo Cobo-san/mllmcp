@@ -1,0 +1,9 @@
+container_id: ctr-agent-microllm-llama-worker-mcp
+agent_slug: microllm-llama-worker-mcp-agent
+display_name: "Micro-LLM Mixture-of-Small-Experts FastMCP Worker"
+role: "Strict-JSON Intent Router, Alert Condenser & Tool-Arg Extractor over llama-server"
+port: 8010
+transport: streamable-http
+endpoint: http://0.0.0.0:8010/mcp
+bound_model: qwen2.5-0.5b-instruct-q4_k_m.gguf
+fallback_model: gemini-4-hydrogen

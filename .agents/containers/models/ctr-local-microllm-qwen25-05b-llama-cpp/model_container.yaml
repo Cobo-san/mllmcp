@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-microllm-qwen25-05b-llama-cpp
+  provider: "local-llama-cpp-termux-or-docker"
+spec:
+  modelId: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  displayName: "Sub-1B Micro-LLM llama-server Edge Worker (Qwen2.5-0.5B Q4_K_M)"
+  modality: "text,json-routing"
+  port: 8080
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "768m"
+  fallbackModelId: "gemini-4-hydrogen"

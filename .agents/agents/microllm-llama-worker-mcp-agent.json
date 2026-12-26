@@ -1,0 +1,18 @@
+{
+  "agent_id": "microllm-llama-worker-mcp-agent",
+  "display_name": "microllm-llama-worker-mcp-agent",
+  "description": "Micro-LLM Mixture-of-Small-Experts FastMCP Worker — Strict-JSON Intent Router, Alert Condenser & Tool-Arg Extractor over llama-server",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "fallback_model": "gemini-4-hydrogen",
+  "system_instruction": "Runs `microllm_mcp.py` on Streamable HTTP port `8010` (`/mcp`) as part of the `01234 microllm` nested Micro-LLM MCP mesh.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "Android-Edge-Node",
+    "MicroLLM-Workers",
+    "Nested-MicroLLM-Synaptic-Router"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}
