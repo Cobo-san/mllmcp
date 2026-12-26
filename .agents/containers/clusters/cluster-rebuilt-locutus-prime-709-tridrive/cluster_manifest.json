@@ -1,0 +1,64 @@
+{
+  "cluster_id": "cluster-rebuilt-locutus-prime-709-tridrive",
+  "source_project": "Locutus Prime & Locutus_709 Tri-Drive Gateway",
+  "source_artifact": "Locutus_master_final.dat + locutus-prime.dat.docx + LOCUTUS_709_TRI_DRIVE_REPLICATION_REPORT.md.docx",
+  "display_name": "Locutus Prime Neural Gateway (19-20 MCP Kernels / 105 Routes) & Locutus_709 Tri-Drive Read-Only Clone Cluster",
+  "topology": "tri-drive-readonly-neural-gateway",
+  "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+  "worker_model_containers": [
+    "ctr-local-qenta-deepseek-r1-70b",
+    "ctr-local-qenta-qwen25-coder-32b",
+    "ctr-local-intel-onemkl-hyper-router"
+  ],
+  "agents_roster": [
+    {
+      "name": "locutus-prime-supervisor-8090",
+      "role": "Port 8090 Locutus Supreme Core (19 MCP Kernels, 105 Synaptic Routes)",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "locutus-709-tridrive-clone-8709",
+      "role": "Port 8709 Agent_709 Tri-Drive C:/D:/E: chmod 444 Read-Only Clone",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "locutus-reinjector-telemetry",
+      "role": "7-Payload .dat Stream Re-Injector & Sub-Microsecond IPC Echo Verifier",
+      "model": "DeepSeek-R1-70B"
+    },
+    {
+      "name": "locutus-server-recovery-profile",
+      "role": "ServerConfigExport_LOCUTUS DSCv3 & IPConfig Network Recovery Node",
+      "model": "intel-onemkl-hyper-kernel-router"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8090/locutus_prime",
+    "http://localhost:8709/kernel_locutus_709_mcp",
+    "http://localhost:8100/conductor"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:ro",
+    "/dev/shm:/ram_stream:rw"
+  ],
+  "network_bus": "locutus_prime_709_tridrive_bus",
+  "replicas": 4,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Locutus Prime & Locutus_709 Tri-Drive Gateway",
+    "source_artifact": "Locutus_master_final.dat + locutus-prime.dat.docx + LOCUTUS_709_TRI_DRIVE_REPLICATION_REPORT.md.docx",
+    "companion_docs": [
+      "Locutus_master_final.dat",
+      "locutus-prime.dat",
+      "locutus-prime.md",
+      "LOCUTUS_NEURAL_GATEWAY_AGENTIC_REBUILD.md",
+      "LOCUTUS_709_TRI_DRIVE_REPLICATION_REPORT.md",
+      "REINJECT_ALL_DAT_PAYLOADS_LIVE_EXECUTION_REPORT.md",
+      "IPConfig_All.txt"
+    ],
+    "ipc_magic": "0x41494756",
+    "nvme_policy": "READ_ONLY_CHMOD_444"
+  },
+  "created_at": "2026-12-26T05:34:11Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

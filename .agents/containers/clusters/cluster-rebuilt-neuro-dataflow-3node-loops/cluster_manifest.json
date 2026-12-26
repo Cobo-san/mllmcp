@@ -1,0 +1,67 @@
+{
+  "cluster_id": "cluster-rebuilt-neuro-dataflow-3node-loops",
+  "source_project": "Locutus Matrix (.dat link Neuro-Dataflow)",
+  "source_artifact": "CLUSTER_NEURO_DATAFLOW_ARCHITECTURE.md.docx + PRIME_AGENT_KNOWLEDGE_PAYLOAD.dat.docx",
+  "display_name": "Locutus Neuro-Dataflow 3-Node Cluster Hierarchy (2 Loop Agents/Node + Memory/Dataflow/Validation MCPs)",
+  "topology": "conductor-3node-dual-loop-neuro-dataflow",
+  "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+  "worker_model_containers": [
+    "ctr-local-qenta-qwen25-coder-32b",
+    "ctr-local-qenta-deepseek-r1-70b",
+    "ctr-local-uao-codestral-22b"
+  ],
+  "agents_roster": [
+    {
+      "name": "uao-supreme-conductor-8100",
+      "role": "Port 8100 Supreme Conductor (0x41494756 IPC)",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "compute-cluster-mgr-01",
+      "role": "Cluster 1 Primary Compute Manager + Loop 01A/01B (Drive C: :ro)",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "storage-cluster-mgr-02",
+      "role": "Cluster 2 Storage & NVMe Manager + Loop 02A/02B (Drive D:/E: :ro)",
+      "model": "DeepSeek-R1-70B"
+    },
+    {
+      "name": "cloud-edge-mgr-03",
+      "role": "Cluster 3 Multi-Cloud Edge Mirror Manager + Loop 03A/03B",
+      "model": "Codestral-22B-v0.1-Q5_K_M"
+    },
+    {
+      "name": "kernel-memory-dataflow-validation",
+      "role": "Ports 8101-8103 Memory, Binary IPC Dataflow & Zero-Error Validation MCPs",
+      "model": "synaptic-self-healing-net-v1"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8100/conductor",
+    "http://localhost:8101/kernel_memory_mcp",
+    "http://localhost:8102/kernel_dataflow_mcp",
+    "http://localhost:8103/kernel_validation_mcp"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:ro",
+    "/dev/shm:/ram_stream:rw"
+  ],
+  "network_bus": "locutus_neuro_dataflow_0x41494756_bus",
+  "replicas": 9,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Locutus Matrix (.dat link Neuro-Dataflow)",
+    "source_artifact": "CLUSTER_NEURO_DATAFLOW_ARCHITECTURE.md.docx + PRIME_AGENT_KNOWLEDGE_PAYLOAD.dat.docx",
+    "companion_docs": [
+      "CLUSTER_NEURO_DATAFLOW_ARCHITECTURE.md",
+      "PRIME_AGENT_KNOWLEDGE_PAYLOAD.dat",
+      "SOFTWARE_KNOWLEDGE_OPTIMIZATION.dat",
+      "TargetDirectories.txt"
+    ],
+    "ipc_magic": "0x41494756",
+    "nvme_policy": "READ_ONLY_CHMOD_444"
+  },
+  "created_at": "2026-12-26T05:33:33Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

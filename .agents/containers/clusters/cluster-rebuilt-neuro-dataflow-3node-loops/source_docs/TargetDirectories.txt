@@ -1,0 +1,12 @@
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/CMakeFiles/avx2_ai.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/CMakeFiles/test.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/bench/CMakeFiles/bench_avx2.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/bench/CMakeFiles/test.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/bench/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/bench/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/tests/CMakeFiles/test_avx2_ai.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/tests/CMakeFiles/test.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/tests/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Monica Fugazi/.antigravity-ide/avx2_ai_engine/build_Release/tests/CMakeFiles/rebuild_cache.dir

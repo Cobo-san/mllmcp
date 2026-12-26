@@ -1,0 +1,62 @@
+{
+  "cluster_id": "cluster-rebuilt-anaconda-fastbuild-intel-aipc",
+  "source_project": "Anaconda Master AI Platform & Intel AI PC OpenVINO KVM (.dat link + cobo-san)",
+  "source_artifact": "anaconda_master_ai_platform_stack.md + AGENTIC_FAST_BUILD_ORCHESTRATOR.md.docx + AGENTIC_KNOWLEDGE_INJECTOR.dat.docx + INTEL_AIPC_KVM_LEARNED_INJECTOR.dat.docx",
+  "display_name": "Anaconda Master AI Platform (16D Vector RAG + On-Prem PSM) & Intel AI PC OpenVINO 2026.2 Fast-Build Cluster",
+  "topology": "4tier-anaconda-openvino-fastbuild-mesh",
+  "coordinator_model_container": "ctr-local-intel-onemkl-hyper-router",
+  "worker_model_containers": [
+    "ctr-local-qenta-llama33-70b",
+    "ctr-local-qenta-qwen25-coder-32b",
+    "ctr-model-hybrid-embeddings"
+  ],
+  "agents_roster": [
+    {
+      "name": "anaconda-agent-studio-psm-hub",
+      "role": "Anaconda Main Hub, On-Prem PSM, Workbench & 16D Synaptic Vector RAG",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "uao-fastbuild-4tier-orchestrator",
+      "role": "UAO-AGENTIC-FASTBUILD-01 (Win11 + AlmaLinux-10 + Ubuntu 24.04 + Oracle)",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "intel-aipc-openvino-kvm-engine",
+      "role": "OpenVINO 2026.2 CPU/NPU/GPU + oneAPI oneMKL/oneDNN + pKVM RAM Engine",
+      "model": "intel-onemkl-hyper-kernel-router"
+    },
+    {
+      "name": "vscode-insiders-antigravity-clone",
+      "role": "VS Code Insiders Full-Size On-Prem Antigravity Clone & 4 MCP Bridges",
+      "model": "gemini-embedding-2"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8089/openvino_onemkl",
+    "http://localhost:8108/anaconda_studio"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:ro",
+    "/dev/shm:/kvm_ram:rw"
+  ],
+  "network_bus": "anaconda_intel_aipc_fastbuild_bus",
+  "replicas": 4,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Anaconda Master AI Platform & Intel AI PC OpenVINO KVM (.dat link + cobo-san)",
+    "source_artifact": "anaconda_master_ai_platform_stack.md + AGENTIC_FAST_BUILD_ORCHESTRATOR.md.docx + AGENTIC_KNOWLEDGE_INJECTOR.dat.docx + INTEL_AIPC_KVM_LEARNED_INJECTOR.dat.docx",
+    "companion_docs": [
+      "anaconda_master_ai_platform_stack.md",
+      "AGENTIC_FAST_BUILD_ORCHESTRATOR.md",
+      "AGENTIC_KNOWLEDGE_INJECTOR.dat",
+      "INTEL_AIPC_KVM_LEARNED_INJECTOR.dat",
+      "VSCODE_INSIDERS_AGENTIC_ANTIGRAVITY_CLONE_BLUEPRINT.md",
+      "requirements.txt"
+    ],
+    "ipc_magic": "0x41494756",
+    "nvme_policy": "READ_ONLY_CHMOD_444"
+  },
+  "created_at": "2026-12-26T05:34:34Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

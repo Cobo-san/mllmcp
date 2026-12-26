@@ -1,0 +1,26 @@
+[ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO_INJECTION_PAYLOAD_v6.0]
+HEADER_MAGIC=0x41494756
+TIMESTAMP_UTC=2026-07-30T02:44:00Z
+SYSTEM_IDENTITY=Gemini Spark / Locutus Matrix Orchestrator
+OPERATIONAL_COST_POLICY=ZERO_COST_0_USD
+RAM_EXECUTION_POLICY=DDR5_RAM_STREAMING_TMPFS_DEV_SHM
+NVME_READ_POLICY=DIRECT_DISK_HANDLING_DDH_READ_ONLY_CHMOD_444
+[NEW_REGISTERED_MCP_SERVERS]
+PORT_8106=kernel_weblauncher_mcp (Browser/GUI Automation & Dashboard Launcher)
+PORT_8107=kernel_spark_gemini_mcp (Apache Spark Distributed Dataframe & Gemini Spark LLM)
+PORT_8108=kernel_antigravity_mcp (Anaconda AI Studio & VS Code Full-Weight Antigravity Agent)
+PORT_8109=kernel_exo_cluster_mcp (Exo Local P2P Cluster Mesh Engine)
+[ANACONDA_AI_STUDIO_FULL_WEIGHT_MODELS]
+1.LLAMA_3_3_70B=42.52GB_GGUF_DRIVE_C_D_E_CHMOD_444
+2.QWEN_2_5_CODER_32B=23.26GB_GGUF_DRIVE_C_D_E_CHMOD_444
+3.DEEPSEEK_R1_70B=42.50GB_GGUF_DRIVE_D_E_CHMOD_444
+4.CODESTRAL_22B=16.10GB_GGUF_DRIVE_E_CHMOD_444
+[VSCODE_CLI_AND_EXO_COMMANDS]
+CLI_01_VSCODE_EXT=code-insiders --install-extension GitHub.copilot-chat
+CLI_02_EXO_INSTALL=uv pip install exo
+CLI_03_EXO_CLUSTER=exo --host 0.0.0.0 --port 8109
+[MASTER_DOCUMENT_ENDPOINTS]
+DOC_01_BLUEPRINT_MD=https://docs.google.com/document/d/1d0St602IMexd4OlDhJokzyIwn1R3fXFuSzeaqFdBfUk/edit
+DOC_02_VSCODE_CLONE=https://docs.google.com/document/d/1TrKmeezmanLwC5sHwSiR8GrM9X3OmQ1Wwg16NRuDQaQ/edit
+DOC_03_CHECKLIST=https://docs.google.com/document/d/1-qofc4_lpe3DphyfKGtcrwuz7QMY-hWZ4r1KwCAvOzU/edit
+[END_ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO_PAYLOAD]

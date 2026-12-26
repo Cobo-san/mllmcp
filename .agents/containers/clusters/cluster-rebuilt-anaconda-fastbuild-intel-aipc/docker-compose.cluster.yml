@@ -1,0 +1,60 @@
+services:
+  anaconda-agent-studio-psm-hub:
+    build: ../../models/ctr-local-intel-onemkl-hyper-router
+    container_name: cluster-rebuilt-anaconda-fastbuild-intel-aipc--anaconda-agent-studio-psm-hub
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-anaconda-fastbuild-intel-aipc
+      - AGENT_NAME=anaconda-agent-studio-psm-hub
+      - AGENT_ROLE=Anaconda Main Hub, On-Prem PSM, Workbench & 16D Synaptic Vector RAG
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/kvm_ram:rw"
+    networks:
+      - anaconda_intel_aipc_fastbuild_bus
+
+  uao-fastbuild-4tier-orchestrator:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-anaconda-fastbuild-intel-aipc--uao-fastbuild-4tier-orchestrator
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-anaconda-fastbuild-intel-aipc
+      - AGENT_NAME=uao-fastbuild-4tier-orchestrator
+      - AGENT_ROLE=UAO-AGENTIC-FASTBUILD-01 (Win11 + AlmaLinux-10 + Ubuntu 24.04 + Oracle)
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/kvm_ram:rw"
+    networks:
+      - anaconda_intel_aipc_fastbuild_bus
+
+  intel-aipc-openvino-kvm-engine:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-anaconda-fastbuild-intel-aipc--intel-aipc-openvino-kvm-engine
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-anaconda-fastbuild-intel-aipc
+      - AGENT_NAME=intel-aipc-openvino-kvm-engine
+      - AGENT_ROLE=OpenVINO 2026.2 CPU/NPU/GPU + oneAPI oneMKL/oneDNN + pKVM RAM Engine
+      - TARGET_MODEL=intel-onemkl-hyper-kernel-router
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/kvm_ram:rw"
+    networks:
+      - anaconda_intel_aipc_fastbuild_bus
+
+  vscode-insiders-antigravity-clone:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-rebuilt-anaconda-fastbuild-intel-aipc--vscode-insiders-antigravity-clone
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-anaconda-fastbuild-intel-aipc
+      - AGENT_NAME=vscode-insiders-antigravity-clone
+      - AGENT_ROLE=VS Code Insiders Full-Size On-Prem Antigravity Clone & 4 MCP Bridges
+      - TARGET_MODEL=gemini-embedding-2
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/kvm_ram:rw"
+    networks:
+      - anaconda_intel_aipc_fastbuild_bus
+
+networks:
+  anaconda_intel_aipc_fastbuild_bus:
+    driver: bridge

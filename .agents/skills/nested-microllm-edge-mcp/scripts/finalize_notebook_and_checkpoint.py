@@ -302,17 +302,18 @@ def main() -> None:
     if not secret_audit["clean"]:
         raise RuntimeError(f"Secret scan blocked commit: {secret_audit}")
 
-    subprocess.run(["git", "add", "-A"], cwd=repo_dir, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=repo_dir, capture_output=True, check=True)
     status = subprocess.run(["git", "status", "--porcelain"], cwd=repo_dir, capture_output=True, text=True, check=True)
     if status.stdout.strip():
         subprocess.run(
             ["git", "commit", "-m", "feat(mllmcp): add Sections 7B-7D smoke-test, SFT refining & hot-rebuild cells + vault bridge sync"],
             cwd=repo_dir,
+            capture_output=True,
             check=True,
         )
     bundle_path = drive_matrix / "github_repo_bundle" / "agy_customizations.bundle"
     bundle_path.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "bundle", "create", str(bundle_path), "--all"], cwd=repo_dir, check=True)
+    subprocess.run(["git", "bundle", "create", str(bundle_path), "--all"], cwd=repo_dir, capture_output=True, check=True)
 
     chain_verify = ledger.verify_dat_chain()
     print(

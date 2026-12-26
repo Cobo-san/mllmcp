@@ -1,0 +1,316 @@
+schema_version: "1.0.0"
+pack_name: "SYNAPTIC_PARALLEL_RULES_v1"
+created_utc: "2026-12-25T08:58:00Z"
+owner_email: "SoundDharma@gmail.com"
+
+bridge_root:
+  name: "synaptic vault bridge"
+  drive_folder_id: "1TgcwChMM9DFwq7gf5OcXcQ988rtXUeAH"
+  view_url: "https://drive.google.com/drive/folders/1TgcwChMM9DFwq7gf5OcXcQ988rtXUeAH"
+  baseline_index_file: "SYNAPTIC_VAULT_BRIDGE_INDEX_2026-12-25.json"
+  baseline_index_drive_id: "1lfoafYRPgmS5qjHMW7HVI1qwgBFOKLUm"
+  copy_script_file: "copy_indexed_to_bridge.sh"
+  copy_script_drive_id: "1ttzYyjLKU-VyxkPwFJjXfR1Jzi7M4Rl4"
+  permissions_policy:
+    mode: "owner_only"
+    allowed_owners:
+      - "SoundDharma@gmail.com"
+    blocked_share_accounts:
+      - "matteuscobo@hotmail.com"
+    allow_public_links: false
+    allow_external_sharing: false
+
+append_only_invariants:
+  never_overwrite_existing_files: true
+  never_delete_originals: true
+  never_move_originals: true
+  never_truncate_ledgers: true
+  readonly_mount_paths:
+    - "/data/snapshots:ro"
+  ledger_chain:
+    enabled: true
+    hash_algorithm: "sha256"
+    genesis_prev_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    required_entry_fields:
+      - "entry_id"
+      - "timestamp_utc"
+      - "prev_sha256"
+      - "entry_sha256"
+      - "operation"
+      - "drive_file_id"
+      - "name"
+      - "subfolder"
+      - "mime_type"
+      - "size_bytes"
+      - "owner"
+      - "sharing_flag"
+      - "organization_mode"
+    delta_filename_pattern: "SYNAPTIC_VAULT_BRIDGE_DELTA_YYYY-MM-DD.json"
+    state_file_local: "copied_ids.jsonl"
+
+type_buckets:
+  code_and_scripts:
+    drive_folder_id: "1U6qDyGBTcgK0pwHu_tz1MG8LwRs3xqOR"
+    path: "code_and_scripts/"
+    extensions:
+      - ".py"
+      - ".sh"
+      - ".bash"
+      - ".zsh"
+      - ".ps1"
+      - ".psm1"
+      - ".psd1"
+      - ".js"
+      - ".mjs"
+      - ".cjs"
+      - ".ts"
+      - ".tsx"
+      - ".jsx"
+      - ".rs"
+      - ".go"
+      - ".c"
+      - ".cpp"
+      - ".h"
+      - ".hpp"
+      - ".java"
+      - ".rb"
+      - ".php"
+      - ".pl"
+      - ".lua"
+      - ".r"
+      - ".bat"
+      - ".cmd"
+      - ".sql"
+      - ".asm"
+    mime_types:
+      - "text/x-python"
+      - "text/x-sh"
+      - "text/javascript"
+      - "application/javascript"
+
+  configs_and_manifests:
+    drive_folder_id: "1OG2YrZ3kcw3dSr8e9lm1cUjxlt46zJm_"
+    path: "configs_and_manifests/"
+    extensions:
+      - ".yaml"
+      - ".yml"
+      - ".json"
+      - ".jsonl"
+      - ".toml"
+      - ".ini"
+      - ".cfg"
+      - ".conf"
+      - ".env"
+      - ".gitignore"
+      - ".codespaces"
+      - ".xml"
+      - ".properties"
+      - ".lock"
+      - ".reg"
+      - ".plist"
+      - ".service"
+      - ".unit"
+      - ".tf"
+      - ".hcl"
+    exact_filenames:
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "docker-compose.yaml"
+      - "Makefile"
+      - ".gitignore"
+      - ".gitattributes"
+      - ".dockerignore"
+      - ".editorconfig"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "package-lock.json"
+      - "Cargo.toml"
+      - "CMakeLists.txt"
+    filename_prefixes:
+      - "Dockerfile"
+      - "docker-compose"
+    mime_types:
+      - "application/json"
+      - "application/x-yaml"
+      - "text/yaml"
+
+  docs_and_ai_chats:
+    drive_folder_id: "19OuIYFk4sO0mihcqmOVtiOMoDnqCuk8U"
+    path: "docs_and_ai_chats/"
+    extensions:
+      - ".md"
+      - ".markdown"
+      - ".txt"
+      - ".pdf"
+      - ".doc"
+      - ".docx"
+      - ".rtf"
+      - ".odt"
+      - ".log"
+      - ".html"
+      - ".htm"
+      - ".tex"
+      - ".rst"
+    mime_types:
+      - "application/vnd.google-apps.document"
+      - "text/markdown"
+      - "text/plain"
+      - "application/pdf"
+      - "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      - "text/html"
+
+  notebooks_and_data:
+    drive_folder_id: "1zaAHdGdEzeDPkdIdEJkwcSXAlKSzIJSc"
+    path: "notebooks_and_data/"
+    extensions:
+      - ".ipynb"
+      - ".csv"
+      - ".tsv"
+      - ".sqlite"
+      - ".sqlite3"
+      - ".db"
+      - ".duckdb"
+      - ".dat"
+      - ".parquet"
+      - ".feather"
+      - ".arrow"
+      - ".xlsx"
+      - ".xls"
+      - ".ods"
+      - ".ndjson"
+      - ".hdf5"
+      - ".h5"
+      - ".npy"
+      - ".npz"
+    mime_types:
+      - "application/vnd.google-apps.spreadsheet"
+      - "application/vnd.google.colaboratory"
+      - "text/csv"
+      - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+  binaries_and_archives:
+    drive_folder_id: "1vqAGi7-eQumerxasXRQkqFLW1Xt8ZADo"
+    path: "binaries_and_archives/"
+    extensions:
+      - ".zip"
+      - ".tar"
+      - ".gz"
+      - ".tgz"
+      - ".bz2"
+      - ".xz"
+      - ".7z"
+      - ".rar"
+      - ".bin"
+      - ".exe"
+      - ".dll"
+      - ".so"
+      - ".dylib"
+      - ".vhdx"
+      - ".vhd"
+      - ".iso"
+      - ".img"
+      - ".qcow2"
+      - ".dmg"
+      - ".pkg"
+      - ".deb"
+      - ".rpm"
+      - ".apk"
+      - ".whl"
+      - ".bundle"
+      - ".pyc"
+      - ".pyo"
+      - ".safetensors"
+      - ".gguf"
+      - ".pt"
+      - ".pth"
+      - ".onnx"
+      - ".ckpt"
+      - ".pb"
+      - ".wasm"
+      - ".pack"
+      - ".idx"
+    mime_types:
+      - "application/zip"
+      - "application/gzip"
+      - "application/x-tar"
+      - "application/x-7z-compressed"
+      - "application/x-rar-compressed"
+      - "application/x-executable"
+      - "application/x-msdos-program"
+      - "application/x-python-code"
+
+  media_and_other:
+    drive_folder_id: "1_2pdosBwrwA-n5_hh_qBL8_u0botf4Y4"
+    path: "media_and_other/"
+    fallback: true
+    mime_types:
+      - "application/vnd.google-apps.presentation"
+      - "application/vnd.google-apps.folder"
+      - "application/vnd.google-apps.shortcut"
+      - "application/vnd.google-apps.project"
+      - "image/*"
+      - "audio/*"
+      - "video/*"
+
+exclusion_filters:
+  skip_mime_types_on_copy:
+    - "application/vnd.google-apps.folder"
+    - "application/vnd.google-apps.shortcut"
+  sensitive_filename_patterns:
+    - ".env"
+    - ".env.*"
+    - "id_ed25519*"
+    - "*.key"
+    - "*.pem"
+    - "*credentials*"
+    - "*token*"
+    - "rclone.conf"
+  active_sqlite_sidecar_patterns:
+    - "*.sqlite-wal"
+    - "*.sqlite-shm"
+  never_read_secret_contents: true
+  log_metadata_only_for_excluded: true
+
+size_caps:
+  default_max_copy_size_mb: 100
+  unlimited_sentinel_value: 0
+  on_exceed_action: "skip_and_log"
+
+sharing_audit_flags:
+  audit_on_every_run: true
+  flag_external_owners: true
+  flag_public_links: true
+  flag_blocked_accounts:
+    - "matteuscobo@hotmail.com"
+  flag_labels:
+    owner_only: "OWNER_ONLY"
+    shared_blocked_account: "FLAG_SHARED_BLOCKED_ACCOUNT"
+    shared_external: "FLAG_SHARED_EXTERNAL"
+    public_link: "FLAG_PUBLIC_LINK"
+    sensitive_metadata_only: "FLAG_SENSITIVE_METADATA_ONLY"
+    active_wal_shm: "FLAG_ACTIVE_SQLITE_SIDECAR"
+  default_copy_behavior_for_shared: "skip"
+
+reserved_future_namespaces:
+  mcp_bridges:
+    status: "reserved"
+    description: "Namespace for hardened FastMCP / MCP bridge manifests, tool schemas, and capability audits."
+    default_bucket: "configs_and_manifests"
+  semantic_kernels:
+    status: "reserved"
+    description: "Namespace for Semantic Kernel / orchestration plans, prompt templates, and plugin registries."
+    default_bucket: "code_and_scripts"
+  antigravity_nodes:
+    status: "reserved"
+    description: "Namespace for Antigravity frontend/backend node definitions, routing tables, and health manifests."
+    default_bucket: "configs_and_manifests"
+  multi_runtime_heartbeats:
+    status: "reserved"
+    description: "Namespace for runtime checkpoint/heartbeat records across VM, Colab, Anaconda Cloud, GitHub Codespaces, and GitHub Actions."
+    default_bucket: "notebooks_and_data"
+    note: "External VM/Colab/GitHub execution is decoupled from Drive-only index/audit schedules."
+  notebook_airgap_snapshots:
+    status: "reserved"
+    reference_folder_id: "1SgXCv9agJKDMH3JeZGD1T-PwnqOv6Ucc"
+    description: "Read-only archival snapshot references linked via append-only manifests."
+    default_bucket: "docs_and_ai_chats"

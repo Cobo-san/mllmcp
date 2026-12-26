@@ -1,0 +1,8 @@
+container_id: ctr-agent-locutus-709-tridrive-clone
+agent_slug: kernel-locutus-709-tridrive-clone-agent
+display_name: "Locutus_709 (Agent_709) Tri-Drive Read-Only Replicated Clone MCP Agent (Port 8709)"
+role: "Tri-Drive (C:/D:/E:) chmod 444 Read-Only Agentic Clone & DDR5 RAM Streamer"
+port: 8709
+ipc_header_magic: '0x41494756'
+bound_model: Qwen-2.5-Coder-32B
+fallback_model: gemini-4-neon

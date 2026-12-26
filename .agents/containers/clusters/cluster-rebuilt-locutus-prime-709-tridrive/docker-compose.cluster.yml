@@ -1,0 +1,60 @@
+services:
+  locutus-prime-supervisor-8090:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-locutus-prime-709-tridrive--locutus-prime-supervisor-8090
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-locutus-prime-709-tridrive
+      - AGENT_NAME=locutus-prime-supervisor-8090
+      - AGENT_ROLE=Port 8090 Locutus Supreme Core (19 MCP Kernels, 105 Synaptic Routes)
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_prime_709_tridrive_bus
+
+  locutus-709-tridrive-clone-8709:
+    build: ../../models/ctr-local-qenta-deepseek-r1-70b
+    container_name: cluster-rebuilt-locutus-prime-709-tridrive--locutus-709-tridrive-clone-8709
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-locutus-prime-709-tridrive
+      - AGENT_NAME=locutus-709-tridrive-clone-8709
+      - AGENT_ROLE=Port 8709 Agent_709 Tri-Drive C:/D:/E: chmod 444 Read-Only Clone
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_prime_709_tridrive_bus
+
+  locutus-reinjector-telemetry:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-locutus-prime-709-tridrive--locutus-reinjector-telemetry
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-locutus-prime-709-tridrive
+      - AGENT_NAME=locutus-reinjector-telemetry
+      - AGENT_ROLE=7-Payload .dat Stream Re-Injector & Sub-Microsecond IPC Echo Verifier
+      - TARGET_MODEL=DeepSeek-R1-70B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_prime_709_tridrive_bus
+
+  locutus-server-recovery-profile:
+    build: ../../models/ctr-local-intel-onemkl-hyper-router
+    container_name: cluster-rebuilt-locutus-prime-709-tridrive--locutus-server-recovery-profile
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-locutus-prime-709-tridrive
+      - AGENT_NAME=locutus-server-recovery-profile
+      - AGENT_ROLE=ServerConfigExport_LOCUTUS DSCv3 & IPConfig Network Recovery Node
+      - TARGET_MODEL=intel-onemkl-hyper-kernel-router
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_prime_709_tridrive_bus
+
+networks:
+  locutus_prime_709_tridrive_bus:
+    driver: bridge

@@ -1,0 +1,61 @@
+{
+  "cluster_id": "cluster-rebuilt-multimodal-av-voice-tunnel-bridge",
+  "source_project": "Multi-Modal AV Production Pipeline & Synaptic Vault Bridge / Tunnel Agent",
+  "source_artifact": "complete_multimodal_audio_video_visual_workflows_blueprint.md + tunnel-agent/index.js + vault_mcp_server.py",
+  "display_name": "Multi-Modal Voice/Vision/Video Production Pipeline (Ports 8094-8099) & Synaptic Vault HTTPS/Tunnel MCP Bridge Cluster",
+  "topology": "multimodal-av-and-vault-tunnel-bridge",
+  "coordinator_model_container": "ctr-model-gemini-live-omni",
+  "worker_model_containers": [
+    "ctr-local-qenta-whisper-piper",
+    "ctr-local-qenta-llava-qwen2vl",
+    "ctr-local-qenta-flux-musicgen"
+  ],
+  "agents_roster": [
+    {
+      "name": "voice-stt-tts-channel-8094",
+      "role": "Port 8094/8095 Whisper.cpp (<45ms STT) + Piper Neural TTS Live Voice Loop",
+      "model": "whisper-cpp+piper-tts"
+    },
+    {
+      "name": "vision-ocr-diagram-channel-8096",
+      "role": "Port 8096 LLaVA-1.6 / Qwen2-VL Terminal OCR & UI Diagram Parser",
+      "model": "llava-v1.6-qwen2-vl"
+    },
+    {
+      "name": "media-flux-svd-musicgen-8097",
+      "role": "Ports 8097-8099 FLUX.1-schnell, Meta MusicGen & SVD-XT Video Generator",
+      "model": "flux1-schnell-musicgen"
+    },
+    {
+      "name": "synaptic-vault-tunnel-mcp-bridge",
+      "role": "Synaptic Vault MCP Server + Node Tunnel-Agent & Dual-Space Vector Bridge",
+      "model": "gemini-4-neon"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8094/voice_mcp",
+    "http://localhost:8096/vision_mcp",
+    "http://localhost:8097/media_mcp",
+    "http://localhost:8112/vault_bridge_mcp"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:ro"
+  ],
+  "network_bus": "multimodal_av_vault_tunnel_bus",
+  "replicas": 4,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Multi-Modal AV Production Pipeline & Synaptic Vault Bridge / Tunnel Agent",
+    "source_artifact": "complete_multimodal_audio_video_visual_workflows_blueprint.md + tunnel-agent/index.js + vault_mcp_server.py",
+    "companion_docs": [
+      "complete_multimodal_audio_video_visual_workflows_blueprint.md",
+      "tunnel_agent_README.md",
+      "SYNAPTIC_PARALLEL_RULES_v1.yaml",
+      "link.txt"
+    ],
+    "ipc_magic": "0x41494756",
+    "nvme_policy": "READ_ONLY_CHMOD_444"
+  },
+  "created_at": "2026-12-26T05:34:47Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

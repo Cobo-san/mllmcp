@@ -1,0 +1,17 @@
+{
+  "agent_id": "kernel-exo-p2p-genomics-mcp-agent",
+  "display_name": "kernel-exo-p2p-genomics-mcp-agent",
+  "description": "Exo Local P2P llama.cpp Cluster Mesh & CEGR ScriptManager Genomics MCP Agent (Port 8109 / GUI 52415) — Exo P2P Inference Mesh (:8109 / :52415) & 8 CEGR CDT Heatmap/Composite Genomics Tools",
+  "model": "Codestral-22B-v0.1-Q5_K_M",
+  "fallback_model": "gemini-helium",
+  "system_instruction": "Containerized MCP Kernel Agent `ctr-agent-kernel-exo-p2p-genomics-mcp` on port `8109` rebuilt from `EXO_OPTIMIZATION_PAYLOAD.dat.docx`.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "geminiDocs",
+    "colab"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}
