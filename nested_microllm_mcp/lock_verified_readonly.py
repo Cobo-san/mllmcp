@@ -40,6 +40,7 @@ LOCK_TARGETS: list[Path] = [
     Path("/content/nested_microllm_mcp"),
     Path("/content/.agents"),
     Path("/content/agy_github_backup_repo"),
+    Path("/content/mllmcp_github_repo"),
     Path("/content/drive/MyDrive/mllmcp.ipynb"),
     Path("/content/drive/MyDrive/Colab Notebooks/mllmcp.ipynb"),
     Path("/content/drive/MyDrive/synaptic vault bridge/mllmcp.ipynb"),

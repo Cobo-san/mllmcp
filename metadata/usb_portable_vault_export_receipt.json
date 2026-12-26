@@ -1,10 +1,10 @@
 {
-  "_updated_at": "2026-12-26T21:09:13Z",
+  "_updated_at": "2026-12-26T21:21:33Z",
   "_schema": "synaptic.metadata.v1",
   "local_usb_stage": "/content/usb_portable_export_mllmcp",
   "tar_gz_archive": "/content/MLLMCP_SYNAPTIC_3WAY_USB_VAULT.tar.gz",
-  "tar_gz_bytes": 33408036,
-  "tar_gz_sha256": "e1b4af03d25cbd7f116a5f2c46d2b081e65310354bc196f00008a587544421b4",
+  "tar_gz_bytes": 33137053,
+  "tar_gz_sha256": "c31838f1dbb8dfbc69422bcb026e9be46708fe074fc517829e616fdefbdd362a",
   "drive_usb_mirrors": [
     "/content/drive/MyDrive/USB_PORTABLE_EXPORT_MLLMCP",
     "/content/drive/MyDrive/synaptic vault bridge/USB_PORTABLE_EXPORT_MLLMCP"
@@ -12,17 +12,17 @@
   "flashed_physical_usb_mounts": [],
   "section_file_counts": {
     "01_notebooks": 3,
-    "02_database_3way_matrix": 35,
-    "03_repo_and_containers": 427,
-    "04_engine_and_nested_microllm": 414,
+    "02_database_3way_matrix": 41,
+    "03_repo_and_containers": 436,
+    "04_engine_and_nested_microllm": 424,
     "05_external_drive_directories": 234,
     "06_usb_flash_and_verify_scripts": 4
   },
-  "total_files": 1114,
-  "total_uncompressed_bytes": 71361411,
+  "total_files": 1139,
+  "total_uncompressed_bytes": 67503655,
   "zero_secret_audit": {
     "clean": true,
-    "scanned_files": 1115,
+    "scanned_files": 1140,
     "leaks_count": 0,
     "leaks": []
   }

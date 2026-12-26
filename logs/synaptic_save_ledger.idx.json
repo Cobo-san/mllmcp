@@ -1,0 +1,1300 @@
+{
+  "_schema": "synaptic.dat_append_index.v1",
+  "dat_path": "/content/logs/synaptic_save_ledger.dat",
+  "indexed_bytes": 148207,
+  "latest_seq": 161,
+  "latest_sha256": "71a05b6b945ceba0eafd49a1c85515f56c895f8b91b6fb1570f82737acb96c22",
+  "offsets": {
+    "1": {
+      "offset": 101,
+      "length": 818,
+      "sha256": "bda6d03363c16d0e19ef8c08b99cbeaf971a6f20a634b2401df4c1412092d4bc",
+      "timestamp": "2026-12-23T19:21:02Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "2": {
+      "offset": 919,
+      "length": 848,
+      "sha256": "03b84b92542ade49513048f714e015d2a43cccfd80a323550566fa0548e5b347",
+      "timestamp": "2026-12-23T19:21:02Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "3": {
+      "offset": 1767,
+      "length": 604,
+      "sha256": "f7d92f608730058f7f1635a902accf88233c2b8d25d4b7493d4360a39840b0f1",
+      "timestamp": "2026-12-23T19:21:02Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "4": {
+      "offset": 2371,
+      "length": 779,
+      "sha256": "d2a90a5dece0cfbcb717950502423f3127146391fc39296e762456e8ff5d9c5b",
+      "timestamp": "2026-12-23T19:21:02Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "5": {
+      "offset": 3150,
+      "length": 596,
+      "sha256": "2874657b438fda807c1bbc9f965895a0b1a7b2bc7fe9a92c6ea4b41378cfaade",
+      "timestamp": "2026-12-23T19:27:12Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "6": {
+      "offset": 3746,
+      "length": 773,
+      "sha256": "05e019445c9f74c21009630a78157e9b613589133ff7f4091ff1e2519f4c25f2",
+      "timestamp": "2026-12-23T19:27:12Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "7": {
+      "offset": 4519,
+      "length": 1069,
+      "sha256": "29c54ba09dbbe39f5144c4b92ec8578ab45057504a7cc2abf272ee02bb1181f9",
+      "timestamp": "2026-12-23T19:27:12Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "8": {
+      "offset": 5588,
+      "length": 919,
+      "sha256": "5cb5799046204e9b0ddbdfc7aa4d76fea629b0b53bbef3212586cf4584e4cd61",
+      "timestamp": "2026-12-23T19:29:27Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "9": {
+      "offset": 6507,
+      "length": 956,
+      "sha256": "4cce0354e7fab5ac0e40564bc6e333ed6a6d24e3019f85f7144360504d7cfa65",
+      "timestamp": "2026-12-23T19:29:28Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "10": {
+      "offset": 7463,
+      "length": 604,
+      "sha256": "aaea163d2ec872f7c4ff5126bb629abc6a6b58791c075a491928a8692665f674",
+      "timestamp": "2026-12-23T19:29:28Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "11": {
+      "offset": 8067,
+      "length": 954,
+      "sha256": "b2b15f3b51a3c51a74fb0fedf0cdecf17f05f0aba5f61c4086e0f4b70f8bc2a0",
+      "timestamp": "2026-12-23T19:29:28Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "12": {
+      "offset": 9021,
+      "length": 920,
+      "sha256": "db97ba6b87550de36f03fec5b36b629bd22e4e09ec16542bb8c224f1c8a4b2b8",
+      "timestamp": "2026-12-23T19:32:36Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "13": {
+      "offset": 9941,
+      "length": 957,
+      "sha256": "6e78e8ec65913c30df1f6e23dc423d67c9cab457856634ef75a9957fa9e907ee",
+      "timestamp": "2026-12-23T19:32:36Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "14": {
+      "offset": 10898,
+      "length": 605,
+      "sha256": "df90129978a72182920bf3538a078e183ca99fe5471ce9d979c5f9dc84f548ee",
+      "timestamp": "2026-12-23T19:32:36Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "15": {
+      "offset": 11503,
+      "length": 1179,
+      "sha256": "235204660b18a4a1fd58174ff2a83d5ed9887c9e96e112c60b16ea9f2c24ddb8",
+      "timestamp": "2026-12-23T19:32:36Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "16": {
+      "offset": 12682,
+      "length": 920,
+      "sha256": "18819bd7067e67d324d701b2691b6b1b11acae84e437bb7c402ff9b88c999d03",
+      "timestamp": "2026-12-23T19:35:07Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "17": {
+      "offset": 13602,
+      "length": 957,
+      "sha256": "ae1f1f456c121aa00a38710fdecccfdb521cdb1641ed04a3369e6ffccda19201",
+      "timestamp": "2026-12-23T19:35:07Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "18": {
+      "offset": 14559,
+      "length": 604,
+      "sha256": "72d71e5f32afcfbcd230440143fe1103b085f1e4c1458d0b520c89a658f6d1fb",
+      "timestamp": "2026-12-23T19:35:07Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "19": {
+      "offset": 15163,
+      "length": 1071,
+      "sha256": "43f1c8f39ee1561ccddee7afcb17b18aaab89efab01c22d7e94c30245b901cb1",
+      "timestamp": "2026-12-23T19:35:07Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "20": {
+      "offset": 16234,
+      "length": 896,
+      "sha256": "42752b5b52efefb628b4436b0fb1c5fc9efb4889c42987e8cead1c7e1e03754b",
+      "timestamp": "2026-12-23T19:35:49Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "21": {
+      "offset": 17130,
+      "length": 610,
+      "sha256": "e29e00b878bb5c5fa37df143d0ed05c885bdc4db77d4b857baa35d8e98a70aa8",
+      "timestamp": "2026-12-23T19:35:51Z",
+      "component": "synaptic_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "22": {
+      "offset": 17740,
+      "length": 650,
+      "sha256": "6d2b39437cbe32cb4963e51bffe6cf5a1f6a445ad55541a07593bfdda470b765",
+      "timestamp": "2026-12-23T19:41:44Z",
+      "component": "page2_cross_project_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "23": {
+      "offset": 18390,
+      "length": 930,
+      "sha256": "d33c6cad04e4eadb9ce072ce7044ad99b98c1100c751b75f8ffa9b5fe0fd7a70",
+      "timestamp": "2026-12-23T19:41:44Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "24": {
+      "offset": 19320,
+      "length": 596,
+      "sha256": "2a490687be52a1c8f7b82b14899b8e07f9f09cadb7b6de7e6954bc609f78d691",
+      "timestamp": "2026-12-23T19:41:54Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "25": {
+      "offset": 19916,
+      "length": 873,
+      "sha256": "f7e8aaf9e61cc2569ca65fd7fe6a194e99e16d72c0abf6ca9f07496a8e7a4d67",
+      "timestamp": "2026-12-23T19:41:54Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "26": {
+      "offset": 20789,
+      "length": 1394,
+      "sha256": "2164e4cdb3fea7698f298e616afeefe1955fb4161794e4d95a147da74fd1e101",
+      "timestamp": "2026-12-23T19:41:54Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "27": {
+      "offset": 22183,
+      "length": 703,
+      "sha256": "4b6906a1ac524aa1b6be3cdfde0ff64fbba939d10586a47600112633a013d64c",
+      "timestamp": "2026-12-23T19:52:57Z",
+      "component": "synaptic_container_fleet_github",
+      "event_type": "save_json_metadata"
+    },
+    "28": {
+      "offset": 22886,
+      "length": 997,
+      "sha256": "b634f521fee1fff3e0c05ab7cdebeae12b3d6232a95ce4af3faf5b2895a107a8",
+      "timestamp": "2026-12-23T19:52:57Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "29": {
+      "offset": 23883,
+      "length": 686,
+      "sha256": "666877a5f37f97f9344f9ce5b0a74dacd030209bfbe9a9347c91871521cfc39f",
+      "timestamp": "2026-12-23T20:05:02Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "30": {
+      "offset": 24569,
+      "length": 664,
+      "sha256": "55b5baaa77918d6c1f445720355e63cdcfaa5ed5e8bb943881876f0ce3ba90c7",
+      "timestamp": "2026-12-23T20:06:48Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "31": {
+      "offset": 25233,
+      "length": 597,
+      "sha256": "76192da34c6d5604b54c002d084b142864fafefcd2109802eefe2dc25bfb3438",
+      "timestamp": "2026-12-23T20:06:58Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "32": {
+      "offset": 25830,
+      "length": 873,
+      "sha256": "0600c9009c0c4a3512b9527daa7951447b8b00d9f4b5b675c6b9a2a117031b4f",
+      "timestamp": "2026-12-23T20:06:58Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "33": {
+      "offset": 26703,
+      "length": 1584,
+      "sha256": "42698bb74dc2414676ab3c561eb7034aa2764a3c78d5f45025ec267b1c8a609b",
+      "timestamp": "2026-12-23T20:06:58Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "34": {
+      "offset": 28287,
+      "length": 664,
+      "sha256": "ebae0692c35b23d984b5b64b6360037d144ccff6fe1988ad78ef099d614064dd",
+      "timestamp": "2026-12-23T20:23:07Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "35": {
+      "offset": 28951,
+      "length": 656,
+      "sha256": "6e4d485d6941585d2aa3202b10f14b24a8ab5e91129797382604dd55599465e0",
+      "timestamp": "2026-12-23T20:28:56Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "36": {
+      "offset": 29607,
+      "length": 597,
+      "sha256": "80a13ad97439592bb9729f78d5375009e3e5c297b4d59fcfe9e02fcbc33cbeb4",
+      "timestamp": "2026-12-23T20:29:08Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "37": {
+      "offset": 30204,
+      "length": 873,
+      "sha256": "b2361c288ed2ea33c45e77f52505623e7e2ae7910c9af5bfd57ad8a9a182e0a0",
+      "timestamp": "2026-12-23T20:29:08Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "38": {
+      "offset": 31077,
+      "length": 1584,
+      "sha256": "eaf4f0eed4873e2b9eecd8ed3be5cce7ac1627a8d16a509a32f3215b0e706177",
+      "timestamp": "2026-12-23T20:29:08Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "39": {
+      "offset": 32661,
+      "length": 656,
+      "sha256": "10ef4c3cf4db890eac4618d06112aed9101a251e0768d146d14ab32fcc283a22",
+      "timestamp": "2026-12-23T20:33:01Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "40": {
+      "offset": 33317,
+      "length": 597,
+      "sha256": "49b12bff51f14b8dfbb8d32b7862f3fd1bc3dab87eea63c90909381f37a715ad",
+      "timestamp": "2026-12-23T20:33:18Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "41": {
+      "offset": 33914,
+      "length": 873,
+      "sha256": "ecff6c8fb1e8807f7cf84ee9adaffc7137482eda265ab491edd33c30db92aec5",
+      "timestamp": "2026-12-23T20:33:18Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "42": {
+      "offset": 34787,
+      "length": 1584,
+      "sha256": "93da929bbcbf8babc82f624183cf109baae21ef33642d730523f18c6211ba314",
+      "timestamp": "2026-12-23T20:33:18Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "43": {
+      "offset": 36371,
+      "length": 656,
+      "sha256": "3fb9d97247c00d6b9daa71ce9458341e91f30dd32274725682c14da3262f3539",
+      "timestamp": "2026-12-23T20:38:09Z",
+      "component": "github_zero_secret_publisher",
+      "event_type": "save_json_metadata"
+    },
+    "44": {
+      "offset": 37027,
+      "length": 597,
+      "sha256": "eee841de1047bef86810ec21c09e8b2a9d96e8b287758f7acf294ded41b528a1",
+      "timestamp": "2026-12-23T20:38:24Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "45": {
+      "offset": 37624,
+      "length": 873,
+      "sha256": "5e042f979efc311ea70729843ec8adde7030b6bedd0e26064ee3542647fa1bba",
+      "timestamp": "2026-12-23T20:38:24Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "46": {
+      "offset": 38497,
+      "length": 1584,
+      "sha256": "3104f813ca27dcce5e977ad1f9c72a0bfd94ccf1454ee1442340991539543db3",
+      "timestamp": "2026-12-23T20:38:24Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "47": {
+      "offset": 40081,
+      "length": 563,
+      "sha256": "f4d7b83774d3a48788fb360f25ae00087d673b12a4b174c09031c218036b2e8c",
+      "timestamp": "2026-12-23T20:55:38Z",
+      "component": "save_command",
+      "event_type": "manual_save_checkpoint"
+    },
+    "48": {
+      "offset": 40644,
+      "length": 920,
+      "sha256": "3bdf8fabf7da5e81530b9db2f00eeb9e446d0fedcec10f000e083d0a1f93c370",
+      "timestamp": "2026-12-25T06:45:17Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "49": {
+      "offset": 41564,
+      "length": 957,
+      "sha256": "d63d5c3412d3e2715a5f4276517ba3cb89c11d48785eaa8c2581364d8fed8050",
+      "timestamp": "2026-12-25T06:45:17Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "50": {
+      "offset": 42521,
+      "length": 605,
+      "sha256": "d8ef2bec5a8f33d15093e7832231e36628108a388a12d173f756c139cb774bdd",
+      "timestamp": "2026-12-25T06:45:17Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "51": {
+      "offset": 43126,
+      "length": 1625,
+      "sha256": "fe21c6ea7e01f41f754ee80822812ee3bf84aef998ee28d6640084810b3cd39e",
+      "timestamp": "2026-12-25T06:45:17Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "52": {
+      "offset": 44751,
+      "length": 597,
+      "sha256": "e9069832b09d02fbee465e0f170d6ffafb3072e3b9f676f647816c0930f58a9f",
+      "timestamp": "2026-12-25T07:09:10Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "53": {
+      "offset": 45348,
+      "length": 873,
+      "sha256": "8afd4c82c5f2bfc500e380116142a15a2a68d5a9af13404d639ad263004a6148",
+      "timestamp": "2026-12-25T07:09:10Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "54": {
+      "offset": 46221,
+      "length": 1641,
+      "sha256": "7f1a5de89de85adedd89b31c44d0daa6e211e7ee82b47639a1bce84831693845",
+      "timestamp": "2026-12-25T07:09:10Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "55": {
+      "offset": 47862,
+      "length": 896,
+      "sha256": "d66c1153b62b38da3715b8186c908646153e489d730262d8feb9ada5e41609e2",
+      "timestamp": "2026-12-25T07:33:53Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "56": {
+      "offset": 48758,
+      "length": 610,
+      "sha256": "72f316d08bcde4507b63e90ff5fe1350fbdfdbabe6016eb3a7f128af7327aa13",
+      "timestamp": "2026-12-25T07:33:57Z",
+      "component": "synaptic_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "57": {
+      "offset": 49368,
+      "length": 597,
+      "sha256": "421ff45ab35b9608082af0723e7a052e01b2eed6c352716e4af0087e36babdb3",
+      "timestamp": "2026-12-25T07:34:09Z",
+      "component": "section_13_final_checkpoint",
+      "event_type": "save_json_metadata"
+    },
+    "58": {
+      "offset": 49965,
+      "length": 873,
+      "sha256": "a6bbb0c05e67dcd66cbcf71f6797b371d65a78e1de4e8655d0a3ceae9003d253",
+      "timestamp": "2026-12-25T07:34:09Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "59": {
+      "offset": 50838,
+      "length": 1641,
+      "sha256": "968254e764856b3c2c959840a2442b80a8c6d1cce0072dfeb3092f58ffe75332",
+      "timestamp": "2026-12-25T07:34:09Z",
+      "component": "section_13_save_ledger",
+      "event_type": "notebook_final_save_checkpoint"
+    },
+    "60": {
+      "offset": 52479,
+      "length": 920,
+      "sha256": "6342b2c5fa3f07a5986c1d1c6275644f13eed50559933377c7d6037f52efd684",
+      "timestamp": "2026-12-26T04:33:53Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "61": {
+      "offset": 53399,
+      "length": 957,
+      "sha256": "88ef504798d7cb9d86721721f30872d1beb5c69282b0a70611cb3ae8d929f733",
+      "timestamp": "2026-12-26T04:33:53Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "62": {
+      "offset": 54356,
+      "length": 605,
+      "sha256": "614d7faee3e5a0bffda2abd0eb228c1eb8f7eb1378cf30f415ccaff67eb87f31",
+      "timestamp": "2026-12-26T04:33:53Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "63": {
+      "offset": 54961,
+      "length": 1625,
+      "sha256": "bec14dcd9ee1944e7aff6f0d85a0fc76c7cc9c0ff1cc5581f35e73edf3173a53",
+      "timestamp": "2026-12-26T04:33:54Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "64": {
+      "offset": 56586,
+      "length": 954,
+      "sha256": "ac97ab7a0debf42d60ac91f25d35988cd3826fe16bda539b307c0b7569a08add",
+      "timestamp": "2026-12-26T05:04:23Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "65": {
+      "offset": 57540,
+      "length": 654,
+      "sha256": "6d12c04f09aa8daef20be00f64606947cfbf64c0b9a13aca1dc5f65813731b04",
+      "timestamp": "2026-12-26T05:04:23Z",
+      "component": "nested_microllm_mcp",
+      "event_type": "save_json_metadata"
+    },
+    "66": {
+      "offset": 58194,
+      "length": 1045,
+      "sha256": "3f690e43f6814ad9e43cf017ec5a9910736611cf1cf935d6447621d5ba707fb7",
+      "timestamp": "2026-12-26T05:09:10Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "67": {
+      "offset": 59239,
+      "length": 707,
+      "sha256": "490c36e1208863c3daf224df0ba3fa9fd310f054ad3c0c097c433988f5d71c4b",
+      "timestamp": "2026-12-26T05:09:10Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "68": {
+      "offset": 59946,
+      "length": 920,
+      "sha256": "2dc5ae9d5e816c860253d5f8c4420d0797488bd22f8750cf9de9749e652c06a6",
+      "timestamp": "2026-12-26T05:14:06Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "69": {
+      "offset": 60866,
+      "length": 957,
+      "sha256": "f5287b9efcd2fc5349258170876557f26c53e6152471c51006115d580b2b0e41",
+      "timestamp": "2026-12-26T05:14:06Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "70": {
+      "offset": 61823,
+      "length": 605,
+      "sha256": "6e744056291869794b385739ac360d00e697af061b1140efad74d7ad9ab09e82",
+      "timestamp": "2026-12-26T05:14:06Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "71": {
+      "offset": 62428,
+      "length": 1851,
+      "sha256": "d578c85bded561de5eab3203fc428a46079a3668725b4b120610815e6d82515b",
+      "timestamp": "2026-12-26T05:14:06Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "72": {
+      "offset": 64279,
+      "length": 920,
+      "sha256": "25116f5a763f2152f5ca5d062d82bcd94a2c9d205918c3bfdb63f32f9323bc32",
+      "timestamp": "2026-12-26T05:21:58Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "73": {
+      "offset": 65199,
+      "length": 957,
+      "sha256": "0733d8b289f00e0daca84b5f33576e4d71930886059c18324edd9db83c33c810",
+      "timestamp": "2026-12-26T05:21:58Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "74": {
+      "offset": 66156,
+      "length": 605,
+      "sha256": "3d36c126c92c1d7dc563edd742fcfca2e8a7e5b2e2f802896a4517c4c347a10e",
+      "timestamp": "2026-12-26T05:21:58Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "75": {
+      "offset": 66761,
+      "length": 1851,
+      "sha256": "cb0fcf3e51a1f67a770eaada1dcadcb8a9bbe6756064ec8343919157085874a3",
+      "timestamp": "2026-12-26T05:21:58Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "76": {
+      "offset": 68612,
+      "length": 920,
+      "sha256": "b3db53c34347d757a4222f0132e17964f3c05fa7152d805adfc82a62759f7db4",
+      "timestamp": "2026-12-26T05:22:08Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "77": {
+      "offset": 69532,
+      "length": 957,
+      "sha256": "b8617929982b1426480039e4724e35bb1e44f9aff938b9fc3dac68ace37d5398",
+      "timestamp": "2026-12-26T05:22:08Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "78": {
+      "offset": 70489,
+      "length": 605,
+      "sha256": "3f675a0f5904548bcb4b8093c8e977b5f3432195e5bb6eae8d09401807b903d7",
+      "timestamp": "2026-12-26T05:22:08Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "79": {
+      "offset": 71094,
+      "length": 1851,
+      "sha256": "07e6914e494208e459667e7665dd943abff8d8ad25277852c910aaf462c00231",
+      "timestamp": "2026-12-26T05:22:08Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "80": {
+      "offset": 72945,
+      "length": 1045,
+      "sha256": "6664ff65d5f238c66e66809e4b1cdb79aedf5aa7363e14fe1c6397cedcf456db",
+      "timestamp": "2026-12-26T05:24:02Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "81": {
+      "offset": 73990,
+      "length": 707,
+      "sha256": "1e2d47d68bc08a2bdcdd60636cb53f73da22db59c5bb472689b53e012d90e7af",
+      "timestamp": "2026-12-26T05:24:02Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "82": {
+      "offset": 74697,
+      "length": 1045,
+      "sha256": "36a8e9554ed86ef41d400fe569b558054fa38d4deffb4fed0750fb438e2e6857",
+      "timestamp": "2026-12-26T05:26:08Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "83": {
+      "offset": 75742,
+      "length": 707,
+      "sha256": "c9aa38947f1d64f38537dfca4e726da1cd9e8508e0201dfe7e223a5cd837e2f2",
+      "timestamp": "2026-12-26T05:26:08Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "84": {
+      "offset": 76449,
+      "length": 1045,
+      "sha256": "bae41eac478b9f93430fc870ab9f0473d928cb4e09c93caa53d0e7c049b7ae13",
+      "timestamp": "2026-12-26T05:38:29Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "85": {
+      "offset": 77494,
+      "length": 707,
+      "sha256": "36cba412887dd1d005cf2c837009e20aa529a3313c9678416ee2fe316221f5af",
+      "timestamp": "2026-12-26T05:38:29Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "86": {
+      "offset": 78201,
+      "length": 920,
+      "sha256": "08b53fc71411a838c51e8a8c71df7524c39fba513014af6810b6e26e171dd9a6",
+      "timestamp": "2026-12-26T05:43:22Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "87": {
+      "offset": 79121,
+      "length": 957,
+      "sha256": "797aa105deeb3e14bdcbea11510f7cd9760b4b70a4bb97d7c48d39f3069afc3c",
+      "timestamp": "2026-12-26T05:43:22Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "88": {
+      "offset": 80078,
+      "length": 605,
+      "sha256": "1316a16169091ad693f95c0402a352ec4dce29e708eaee233f333e6173850bb1",
+      "timestamp": "2026-12-26T05:43:22Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "89": {
+      "offset": 80683,
+      "length": 1851,
+      "sha256": "3d1f8532fefa5b35a6f85fb1ebbcfef9c0330bea09a8f5072fb520a4629795af",
+      "timestamp": "2026-12-26T05:43:22Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "90": {
+      "offset": 82534,
+      "length": 727,
+      "sha256": "931e02999260d990d78d3a35e5f6b6e6327914df7af0bf13869b794710952350",
+      "timestamp": "2026-12-26T05:43:46Z",
+      "component": "synaptic_neural_optimizer",
+      "event_type": "save_json_metadata"
+    },
+    "91": {
+      "offset": 83261,
+      "length": 1045,
+      "sha256": "547f92c16774e6321b340c28ffd8d5714cb556e56cba86ff0e7f05af370b2081",
+      "timestamp": "2026-12-26T05:47:22Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "92": {
+      "offset": 84306,
+      "length": 707,
+      "sha256": "4ca3f73d4ba7b77b0249b6c65683a428c84d47f330ad15a25c6fea0f5efdf7f8",
+      "timestamp": "2026-12-26T05:47:22Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "93": {
+      "offset": 85013,
+      "length": 663,
+      "sha256": "4c18c3371652d5442366d1beafee7be0fa3834ac02efea34042038af4be49cde",
+      "timestamp": "2026-12-26T05:50:19Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "94": {
+      "offset": 85676,
+      "length": 654,
+      "sha256": "431be9bc467f4ce477a2ab3d086f26118257d5ceda0292473201e3fbd16cb76a",
+      "timestamp": "2026-12-26T05:50:22Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "95": {
+      "offset": 86330,
+      "length": 920,
+      "sha256": "1ebc12e796f81f19be1c2db0e3959939e37173265f89e3542e2e72133beca1c2",
+      "timestamp": "2026-12-26T05:50:34Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "96": {
+      "offset": 87250,
+      "length": 957,
+      "sha256": "461f53f43d265e5a4ac90747854e0a984c78b50a59d41bcc0fdabb43d0e74ddf",
+      "timestamp": "2026-12-26T05:50:34Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "97": {
+      "offset": 88207,
+      "length": 605,
+      "sha256": "3a1582e5ad3698d179b98ad14108fde64ba744abf59dc7ed3cf47ed84c98d337",
+      "timestamp": "2026-12-26T05:50:34Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "98": {
+      "offset": 88812,
+      "length": 2037,
+      "sha256": "32eb8fd110d7b9728e07c850c891f7ff96bbfeb356caf0c6c2f7791d5ab6331c",
+      "timestamp": "2026-12-26T05:50:34Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "99": {
+      "offset": 90849,
+      "length": 874,
+      "sha256": "80df24f56414ad51364814016e26c49779966b31108f566b26251b0c1af395b2",
+      "timestamp": "2026-12-26T05:50:48Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "100": {
+      "offset": 91723,
+      "length": 630,
+      "sha256": "5e636e0c78466b320c6562847a3e40ffbc9e3be9acaffdf850e86c33898c67db",
+      "timestamp": "2026-12-26T05:51:09Z",
+      "component": "createbrain",
+      "event_type": "save_json_metadata"
+    },
+    "101": {
+      "offset": 92353,
+      "length": 806,
+      "sha256": "70076f67e6dd3be96d9ec1da3e7a27927351cd64645056e965cbfa59c3f71861",
+      "timestamp": "2026-12-26T05:51:16Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "102": {
+      "offset": 93159,
+      "length": 646,
+      "sha256": "f0bd102196c4fdecb68a627e00426929b0d3d8a68e57814b104448763b604541",
+      "timestamp": "2026-12-26T05:51:16Z",
+      "component": "synaptic_automation",
+      "event_type": "save_json_metadata"
+    },
+    "103": {
+      "offset": 93805,
+      "length": 729,
+      "sha256": "8b13ae6bce76a39aa1895da090e86ace9c91de2ae82647490f776cf19df38e1f",
+      "timestamp": "2026-12-26T05:51:19Z",
+      "component": "synaptic_neural_optimizer",
+      "event_type": "save_json_metadata"
+    },
+    "104": {
+      "offset": 94534,
+      "length": 1046,
+      "sha256": "f05cabc602b26cc3a87bff3da69d6c3825d80368241a7488e05b5bfa23ff4223",
+      "timestamp": "2026-12-26T05:51:26Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "105": {
+      "offset": 95580,
+      "length": 708,
+      "sha256": "82c1a97f304eb8f034c64b983fbcd3e0cbde683da912372e293b79d1408b666b",
+      "timestamp": "2026-12-26T05:51:26Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "106": {
+      "offset": 96288,
+      "length": 664,
+      "sha256": "66986b91d5ea014c2d2a5006bf40f33665c5452a098911bf83069a52bf207156",
+      "timestamp": "2026-12-26T05:52:29Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "107": {
+      "offset": 96952,
+      "length": 655,
+      "sha256": "159c49cfd04c5f07eb608920af80366505ef1b4f62521d07b4d3e09acae91f11",
+      "timestamp": "2026-12-26T05:53:07Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "108": {
+      "offset": 97607,
+      "length": 921,
+      "sha256": "5a96193d3e6a93e09592778ad50a715763c6cdfd0f394b8990ff503b984f2d6d",
+      "timestamp": "2026-12-26T05:56:05Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "109": {
+      "offset": 98528,
+      "length": 958,
+      "sha256": "268a523ac2fc30bf1c59085e5c5594218ad28301aeeb972ad2403a086af068ba",
+      "timestamp": "2026-12-26T05:56:05Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "110": {
+      "offset": 99486,
+      "length": 606,
+      "sha256": "bc56ef6868d6fbdc85432e5941fdcede263ce593a890266cdf38793f21b73aee",
+      "timestamp": "2026-12-26T05:56:05Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "111": {
+      "offset": 100092,
+      "length": 2252,
+      "sha256": "8c38b995fd5040a7d4620ec3f60018730d26d7622090de66facd2a2f7f665fd4",
+      "timestamp": "2026-12-26T05:56:05Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "112": {
+      "offset": 102344,
+      "length": 729,
+      "sha256": "37a39fe5af8de34cdc1ef1ce4395f9f61949f31b6df4874a46dc27c2beccaf85",
+      "timestamp": "2026-12-26T05:56:23Z",
+      "component": "synaptic_neural_optimizer",
+      "event_type": "save_json_metadata"
+    },
+    "113": {
+      "offset": 103073,
+      "length": 1046,
+      "sha256": "177fb7f79e0c9a08a4324659d5ccc1ecddfc9e27a8722638ec58a91b85a6aead",
+      "timestamp": "2026-12-26T05:56:37Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "114": {
+      "offset": 104119,
+      "length": 708,
+      "sha256": "f799d7393b518b5db72a5ecf971148eb4e75fda676122e6a2cd625820eb244ad",
+      "timestamp": "2026-12-26T05:56:37Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "115": {
+      "offset": 104827,
+      "length": 664,
+      "sha256": "ac98fffdb81e5d01a57c7bafabef3135161849ecbe153be4a082a1ec7775a5f1",
+      "timestamp": "2026-12-26T05:57:25Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "116": {
+      "offset": 105491,
+      "length": 655,
+      "sha256": "d291743319d0fe13562616ab0053eb1c1be39c214a9b238b24483419854ccb33",
+      "timestamp": "2026-12-26T05:58:05Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "117": {
+      "offset": 106146,
+      "length": 1046,
+      "sha256": "245e7458c36e881c97c51b33fedf3748d200f86ee79aed8fd91b1e99f32f0693",
+      "timestamp": "2026-12-26T05:58:59Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "118": {
+      "offset": 107192,
+      "length": 708,
+      "sha256": "033a933dc9f25858d84e4e0ddbca945cc751e69906670d9154d2005316fbe9ad",
+      "timestamp": "2026-12-26T05:58:59Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "119": {
+      "offset": 107900,
+      "length": 664,
+      "sha256": "11d2b677f90d073d5e2071662dd095a2cf4ab52740a8d64b635adaa0eb9cec7c",
+      "timestamp": "2026-12-26T05:59:50Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "120": {
+      "offset": 108564,
+      "length": 655,
+      "sha256": "c465391596a5264d01673e17cb15c35734b6c66c15ce5b9b7b4691870785fcf3",
+      "timestamp": "2026-12-26T06:00:32Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "121": {
+      "offset": 109219,
+      "length": 1046,
+      "sha256": "da4b6d738f1d4d482401b01688d3c82693a9ece9e32906f6c471907bd96529ee",
+      "timestamp": "2026-12-26T06:30:16Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "122": {
+      "offset": 110265,
+      "length": 708,
+      "sha256": "a5a17bd9afbc3f13138b8a44326930cc728bc0c962af5603e064c446bd136b7d",
+      "timestamp": "2026-12-26T06:30:16Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "123": {
+      "offset": 110973,
+      "length": 664,
+      "sha256": "2c4646572b3cea6e225bb2e5153e6eaf6ccbc2224c0ad3bc8fa81174f678df08",
+      "timestamp": "2026-12-26T06:31:08Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "124": {
+      "offset": 111637,
+      "length": 657,
+      "sha256": "a4cf8e787c10a3280387aaa986b08e7ccb7cc17e0afa4bc9227abee2bd01954d",
+      "timestamp": "2026-12-26T06:33:25Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "125": {
+      "offset": 112294,
+      "length": 921,
+      "sha256": "cbddef1a5d46f2a9d4a627b965975906c53c0fe15d3911d1b45a022487f278c7",
+      "timestamp": "2026-12-26T19:40:52Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "126": {
+      "offset": 113215,
+      "length": 958,
+      "sha256": "d3f0a99c84822293f7d8cdb2a066ef871eddf925cd1533e8e490a7ed2bd84e0d",
+      "timestamp": "2026-12-26T19:40:52Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "127": {
+      "offset": 114173,
+      "length": 606,
+      "sha256": "033ee116c112a5ee8c69531a48061cf6777b61c6404b3d6ebd32589e0992137d",
+      "timestamp": "2026-12-26T19:40:52Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "128": {
+      "offset": 114779,
+      "length": 2287,
+      "sha256": "540a0fb6c207d194cc70c86b0ef2f6fe4aacb97814eddb9db6fd352e4a30b908",
+      "timestamp": "2026-12-26T19:40:53Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "129": {
+      "offset": 117066,
+      "length": 921,
+      "sha256": "d343b4b34bae2213366ab65dbb22c0fe07a643b95244d3ec5d23edd34ee31baf",
+      "timestamp": "2026-12-26T19:40:55Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "130": {
+      "offset": 117987,
+      "length": 958,
+      "sha256": "8f7d11b2527e2384e32be181f04f3c0d0c75e306c29d0b9cf741c8790e7e5572",
+      "timestamp": "2026-12-26T19:40:55Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "131": {
+      "offset": 118945,
+      "length": 606,
+      "sha256": "76444c3c2aeaf4ca29ef4bf4705ca84dec0919dc874b8dede0a6c36fdf748104",
+      "timestamp": "2026-12-26T19:40:55Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "132": {
+      "offset": 119551,
+      "length": 2252,
+      "sha256": "65c2f76f639ae2f703f00e9ca8f356911c8b6ad242ed6f80e289db00088d03b7",
+      "timestamp": "2026-12-26T19:40:55Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "133": {
+      "offset": 121803,
+      "length": 921,
+      "sha256": "ef97782414a4ae950cddd167e3232d19b0b348189c06776a64a2f038975daa43",
+      "timestamp": "2026-12-26T20:54:09Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "134": {
+      "offset": 122724,
+      "length": 958,
+      "sha256": "749ba8c8cde2c8d05b3a84ac3a4551bca46c9180107ba9eb5f40cfc32c9e610c",
+      "timestamp": "2026-12-26T20:54:09Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "135": {
+      "offset": 123682,
+      "length": 606,
+      "sha256": "02de873be56ef29648afb633ba43ab41e5b3d9dec43bca9d401882334b4d9844",
+      "timestamp": "2026-12-26T20:54:09Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "136": {
+      "offset": 124288,
+      "length": 2252,
+      "sha256": "50d883b53d65fc69f9699579ab2e24c44f37502bb01a3ecb6918bf17d3e12aea",
+      "timestamp": "2026-12-26T20:54:09Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "137": {
+      "offset": 126540,
+      "length": 729,
+      "sha256": "e03d91feb8f4351b9d18139a279600f3588de4b5ceda813c7f553b3d5c346725",
+      "timestamp": "2026-12-26T20:54:18Z",
+      "component": "synaptic_neural_optimizer",
+      "event_type": "save_json_metadata"
+    },
+    "138": {
+      "offset": 127269,
+      "length": 770,
+      "sha256": "e91778cdea437997dd69416a2e22809882c9062eff2dfb01b33b5d11ee5b8d95",
+      "timestamp": "2026-12-26T20:57:45Z",
+      "component": "multi_agent_qc_architect",
+      "event_type": "save_json_metadata"
+    },
+    "139": {
+      "offset": 128039,
+      "length": 952,
+      "sha256": "29492da1bf567d3e2f37532571c12b2edc9eda1b9470384bd742a1724bd23439",
+      "timestamp": "2026-12-26T20:57:45Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "140": {
+      "offset": 128991,
+      "length": 952,
+      "sha256": "c0e999c1292fb5d3b8a326dcac970922037b70dcedca67c20f47bb49e53dbb85",
+      "timestamp": "2026-12-26T21:02:07Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "141": {
+      "offset": 129943,
+      "length": 1046,
+      "sha256": "fc180a4a55809a04f3986d822d5b96eb07bf9896cc563cb05aa3c6cc488e6035",
+      "timestamp": "2026-12-26T21:02:32Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "142": {
+      "offset": 130989,
+      "length": 708,
+      "sha256": "5f99ec888055b2c3b4b1a87207147ea083b7277bf2028b67fa283069c0434b9f",
+      "timestamp": "2026-12-26T21:02:32Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "143": {
+      "offset": 131697,
+      "length": 1046,
+      "sha256": "6d7a6b5cc1b43d05510753af2211dfb5853037463eb558545a64bdce954d5d2c",
+      "timestamp": "2026-12-26T21:05:20Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "144": {
+      "offset": 132743,
+      "length": 708,
+      "sha256": "e10509d0a45c14c7858e8f0bcd036d67b7b933151a61ef1713ca82912b2e6fce",
+      "timestamp": "2026-12-26T21:05:20Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "145": {
+      "offset": 133451,
+      "length": 664,
+      "sha256": "1322527f7b0fec5295ec93779492424d17cff7d18e41d1495521093b7eed678e",
+      "timestamp": "2026-12-26T21:09:13Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "146": {
+      "offset": 134115,
+      "length": 655,
+      "sha256": "11f08bfa901e302c668fe9943c0b1308bbd75fae976f1a2a5ac0d0ea43ad98fd",
+      "timestamp": "2026-12-26T21:09:16Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "147": {
+      "offset": 134770,
+      "length": 921,
+      "sha256": "7649018a5cd34081de838e018cf62004435eb1897bd88b7545bd05bcfbf6731e",
+      "timestamp": "2026-12-26T21:18:05Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "148": {
+      "offset": 135691,
+      "length": 958,
+      "sha256": "d42f2f111e58c1cb03cd893f352019a3de95609dda7a4fef115879aafea8e8c7",
+      "timestamp": "2026-12-26T21:18:05Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "149": {
+      "offset": 136649,
+      "length": 606,
+      "sha256": "b1cf82ce0e4ba1a09d9eeae52e5d4432b047b91c1c3b10e7a59cd80bd4226500",
+      "timestamp": "2026-12-26T21:18:05Z",
+      "component": "session_rebuilder",
+      "event_type": "save_json_metadata"
+    },
+    "150": {
+      "offset": 137255,
+      "length": 2380,
+      "sha256": "d753232f9f8f403508608c0c010edb218eda2c74e7682c6784c630790f22d0f9",
+      "timestamp": "2026-12-26T21:18:05Z",
+      "component": "section_0_bootstrap",
+      "event_type": "session_mount_and_rebuild"
+    },
+    "151": {
+      "offset": 139635,
+      "length": 825,
+      "sha256": "49a18d47f4e09b1f04838c7b6a1cd31e11770cdf248351f46f00d45a45ca01c7",
+      "timestamp": "2026-12-26T21:18:14Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "152": {
+      "offset": 140460,
+      "length": 698,
+      "sha256": "47521a587c044ceea59801c59272858aff45b6dd3403af982a9140f12a02d0ad",
+      "timestamp": "2026-12-26T21:20:39Z",
+      "component": "skill_creator_forge",
+      "event_type": "save_json_metadata"
+    },
+    "153": {
+      "offset": 141158,
+      "length": 1046,
+      "sha256": "6e8c4e8f99525c5c618276f02ad19dc8f0970231de73f5c252d085091db3baa7",
+      "timestamp": "2026-12-26T21:21:05Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "154": {
+      "offset": 142204,
+      "length": 708,
+      "sha256": "f1c416bb2a8fa327132795b4531944ee43c610a4da5e5018b1638b7713c8bc9e",
+      "timestamp": "2026-12-26T21:21:05Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    },
+    "155": {
+      "offset": 142912,
+      "length": 664,
+      "sha256": "a47450398a63f4b3b08612176d090345f84ccafa5f2af7be378bac99cd2fa55c",
+      "timestamp": "2026-12-26T21:21:33Z",
+      "component": "usb_portable_exporter",
+      "event_type": "save_json_metadata"
+    },
+    "156": {
+      "offset": 143576,
+      "length": 655,
+      "sha256": "a5f6bf6d81cf80b1b6033591685f7cee2ecea22beb6614e18c7efdbd3264f4a0",
+      "timestamp": "2026-12-26T21:21:59Z",
+      "component": "readonly_vault_lock",
+      "event_type": "save_json_metadata"
+    },
+    "157": {
+      "offset": 144231,
+      "length": 555,
+      "sha256": "da1d84d84cb3e02fca17d9bd6bfd833f7aac905aacfe98e760ef0b1069df3e6b",
+      "timestamp": "2026-12-26T21:46:53Z",
+      "component": "fast_append_indexer",
+      "event_type": "cross_system_index_bootstrap"
+    },
+    "158": {
+      "offset": 144786,
+      "length": 993,
+      "sha256": "6c6e3bb3d3a38dfa96694bbbdc8fb40c62c3a148de2a91ec1c18a7643cf0f812",
+      "timestamp": "2026-12-26T21:47:10Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "159": {
+      "offset": 145779,
+      "length": 674,
+      "sha256": "635844d75c5347458e50e94ffe5e85d77f2a3914aac0dfdc6a0043c6e6577d05",
+      "timestamp": "2026-12-26T21:49:38Z",
+      "component": "mllmcp_repo_builder",
+      "event_type": "save_json_metadata"
+    },
+    "160": {
+      "offset": 146453,
+      "length": 1046,
+      "sha256": "347cddc4fef76cb7c1c1db2287a2c17e0e6ccd8b5e70c8ceff76ae3460fdd07d",
+      "timestamp": "2026-12-26T21:50:14Z",
+      "component": "memory_vault",
+      "event_type": "save_markdown_memory"
+    },
+    "161": {
+      "offset": 147499,
+      "length": 708,
+      "sha256": "71a05b6b945ceba0eafd49a1c85515f56c895f8b91b6fb1570f82737acb96c22",
+      "timestamp": "2026-12-26T21:50:14Z",
+      "component": "mllmcp_vault_sync",
+      "event_type": "save_json_metadata"
+    }
+  },
+  "_updated_at": "2026-12-26T21:50:14Z",
+  "system_node": "colab-synaptic-matrix",
+  "total_indexed_records": 161
+}

@@ -48,7 +48,12 @@ elif [[ -f "/content/nested_microllm_mcp/smoke_refine_rebuild.py" ]]; then
   python3 /content/nested_microllm_mcp/smoke_refine_rebuild.py
 fi
 
-echo "=== [3/4] Auditing Zero-Secret Policy Across Working Tree ==="
+echo "=== [3/4] Verifying Cross-System O(1) Append Log & SQLite Secondary Indexes ==="
+if [[ -f "nested_microllm_mcp/fast_append_indexer.py" ]]; then
+  python3 nested_microllm_mcp/fast_append_indexer.py --index-all
+fi
+
+echo "=== [4/5] Auditing Zero-Secret Policy Across Working Tree ==="
 python3 - << 'PY'
 import pathlib, sys
 sys.path.insert(0, "/content")
@@ -60,4 +65,4 @@ print("Secret scan result:", audit)
 assert audit["clean"], f"Secret leak detected: {audit}"
 PY
 
-echo "=== [4/4] All Smoke Tests Passed ==="
+echo "=== [5/5] All Smoke Tests Passed ==="

@@ -1,0 +1,18 @@
+{
+  "_updated_at": "2026-12-26T21:49:38Z",
+  "_schema": "synaptic.metadata.v1",
+  "repo_dir": "/content/mllmcp_github_repo",
+  "remote_url": "https://github.com/ItsaFugazi/mllmcp.git",
+  "branch": "main",
+  "commit_sha": "50656bc202cbe47e7f746751482aeb1d22d43cbd",
+  "committed_files": 460,
+  "zero_secret_audit": {
+    "clean": true,
+    "scanned_files": 460,
+    "leaks_count": 0,
+    "leaks": []
+  },
+  "drive_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/mllmcp_repo.bundle",
+  "drive_mirror": "/content/drive/MyDrive/3way matrix/mllmcp_github_repo",
+  "publisher_script": "/content/nested_microllm_mcp/publish_mllmcp_github.py"
+}

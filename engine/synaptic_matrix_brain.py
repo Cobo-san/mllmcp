@@ -389,6 +389,27 @@ class PersistentSynapticMatrix:
                     train_loss REAL,
                     healed_count INTEGER
                 );
+                CREATE TABLE IF NOT EXISTS append_log_index (
+                    seq INTEGER PRIMARY KEY,
+                    timestamp TEXT NOT NULL,
+                    system_node TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    component TEXT NOT NULL,
+                    byte_offset INTEGER NOT NULL,
+                    byte_length INTEGER NOT NULL,
+                    prev_sha256 TEXT NOT NULL,
+                    record_sha256 TEXT NOT NULL,
+                    summary TEXT DEFAULT ''
+                );
+                CREATE INDEX IF NOT EXISTS idx_chunks_relpath_heading_ver ON chunks(rel_path, heading, version DESC);
+                CREATE INDEX IF NOT EXISTS idx_chunks_sha256 ON chunks(sha256);
+                CREATE INDEX IF NOT EXISTS idx_chunks_category_health ON chunks(primary_category, health_score DESC);
+                CREATE INDEX IF NOT EXISTS idx_chunks_platform_ext ON chunks(platform, ext);
+                CREATE INDEX IF NOT EXISTS idx_chunks_asset_updated ON chunks(asset_id, updated_at DESC);
+                CREATE INDEX IF NOT EXISTS idx_healing_run_chunk ON healing_events(run_id, chunk_uid);
+                CREATE INDEX IF NOT EXISTS idx_rebuild_runs_space_ts ON rebuild_runs(space_id, timestamp DESC);
+                CREATE INDEX IF NOT EXISTS idx_append_log_ts ON append_log_index(timestamp DESC);
+                CREATE INDEX IF NOT EXISTS idx_append_log_component_event ON append_log_index(component, event_type, seq DESC);
                 """
             )
 

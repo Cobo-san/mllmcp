@@ -31,7 +31,9 @@ echo "[4/4] Copying FastMCP servers and Termux:Boot watchdog..."
 cp -f "${SCRIPT_DIR}/phone_mcp.py" "${DEST_DIR}/phone_mcp.py"
 cp -f "${SCRIPT_DIR}/microllm_mcp.py" "${DEST_DIR}/microllm_mcp.py"
 cp -f "${SCRIPT_DIR}/nested_microllm_router_mcp.py" "${DEST_DIR}/nested_microllm_router_mcp.py"
+[ -f "${SCRIPT_DIR}/fast_append_indexer.py" ] && cp -f "${SCRIPT_DIR}/fast_append_indexer.py" "${DEST_DIR}/fast_append_indexer.py"
 cp -f "${SCRIPT_DIR}/start_edge_ai.sh" "${BOOT_DIR}/start_edge_ai.sh"
 chmod +x "${DEST_DIR}"/*.py "${BOOT_DIR}/start_edge_ai.sh"
+python3 "${DEST_DIR}/fast_append_indexer.py" --index-all >/dev/null 2>&1 || true
 
 echo "Done! Exempt Termux, Termux:API, Termux:Boot, and Tailscale from Android battery optimization."

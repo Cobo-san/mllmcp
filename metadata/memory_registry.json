@@ -117,7 +117,7 @@
     "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync": {
       "memory_id": "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync",
       "title": "mllmcp — Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync",
-      "updated_at": "2026-12-26T21:21:05Z",
+      "updated_at": "2026-12-26T21:50:14Z",
       "tags": [
         "mllmcp",
         "01234-microllm",
@@ -128,7 +128,7 @@
       ],
       "local_path": "/content/memory/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
       "agents_knowledge_path": "/content/.agents/knowledge/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
-      "sha256": "dabe4224f90854be65ca0068a2706421da906cd840aaf72072fbdb910891feaf",
+      "sha256": "2401a4c411c823be237cd8882eba3828ad052eb8960c1c11ecca21d99e040704",
       "bytes": 1398
     },
     "nested-microllm-neural-mcp-bridge": {
@@ -191,6 +191,23 @@
       "agents_knowledge_path": "/content/.agents/knowledge/learned-rule-1798319894.md",
       "sha256": "4a317e14a79e54b2c2fa70ab592a5596b4a98af1ce9d4bcdf3406b1826b997a8",
       "bytes": 1577
+    },
+    "cross-system-fast-append-log-and-btree-indexing": {
+      "memory_id": "cross-system-fast-append-log-and-btree-indexing",
+      "title": "Cross-System O(1) Append Log & Secondary B-Tree Index Architecture",
+      "updated_at": "2026-12-26T21:47:10Z",
+      "tags": [
+        "fast-append",
+        "indexing",
+        "sqlite-wal",
+        "dat-ledger",
+        "mllmcp",
+        "volatile-shm"
+      ],
+      "local_path": "/content/memory/cross-system-fast-append-log-and-btree-indexing.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/cross-system-fast-append-log-and-btree-indexing.md",
+      "sha256": "2d1875c8e50476349b531f8a58a09fa0a7077144aac0c4f0749113e72df0bd22",
+      "bytes": 1301
     }
   }
 }

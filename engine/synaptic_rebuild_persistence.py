@@ -99,6 +99,29 @@ class SynapticPersistenceLedger:
         self._hydrate_dat_from_drive_if_needed()
         if not self.dat_path.exists() or self.dat_path.stat().st_size == 0:
             return 0, "0" * 64
+        idx_path = self.dat_path.with_suffix(".idx.json")
+        cur_size = self.dat_path.stat().st_size
+        if idx_path.exists():
+            try:
+                idx_doc = json.loads(idx_path.read_text(encoding="utf-8"))
+                if int(idx_doc.get("indexed_bytes", -1)) == cur_size and int(idx_doc.get("latest_seq", 0)) > 0:
+                    return int(idx_doc["latest_seq"]), str(idx_doc["latest_sha256"])
+            except Exception:
+                pass
+        # Fast O(1) backward 64KB tail seek before falling back to full scan
+        read_len = min(cur_size, 65536)
+        with self.dat_path.open("rb") as f_tail:
+            f_tail.seek(cur_size - read_len)
+            tail_txt = f_tail.read(read_len).decode("utf-8", errors="ignore")
+        for line in reversed(tail_txt.splitlines()):
+            raw = line.strip()
+            if not raw or raw.startswith("#"):
+                continue
+            try:
+                rec = json.loads(raw)
+                return int(rec.get("seq", 0)), str(rec.get("record_sha256", "0" * 64))
+            except json.JSONDecodeError:
+                continue
         seq = 0
         last_hash = "0" * 64
         with self.dat_path.open("r", encoding="utf-8") as f:
@@ -149,10 +172,47 @@ class SynapticPersistenceLedger:
         record = {**base_payload, "record_sha256": record_hash}
         serialized_line = json.dumps(record, ensure_ascii=False) + "\n"
 
-        with self.dat_path.open("a", encoding="utf-8") as f:
-            f.write(serialized_line)
+        with self.dat_path.open("ab") as f:
+            byte_offset = f.tell()
+            raw_bytes = serialized_line.encode("utf-8")
+            f.write(raw_bytes)
             f.flush()
             os.fsync(f.fileno())
+
+        # O(1) incremental byte-offset sidecar index update (`synaptic_save_ledger.idx.json`)
+        idx_path = self.dat_path.with_suffix(".idx.json")
+        try:
+            idx_doc: Dict[str, Any] = {}
+            if idx_path.exists():
+                cand = json.loads(idx_path.read_text(encoding="utf-8"))
+                if int(cand.get("indexed_bytes", -1)) == byte_offset:
+                    idx_doc = cand
+            if not idx_doc:
+                idx_doc = {
+                    "_schema": "synaptic.dat_append_index.v1",
+                    "dat_path": str(self.dat_path),
+                    "offsets": {},
+                }
+            idx_doc.setdefault("offsets", {})[str(seq)] = {
+                "offset": byte_offset,
+                "length": len(raw_bytes),
+                "sha256": record_hash,
+                "timestamp": ts,
+                "component": component,
+                "event_type": event_type,
+            }
+            idx_doc.update(
+                {
+                    "_updated_at": ts,
+                    "indexed_bytes": byte_offset + len(raw_bytes),
+                    "total_indexed_records": len(idx_doc["offsets"]),
+                    "latest_seq": seq,
+                    "latest_sha256": record_hash,
+                }
+            )
+            idx_path.write_text(json.dumps(idx_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except Exception:
+            pass
 
         # Mirror append to Google Drive .dat ledger immediately when Drive is mounted
         drive_synced = False
@@ -164,6 +224,9 @@ class SynapticPersistenceLedger:
                 with self.drive_dat_path.open("a", encoding="utf-8") as df:
                     df.write(serialized_line)
                     df.flush()
+            idx_local = self.dat_path.with_suffix(".idx.json")
+            if idx_local.exists():
+                shutil.copy2(idx_local, self.drive_dat_path.with_suffix(".idx.json"))
             drive_synced = True
 
         # Update latest_save_manifest.json without recursive .dat trigger

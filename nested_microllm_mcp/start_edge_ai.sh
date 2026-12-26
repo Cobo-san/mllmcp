@@ -17,6 +17,7 @@ MODEL="${MICROLLM_GGUF_PATH:-$HOME/models/qwen2.5-0.5b-instruct-q4_k_m.gguf}"
 MCP_DIR="$HOME/3ai_mcp"
 LOG_DIR="$MCP_DIR/logs"
 mkdir -p "$LOG_DIR"
+[ -f "$MCP_DIR/fast_append_indexer.py" ] && python "$MCP_DIR/fast_append_indexer.py" --append --event-type termux_boot_start --component start_edge_ai --summary "Booted Termux edge AI watchdogs" >> "$LOG_DIR/append_index.log" 2>&1 || true
 
 # 1. Start llama-server watchdog on localhost:8080 (mmap, 4 perf threads, 1024 ctx, q8_0 KV cache)
 if [ "$ENABLE_LLAMA" = "1" ]; then

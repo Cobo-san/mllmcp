@@ -108,14 +108,37 @@ async def nested_dispatch(user_text: str, preferred_phone: str = "xt2271dl") -> 
         downstream = await _call_remote_tool(NODE_ENDPOINTS["chrome_dom"], "get_active_tab", {})
     elif target == "kernel_log":
         sqlite_path = Path("/content/3way_matrix_local/metadata/matrix_metadata.sqlite")
+        dat_idx_path = Path("/content/logs/synaptic_save_ledger.idx.json")
+        latest_indexed_seq = None
+        if dat_idx_path.exists():
+            try:
+                latest_indexed_seq = json.loads(dat_idx_path.read_text(encoding="utf-8")).get("latest_seq")
+            except Exception:
+                latest_indexed_seq = None
         downstream = {
             "ok": True,
             "tool": "synaptic_kernel_status",
             "matrix_sqlite_exists": sqlite_path.exists(),
             "dat_ledger_exists": Path("/content/logs/synaptic_save_ledger.dat").exists(),
+            "dat_offset_index_exists": dat_idx_path.exists(),
+            "latest_indexed_seq": latest_indexed_seq,
         }
     else:
         downstream = {"ok": False, "note": "Unclassified intent; no downstream MCP invoked."}
+
+    # O(1) indexed telemetry append when fast_append_indexer is available & NESTED_ROUTER_LOG_APPENDS=1
+    if os.environ.get("NESTED_ROUTER_LOG_APPENDS", "0") == "1":
+        try:
+            from fast_append_indexer import fast_append_event
+
+            fast_append_event(
+                event_type="nested_mcp_dispatch",
+                component="nested_microllm_router_mcp",
+                summary=f"Routed '{user_text[:60]}' -> {target}",
+                metadata={"target": target, "confidence": route_obj.get("confidence")},
+            )
+        except Exception:
+            pass
 
     return json.dumps(
         {
@@ -164,6 +187,26 @@ async def nested_batch_dispatch(commands_json: str, preferred_phone: str = "xt22
 
     results = await asyncio.gather(*[_one(str(c)) for c in commands])
     return json.dumps({"batch_count": len(results), "results": results}, indent=2)
+
+
+@mcp.tool()
+async def log_and_index_checkpoint(summary: str, component: str = "nested_mesh_router") -> str:
+    """Append an O(1) hash-chained `.dat` event and refresh byte-offset + SQLite B-Tree indexes across systems."""
+    try:
+        import sys
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        from fast_append_indexer import fast_append_event
+
+        rec = fast_append_event(
+            event_type="mcp_indexed_checkpoint",
+            component=component,
+            summary=summary,
+        )
+        return json.dumps({"ok": True, "indexed_append": rec}, indent=2)
+    except Exception as exc:
+        return json.dumps({"ok": False, "error": str(exc)}, indent=2)
 
 
 def main() -> None:
