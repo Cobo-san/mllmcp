@@ -21,3 +21,8 @@ Builds, deploys, and verifies **Nested Micro-LLM & Termux-API FastMCP Servers** 
 - `start_edge_ai.sh` — `Termux:Boot` wake-lock & watchdog supervisor
 - `install_termux_stack.sh` — One-shot Termux venv & package installer
 - `test_mesh.py` — Deterministic Tailscale & `--local-smoke` mesh verifier
+
+## Colab / Cloud VM QC & Connectivity Verification Notes
+- **Pre-Flight**: Install `"mcp[cli]" fastmcp httpx pyyaml` if missing on fresh Colab runtimes, and hydrate scripts into `/content/nested_microllm_mcp/` without overwriting `agent.md` or `models/*.gguf`.
+- **CPU Pinning**: Clamp `taskset` core masks to online vCPUs (`0-$(($(nproc)-1))`, up to `0-3`) so 2-vCPU Colab VMs do not reject `0-3`.
+- **Port `:8080` Host Collision**: Colab's host VM binds `:8080` for its internal Node proxy; probe `:8080` standalone gateways with an ephemeral `PORT` env override while `:8010` `microllm_mcp.py` routes at `100%` accuracy via the `hybrid_minilm384+synaptic_neural_latent128` local neural fallback.
