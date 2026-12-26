@@ -40,9 +40,13 @@
     8103,
     8104,
     8105,
+    8106,
+    8109,
     8180,
     8198,
     8200,
+    8203,
+    8709,
     9101,
     9102,
     9103,
@@ -193,12 +197,28 @@
       "label": "AGENT: ctr-agent-ddh-integrity-vault-lock",
       "onAutoForward": "silent"
     },
+    "8203": {
+      "label": "AGENT: ctr-agent-kernel-memory-dataflow-validation-mcp",
+      "onAutoForward": "silent"
+    },
     "8104": {
       "label": "AGENT: ctr-agent-embedded-tracer-telemetry",
       "onAutoForward": "silent"
     },
     "8105": {
       "label": "AGENT: ctr-agent-custom-grant-bots-pwsh",
+      "onAutoForward": "silent"
+    },
+    "8106": {
+      "label": "AGENT: ctr-agent-kernel-weblauncher-spark-mcp",
+      "onAutoForward": "silent"
+    },
+    "8109": {
+      "label": "AGENT: ctr-agent-kernel-exo-p2p-genomics-mcp",
+      "onAutoForward": "silent"
+    },
+    "8709": {
+      "label": "AGENT: ctr-agent-locutus-709-tridrive-clone",
       "onAutoForward": "silent"
     }
   },

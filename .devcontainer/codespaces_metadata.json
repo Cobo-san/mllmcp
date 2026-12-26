@@ -1,12 +1,12 @@
 {
   "schema_version": "synaptic.codespaces.metadata.v1",
-  "generated_at": "2026-12-26T05:25:56Z",
+  "generated_at": "2026-12-26T05:35:30Z",
   "project": "Synaptic 3-Way Matrix — Complete Drive Models, Agents & Clusters Container Fleet",
   "counts": {
     "model_containers": 22,
-    "standalone_agent_containers": 15,
-    "multi_agent_cluster_containers": 14,
-    "total_deployable_units": 51
+    "standalone_agent_containers": 19,
+    "multi_agent_cluster_containers": 20,
+    "total_deployable_units": 61
   },
   "entrypoints": {
     "master_docker_compose": "docker-compose.yml",
@@ -263,6 +263,13 @@
       "label": "DDH Model Integrity Hasher & Systemwide Read-Only Vault Lock Agent"
     },
     {
+      "id": "ctr-agent-kernel-memory-dataflow-validation-mcp",
+      "type": "agent",
+      "host_port": 8203,
+      "container_port": 8103,
+      "label": "Locutus Neuro-Dataflow Memory, Binary IPC & Zero-Error Validation MCP Agent (Ports 8101-8103)"
+    },
+    {
       "id": "ctr-agent-embedded-tracer-telemetry",
       "type": "agent",
       "host_port": 8104,
@@ -275,6 +282,27 @@
       "host_port": 8105,
       "container_port": 8105,
       "label": "Custom Grant Bots Automated Discovery & Alerting PowerShell Agent"
+    },
+    {
+      "id": "ctr-agent-kernel-weblauncher-spark-mcp",
+      "type": "agent",
+      "host_port": 8106,
+      "container_port": 8106,
+      "label": "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108)"
+    },
+    {
+      "id": "ctr-agent-kernel-exo-p2p-genomics-mcp",
+      "type": "agent",
+      "host_port": 8109,
+      "container_port": 8109,
+      "label": "Exo Local P2P llama.cpp Cluster Mesh & CEGR ScriptManager Genomics MCP Agent (Port 8109 / GUI 52415)"
+    },
+    {
+      "id": "ctr-agent-locutus-709-tridrive-clone",
+      "type": "agent",
+      "host_port": 8709,
+      "container_port": 8709,
+      "label": "Locutus_709 (Agent_709) Tri-Drive Read-Only Replicated Clone MCP Agent (Port 8709)"
     }
   ],
   "models": [
@@ -574,6 +602,15 @@
       "port": 8103
     },
     {
+      "container_id": "ctr-agent-kernel-memory-dataflow-validation-mcp",
+      "agent_slug": "kernel-memory-dataflow-validation-mcp-agent",
+      "display_name": "Locutus Neuro-Dataflow Memory, Binary IPC & Zero-Error Validation MCP Agent (Ports 8101-8103)",
+      "role": "16D Vector RAG Memory (:8101), 0x41494756 Binary IPC (:8102) & Null-Error Self-Healing Loop (:8103)",
+      "bound_model": "synaptic-self-healing-net-v1",
+      "source_project": "Locutus Matrix (.dat link Neuro-Dataflow)",
+      "port": 8103
+    },
+    {
       "container_id": "ctr-agent-embedded-tracer-telemetry",
       "agent_slug": "embedded-tracer-telemetry-agent",
       "display_name": "Antigravity Core Embedded Tracer & Execution Telemetry Agent",
@@ -590,6 +627,33 @@
       "bound_model": "gemini-4-neon",
       "source_project": "MyDrive Root Agent Manual (Agent.md)",
       "port": 8105
+    },
+    {
+      "container_id": "ctr-agent-kernel-weblauncher-spark-mcp",
+      "agent_slug": "kernel-weblauncher-spark-antigravity-mcp-agent",
+      "display_name": "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108)",
+      "role": "Browser/GUI Launcher (:8106), Spark Distributed DataFrame (:8107) & Full-Weight Studio (:8108)",
+      "bound_model": "Llama-3.3-70B-Instruct",
+      "source_project": "Gemini Spark / WebLauncher (.dat link)",
+      "port": 8106
+    },
+    {
+      "container_id": "ctr-agent-kernel-exo-p2p-genomics-mcp",
+      "agent_slug": "kernel-exo-p2p-genomics-mcp-agent",
+      "display_name": "Exo Local P2P llama.cpp Cluster Mesh & CEGR ScriptManager Genomics MCP Agent (Port 8109 / GUI 52415)",
+      "role": "Exo P2P Inference Mesh (:8109 / :52415) & 8 CEGR CDT Heatmap/Composite Genomics Tools",
+      "bound_model": "Codestral-22B-v0.1-Q5_K_M",
+      "source_project": "Exo P2P Cluster (.dat link)",
+      "port": 8109
+    },
+    {
+      "container_id": "ctr-agent-locutus-709-tridrive-clone",
+      "agent_slug": "kernel-locutus-709-tridrive-clone-agent",
+      "display_name": "Locutus_709 (Agent_709) Tri-Drive Read-Only Replicated Clone MCP Agent (Port 8709)",
+      "role": "Tri-Drive (C:/D:/E:) chmod 444 Read-Only Agentic Clone & DDR5 RAM Streamer",
+      "bound_model": "Qwen-2.5-Coder-32B",
+      "source_project": "Locutus_709 Tri-Drive Replication (.dat link)",
+      "port": 8709
     }
   ],
   "clusters": [
@@ -615,6 +679,13 @@
       "replicas": 5
     },
     {
+      "cluster_id": "cluster-rebuilt-anaconda-fastbuild-intel-aipc",
+      "display_name": "Anaconda Master AI Platform (16D Vector RAG + On-Prem PSM) & Intel AI PC OpenVINO 2026.2 Fast-Build Cluster",
+      "topology": "4tier-anaconda-openvino-fastbuild-mesh",
+      "coordinator_model_container": "ctr-local-intel-onemkl-hyper-router",
+      "replicas": 4
+    },
+    {
       "cluster_id": "cluster-rebuilt-cobo-7microservice-golden-stack",
       "display_name": "Cobo Golden System 7-Microservice Stack (Cockpit HUD + 13-Kernel MCP + Alma/Ubuntu/FreeBSD)",
       "topology": "decoupled-7-microservice-mesh",
@@ -627,6 +698,13 @@
       "topology": "leader-tri-mirror-rag-ring",
       "coordinator_model_container": "ctr-local-qenta-llama33-70b",
       "replicas": 5
+    },
+    {
+      "cluster_id": "cluster-rebuilt-freebsd15-8tier-ddh-ramstream",
+      "display_name": "FreeBSD 15 Bare-Metal Hyper-V 8-Tier Parallel Matrix & DDR5 RAM-Stream / Read-Only NVMe (:ro / chmod 444) Cluster",
+      "topology": "8tier-ddr5-ramstream-ddh-readonly-stack",
+      "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+      "replicas": 4
     },
     {
       "cluster_id": "cluster-rebuilt-hyperv-architect",
@@ -643,11 +721,32 @@
       "replicas": 3
     },
     {
+      "cluster_id": "cluster-rebuilt-locutus-prime-709-tridrive",
+      "display_name": "Locutus Prime Neural Gateway (19-20 MCP Kernels / 105 Routes) & Locutus_709 Tri-Drive Read-Only Clone Cluster",
+      "topology": "tri-drive-readonly-neural-gateway",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "replicas": 4
+    },
+    {
       "cluster_id": "cluster-rebuilt-microsoft-foundry-mesh",
       "display_name": "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster",
       "topology": "federated-gateway-cluster",
       "coordinator_model_container": "ctr-ext-microsoft-foundry-gateway",
       "replicas": 2
+    },
+    {
+      "cluster_id": "cluster-rebuilt-multimodal-av-voice-tunnel-bridge",
+      "display_name": "Multi-Modal Voice/Vision/Video Production Pipeline (Ports 8094-8099) & Synaptic Vault HTTPS/Tunnel MCP Bridge Cluster",
+      "topology": "multimodal-av-and-vault-tunnel-bridge",
+      "coordinator_model_container": "ctr-model-gemini-live-omni",
+      "replicas": 4
+    },
+    {
+      "cluster_id": "cluster-rebuilt-neuro-dataflow-3node-loops",
+      "display_name": "Locutus Neuro-Dataflow 3-Node Cluster Hierarchy (2 Loop Agents/Node + Memory/Dataflow/Validation MCPs)",
+      "topology": "conductor-3node-dual-loop-neuro-dataflow",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "replicas": 9
     },
     {
       "cluster_id": "cluster-rebuilt-qenta-v17-quantum-mesh",
@@ -669,6 +768,13 @@
       "topology": "airgapped-prospective-stream",
       "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
       "replicas": 2
+    },
+    {
+      "cluster_id": "cluster-rebuilt-weblauncher-spark-exo-p2p",
+      "display_name": "Antigravity WebLauncher, Spark Gemini, Anaconda Studio & Exo P2P Cluster Stack (Ports 8106-8109 & GUI 52415)",
+      "topology": "weblauncher-spark-exo-p2p-mesh",
+      "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+      "replicas": 4
     },
     {
       "cluster_id": "cluster-remote-colab-compute-pool",

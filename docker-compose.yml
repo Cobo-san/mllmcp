@@ -715,6 +715,27 @@ services:
       - synaptic_fleet_net
     restart: unless-stopped
 
+  ctr-agent-kernel-memory-dataflow-validation-mcp:
+    build:
+      context: ./.agents/containers/agents/ctr-agent-kernel-memory-dataflow-validation-mcp
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-agent-kernel-memory-dataflow-validation-mcp:latest
+    container_name: ctr-agent-kernel-memory-dataflow-validation-mcp
+    profiles: ["agents", "all"]
+    environment:
+      - AGENT_SLUG=kernel-memory-dataflow-validation-mcp-agent
+      - MODEL_ID=synaptic-self-healing-net-v1
+      - PORT=8103
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8203:8103"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
   ctr-agent-embedded-tracer-telemetry:
     build:
       context: ./.agents/containers/agents/ctr-agent-embedded-tracer-telemetry
@@ -751,6 +772,69 @@ services:
       - MATRIX_MOUNT=/matrix
     ports:
       - "8105:8105"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-agent-kernel-weblauncher-spark-mcp:
+    build:
+      context: ./.agents/containers/agents/ctr-agent-kernel-weblauncher-spark-mcp
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-agent-kernel-weblauncher-spark-mcp:latest
+    container_name: ctr-agent-kernel-weblauncher-spark-mcp
+    profiles: ["agents", "all"]
+    environment:
+      - AGENT_SLUG=kernel-weblauncher-spark-antigravity-mcp-agent
+      - MODEL_ID=Llama-3.3-70B-Instruct
+      - PORT=8106
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8106:8106"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-agent-kernel-exo-p2p-genomics-mcp:
+    build:
+      context: ./.agents/containers/agents/ctr-agent-kernel-exo-p2p-genomics-mcp
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-agent-kernel-exo-p2p-genomics-mcp:latest
+    container_name: ctr-agent-kernel-exo-p2p-genomics-mcp
+    profiles: ["agents", "all"]
+    environment:
+      - AGENT_SLUG=kernel-exo-p2p-genomics-mcp-agent
+      - MODEL_ID=Codestral-22B-v0.1-Q5_K_M
+      - PORT=8109
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8109:8109"
+    volumes:
+      - ./matrix_data:/matrix:rw
+    networks:
+      - synaptic_fleet_net
+    restart: unless-stopped
+
+  ctr-agent-locutus-709-tridrive-clone:
+    build:
+      context: ./.agents/containers/agents/ctr-agent-locutus-709-tridrive-clone
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-synaptic-matrix}/ctr-agent-locutus-709-tridrive-clone:latest
+    container_name: ctr-agent-locutus-709-tridrive-clone
+    profiles: ["agents", "all"]
+    environment:
+      - AGENT_SLUG=kernel-locutus-709-tridrive-clone-agent
+      - MODEL_ID=Qwen-2.5-Coder-32B
+      - PORT=8709
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MATRIX_MOUNT=/matrix
+    ports:
+      - "8709:8709"
     volumes:
       - ./matrix_data:/matrix:rw
     networks:

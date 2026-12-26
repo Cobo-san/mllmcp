@@ -1477,6 +1477,48 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: ctr-agent-kernel-memory-dataflow-validation-mcp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-kernel-memory-dataflow-validation-mcp
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-kernel-memory-dataflow-validation-mcp
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-kernel-memory-dataflow-validation-mcp
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-kernel-memory-dataflow-validation-mcp
+          image: ghcr.io/synaptic-matrix/ctr-agent-kernel-memory-dataflow-validation-mcp:latest
+          ports:
+            - containerPort: 8103
+          env:
+            - name: PORT
+              value: "8103"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-kernel-memory-dataflow-validation-mcp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-kernel-memory-dataflow-validation-mcp
+  ports:
+    - protocol: TCP
+      port: 8103
+      targetPort: 8103
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
   name: ctr-agent-embedded-tracer-telemetry
   namespace: synaptic-3way-matrix
   labels:
@@ -1556,3 +1598,129 @@ spec:
     - protocol: TCP
       port: 8105
       targetPort: 8105
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-kernel-weblauncher-spark-mcp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-kernel-weblauncher-spark-mcp
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-kernel-weblauncher-spark-mcp
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-kernel-weblauncher-spark-mcp
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-kernel-weblauncher-spark-mcp
+          image: ghcr.io/synaptic-matrix/ctr-agent-kernel-weblauncher-spark-mcp:latest
+          ports:
+            - containerPort: 8106
+          env:
+            - name: PORT
+              value: "8106"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-kernel-weblauncher-spark-mcp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-kernel-weblauncher-spark-mcp
+  ports:
+    - protocol: TCP
+      port: 8106
+      targetPort: 8106
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-kernel-exo-p2p-genomics-mcp
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-kernel-exo-p2p-genomics-mcp
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-kernel-exo-p2p-genomics-mcp
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-kernel-exo-p2p-genomics-mcp
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-kernel-exo-p2p-genomics-mcp
+          image: ghcr.io/synaptic-matrix/ctr-agent-kernel-exo-p2p-genomics-mcp:latest
+          ports:
+            - containerPort: 8109
+          env:
+            - name: PORT
+              value: "8109"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-kernel-exo-p2p-genomics-mcp
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-kernel-exo-p2p-genomics-mcp
+  ports:
+    - protocol: TCP
+      port: 8109
+      targetPort: 8109
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctr-agent-locutus-709-tridrive-clone
+  namespace: synaptic-3way-matrix
+  labels:
+    app: ctr-agent-locutus-709-tridrive-clone
+    synaptic.tier: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctr-agent-locutus-709-tridrive-clone
+  template:
+    metadata:
+      labels:
+        app: ctr-agent-locutus-709-tridrive-clone
+        synaptic.tier: agent
+    spec:
+      containers:
+        - name: ctr-agent-locutus-709-tridrive-clone
+          image: ghcr.io/synaptic-matrix/ctr-agent-locutus-709-tridrive-clone:latest
+          ports:
+            - containerPort: 8709
+          env:
+            - name: PORT
+              value: "8709"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctr-agent-locutus-709-tridrive-clone
+  namespace: synaptic-3way-matrix
+spec:
+  selector:
+    app: ctr-agent-locutus-709-tridrive-clone
+  ports:
+    - protocol: TCP
+      port: 8709
+      targetPort: 8709

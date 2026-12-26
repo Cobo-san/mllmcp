@@ -1,9 +1,9 @@
 # Master Synaptic 3-Way Matrix Container Fleet Catalog (YAML)
-generatedAt: "2026-12-26T05:25:56Z"
+generatedAt: "2026-12-26T05:35:30Z"
 summary:
   totalModelContainers: 22
-  totalStandaloneAgentContainers: 15
-  totalMultiAgentClusterStacks: 14
+  totalStandaloneAgentContainers: 19
+  totalMultiAgentClusterStacks: 20
 modelContainers:
   - containerId: ctr-local-microllm-qwen25-05b-llama-cpp
     modelId: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
@@ -264,6 +264,14 @@ agentContainers:
     sourceProject: "Living Repository (Bin & Cobo-San)"
     port: 8103
     path: .agents/containers/agents/ctr-agent-ddh-integrity-vault-lock
+  - containerId: ctr-agent-kernel-memory-dataflow-validation-mcp
+    agentSlug: kernel-memory-dataflow-validation-mcp-agent
+    displayName: "Locutus Neuro-Dataflow Memory, Binary IPC & Zero-Error Validation MCP Agent (Ports 8101-8103)"
+    role: "16D Vector RAG Memory (:8101), 0x41494756 Binary IPC (:8102) & Null-Error Self-Healing Loop (:8103)"
+    boundModel: "synaptic-self-healing-net-v1"
+    sourceProject: "Locutus Matrix (.dat link Neuro-Dataflow)"
+    port: 8103
+    path: .agents/containers/agents/ctr-agent-kernel-memory-dataflow-validation-mcp
   - containerId: ctr-agent-embedded-tracer-telemetry
     agentSlug: embedded-tracer-telemetry-agent
     displayName: "Antigravity Core Embedded Tracer & Execution Telemetry Agent"
@@ -280,6 +288,30 @@ agentContainers:
     sourceProject: "MyDrive Root Agent Manual (Agent.md)"
     port: 8105
     path: .agents/containers/agents/ctr-agent-custom-grant-bots-pwsh
+  - containerId: ctr-agent-kernel-weblauncher-spark-mcp
+    agentSlug: kernel-weblauncher-spark-antigravity-mcp-agent
+    displayName: "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108)"
+    role: "Browser/GUI Launcher (:8106), Spark Distributed DataFrame (:8107) & Full-Weight Studio (:8108)"
+    boundModel: "Llama-3.3-70B-Instruct"
+    sourceProject: "Gemini Spark / WebLauncher (.dat link)"
+    port: 8106
+    path: .agents/containers/agents/ctr-agent-kernel-weblauncher-spark-mcp
+  - containerId: ctr-agent-kernel-exo-p2p-genomics-mcp
+    agentSlug: kernel-exo-p2p-genomics-mcp-agent
+    displayName: "Exo Local P2P llama.cpp Cluster Mesh & CEGR ScriptManager Genomics MCP Agent (Port 8109 / GUI 52415)"
+    role: "Exo P2P Inference Mesh (:8109 / :52415) & 8 CEGR CDT Heatmap/Composite Genomics Tools"
+    boundModel: "Codestral-22B-v0.1-Q5_K_M"
+    sourceProject: "Exo P2P Cluster (.dat link)"
+    port: 8109
+    path: .agents/containers/agents/ctr-agent-kernel-exo-p2p-genomics-mcp
+  - containerId: ctr-agent-locutus-709-tridrive-clone
+    agentSlug: kernel-locutus-709-tridrive-clone-agent
+    displayName: "Locutus_709 (Agent_709) Tri-Drive Read-Only Replicated Clone MCP Agent (Port 8709)"
+    role: "Tri-Drive (C:/D:/E:) chmod 444 Read-Only Agentic Clone & DDR5 RAM Streamer"
+    boundModel: "Qwen-2.5-Coder-32B"
+    sourceProject: "Locutus_709 Tri-Drive Replication (.dat link)"
+    port: 8709
+    path: .agents/containers/agents/ctr-agent-locutus-709-tridrive-clone
 clusterStacks:
   - clusterId: cluster-antigravity-orchestrator
     displayName: "Antigravity Planner-Executor-Verifier Cluster"
@@ -299,6 +331,12 @@ clusterStacks:
     coordinatorContainer: ctr-model-gemini-4-carbon
     replicas: 5
     composePath: .agents/containers/clusters/cluster-qenta-multimodal-directors/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-anaconda-fastbuild-intel-aipc
+    displayName: "Anaconda Master AI Platform (16D Vector RAG + On-Prem PSM) & Intel AI PC OpenVINO 2026.2 Fast-Build Cluster"
+    topology: "4tier-anaconda-openvino-fastbuild-mesh"
+    coordinatorContainer: ctr-local-intel-onemkl-hyper-router
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-rebuilt-anaconda-fastbuild-intel-aipc/docker-compose.cluster.yml
   - clusterId: cluster-rebuilt-cobo-7microservice-golden-stack
     displayName: "Cobo Golden System 7-Microservice Stack (Cockpit HUD + 13-Kernel MCP + Alma/Ubuntu/FreeBSD)"
     topology: "decoupled-7-microservice-mesh"
@@ -311,6 +349,12 @@ clusterStacks:
     coordinatorContainer: ctr-local-qenta-llama33-70b
     replicas: 5
     composePath: .agents/containers/clusters/cluster-rebuilt-cobo-mirror-assembly-ring/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-freebsd15-8tier-ddh-ramstream
+    displayName: "FreeBSD 15 Bare-Metal Hyper-V 8-Tier Parallel Matrix & DDR5 RAM-Stream / Read-Only NVMe (:ro / chmod 444) Cluster"
+    topology: "8tier-ddr5-ramstream-ddh-readonly-stack"
+    coordinatorContainer: ctr-local-sovereign-kernel-llm
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-rebuilt-freebsd15-8tier-ddh-ramstream/docker-compose.cluster.yml
   - clusterId: cluster-rebuilt-hyperv-architect
     displayName: "Hyper-V Architect & PowerShell Conductor Containerized Cluster"
     topology: "conductor-worker-pipeline"
@@ -323,12 +367,30 @@ clusterStacks:
     coordinatorContainer: ctr-local-living-avx2-simd
     replicas: 3
     composePath: .agents/containers/clusters/cluster-rebuilt-living-repo-avx2-cobo/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-locutus-prime-709-tridrive
+    displayName: "Locutus Prime Neural Gateway (19-20 MCP Kernels / 105 Routes) & Locutus_709 Tri-Drive Read-Only Clone Cluster"
+    topology: "tri-drive-readonly-neural-gateway"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-rebuilt-locutus-prime-709-tridrive/docker-compose.cluster.yml
   - clusterId: cluster-rebuilt-microsoft-foundry-mesh
     displayName: "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster"
     topology: "federated-gateway-cluster"
     coordinatorContainer: ctr-ext-microsoft-foundry-gateway
     replicas: 2
     composePath: .agents/containers/clusters/cluster-rebuilt-microsoft-foundry-mesh/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-multimodal-av-voice-tunnel-bridge
+    displayName: "Multi-Modal Voice/Vision/Video Production Pipeline (Ports 8094-8099) & Synaptic Vault HTTPS/Tunnel MCP Bridge Cluster"
+    topology: "multimodal-av-and-vault-tunnel-bridge"
+    coordinatorContainer: ctr-model-gemini-live-omni
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-rebuilt-multimodal-av-voice-tunnel-bridge/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-neuro-dataflow-3node-loops
+    displayName: "Locutus Neuro-Dataflow 3-Node Cluster Hierarchy (2 Loop Agents/Node + Memory/Dataflow/Validation MCPs)"
+    topology: "conductor-3node-dual-loop-neuro-dataflow"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 9
+    composePath: .agents/containers/clusters/cluster-rebuilt-neuro-dataflow-3node-loops/docker-compose.cluster.yml
   - clusterId: cluster-rebuilt-qenta-v17-quantum-mesh
     displayName: "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster"
     topology: "dual-bus-multiplexed-mesh"
@@ -347,6 +409,12 @@ clusterStacks:
     coordinatorContainer: ctr-local-sovereign-kernel-llm
     replicas: 2
     composePath: .agents/containers/clusters/cluster-rebuilt-uao-airgapped-vectors/docker-compose.cluster.yml
+  - clusterId: cluster-rebuilt-weblauncher-spark-exo-p2p
+    displayName: "Antigravity WebLauncher, Spark Gemini, Anaconda Studio & Exo P2P Cluster Stack (Ports 8106-8109 & GUI 52415)"
+    topology: "weblauncher-spark-exo-p2p-mesh"
+    coordinatorContainer: ctr-local-qenta-llama33-70b
+    replicas: 4
+    composePath: .agents/containers/clusters/cluster-rebuilt-weblauncher-spark-exo-p2p/docker-compose.cluster.yml
   - clusterId: cluster-remote-colab-compute-pool
     displayName: "Remote Sandbox & Colab GPU Compute Cluster"
     topology: "elastic-worker-pool"
