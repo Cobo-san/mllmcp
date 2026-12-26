@@ -399,6 +399,14 @@ echo "Workspace, 3-Way Matrix DB, Containers & Nested Micro-LLM MCP fully restor
         tf.add(LOCAL_USB_STAGE, arcname="MLLMCP_SYNAPTIC_3WAY_USB_VAULT")
     tar_sha256 = hashlib.sha256(tar_local.read_bytes()).hexdigest()
 
+    # 07_full_binaries: zero-data-loss — hardlink full LOCUTUS Drivers cache (9.6GB) into USB/PC stage.
+    # Kept out of the Drive .tar.gz because the originals already live on Drive (cloud copy).
+    drv_cache = Path("/content/usb_full_binaries_cache/LOCUTUS_Drivers")
+    if drv_cache.is_dir():
+        shutil.copytree(drv_cache, LOCAL_USB_STAGE / "07_full_binaries" / "LOCUTUS_Drivers",
+                        copy_function=os.link, dirs_exist_ok=True)
+        counts["07_full_binaries"] = sum(len(f) for _, _, f in os.walk(drv_cache))
+
     # Mirror single-file .tar.gz archive + SHA-256 + README + flash scripts to Google Drive & synaptic vault bridge
     # (Avoids copying 2,000+ loose files over Google Drive FUSE while keeping 100% of the USB vault in the verified .tar.gz + local stage!)
     mirrored_locations: list[str] = []
