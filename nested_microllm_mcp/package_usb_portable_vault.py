@@ -147,6 +147,15 @@ def build_usb_package() -> dict:
         exclude_dirs={"blobs"},
         max_file_bytes=250 * 1024 * 1024,
     )
+    # Include every linked content-addressed raw blob as one archive (fast on Drive FUSE, nothing omitted)
+    import tarfile
+    blobs_src = Path("/content/3way_matrix_local/raw/blobs")
+    if blobs_src.is_dir():
+        blobs_tar = db_dir / "raw" / "blobs_all.tar.gz"
+        blobs_tar.parent.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(blobs_tar, "w:gz") as tf:
+            tf.add(blobs_src, arcname="blobs")
+        counts["02_database_3way_matrix"] += 1
 
     # 3. 03_repo_and_containers
     repo_dst = LOCAL_USB_STAGE / "03_repo_and_containers" / "agy_github_backup_repo"
@@ -334,6 +343,7 @@ set -euo pipefail
 USB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p /content/3way_matrix_local /content/agy_github_backup_repo /content/nested_microllm_mcp /content/.agents /content/memory /content/metadata /content/logs
 cp -rf "${USB_ROOT}/02_database_3way_matrix/." /content/3way_matrix_local/
+[ -f /content/3way_matrix_local/raw/blobs_all.tar.gz ] && tar -xzf /content/3way_matrix_local/raw/blobs_all.tar.gz -C /content/3way_matrix_local/raw/
 cp -rf "${USB_ROOT}/03_repo_and_containers/agy_github_backup_repo/." /content/agy_github_backup_repo/
 cp -rf "${USB_ROOT}/04_engine_and_nested_microllm/engine/"*.py /content/
 cp -f  "${USB_ROOT}/04_engine_and_nested_microllm/AGENTS.md" /content/AGENTS.md

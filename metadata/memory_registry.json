@@ -117,7 +117,7 @@
     "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync": {
       "memory_id": "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync",
       "title": "mllmcp — Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync",
-      "updated_at": "2026-12-26T05:56:36Z",
+      "updated_at": "2026-12-26T05:58:59Z",
       "tags": [
         "mllmcp",
         "01234-microllm",
@@ -128,7 +128,7 @@
       ],
       "local_path": "/content/memory/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
       "agents_knowledge_path": "/content/.agents/knowledge/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
-      "sha256": "fdf80ab1982081102d76348ea5432a2ff1b4f52b4818257ebc43b0796db38e94",
+      "sha256": "c81fd98cf3d10ae511178dbd2df846918513a379b94d4ff1c2dfd893c1726893",
       "bytes": 1398
     },
     "nested-microllm-neural-mcp-bridge": {
