@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-ext-microsoft-foundry-gateway
+  provider: "cross-project-foundry"
+spec:
+  modelId: "foundry-multi-model-catalog-bridge"
+  displayName: "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container"
+  modality: "text,code,agents"
+  port: 8100
+  gpuRequired: False
+  cpuLimit: "2.0"
+  memoryLimit: "2g"
+  fallbackModelId: "gemini-4-neon"

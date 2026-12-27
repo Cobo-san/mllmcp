@@ -1,0 +1,9 @@
+container_id: ctr-agent-termux-phone-edge-mcp
+agent_slug: termux-phone-edge-mcp-agent
+display_name: "Android Termux-API Edge FastMCP Server (XT2271DL / XT2615-1)"
+role: "Stateless Hardware Telemetry, Clipboard, Notification, Toast & TTS FastMCP Host"
+port: 8000
+transport: streamable-http
+endpoint: http://0.0.0.0:8000/mcp
+bound_model: qwen2.5-0.5b-instruct-q4_k_m.gguf
+fallback_model: gemini-4-hydrogen

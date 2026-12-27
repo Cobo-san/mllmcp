@@ -1,0 +1,45 @@
+{
+  "cluster_id": "cluster-rebuilt-sovereign-alma-freebsd",
+  "source_project": "AlmaInstances & FreeBSD Deployment Framework",
+  "source_artifact": "Google AI Studio/FreeBSD Master Notebook Deployment Framework",
+  "display_name": "AlmaLinux & FreeBSD Sovereign Kernel Deployment Cluster",
+  "topology": "multi-os-container-fleet",
+  "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+  "worker_model_containers": [
+    "ctr-local-living-avx2-simd",
+    "ctr-model-gemini-4-neon"
+  ],
+  "agents_roster": [
+    {
+      "name": "sovereign-kernel-builder",
+      "role": "Kernel & Container Image Hardening",
+      "model": "sovereign-airgapped-gemma3-4b-it"
+    },
+    {
+      "name": "alma-instance-manager",
+      "role": "AlmaLinux RootFS & Snapshot Lifecycle",
+      "model": "gemini-4-neon"
+    },
+    {
+      "name": "freebsd-jail-orchestrator",
+      "role": "FreeBSD Notebook Deployment",
+      "model": "avx2-native-simd-cpu-engine"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://colaboratory.googleapis.com/mcp"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "sovereign_os_bus",
+  "replicas": 3,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "AlmaInstances & FreeBSD Deployment Framework",
+    "source_artifact": "Google AI Studio/FreeBSD Master Notebook Deployment Framework",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-26T05:22:41Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

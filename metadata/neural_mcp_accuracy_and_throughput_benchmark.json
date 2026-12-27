@@ -1,0 +1,78 @@
+{
+  "_updated_at": "2026-12-26T20:54:18Z",
+  "_schema": "synaptic.metadata.v1",
+  "goal_prompt": "Read the manifest in /content/nested_microllm_mcp/agent.md and execute schema and connectivity checks across the 39 registered entities",
+  "goal_route": {
+    "target": "kernel_log",
+    "confidence": 0.5783,
+    "raw_score": 0.4327,
+    "backend": "hybrid_minilm384+synaptic_neural_latent128"
+  },
+  "top_packed_anchors": [
+    {
+      "chunk_uid": "chk_85f530575b418694",
+      "category": "knowledge",
+      "rank_score": 0.6138,
+      "packed_tokens": 119,
+      "raw_tokens": 132,
+      "source": "skills/microsoft-foundry/foundry-agent/create/references/sdk-operations.md"
+    },
+    {
+      "chunk_uid": "chk_88957dba07fc3941",
+      "category": "clusters",
+      "rank_score": 0.6045,
+      "packed_tokens": 119,
+      "raw_tokens": 436,
+      "source": ".agents/containers/clusters/cluster-dual-motorola-crostini-nested-microllm/cluster_manifest.json"
+    },
+    {
+      "chunk_uid": "chk_6818437291505faa",
+      "category": "knowledge",
+      "rank_score": 0.6002,
+      "packed_tokens": 119,
+      "raw_tokens": 223,
+      "source": "skills/microsoft-foundry/foundry-agent/trace/references/analyze-failures.md"
+    }
+  ],
+  "token_savings_pct": 86.26,
+  "performance_evaluation": {
+    "api_dollar_spend_usd": 0.0,
+    "api_tokens_spent": 0,
+    "intent_routing_benchmark": {
+      "test_cases": 18,
+      "baseline_keyword_accuracy_pct": 88.89,
+      "neural_hybrid_accuracy_pct": 100.0,
+      "accuracy_gain_pct_points": 11.11,
+      "batch_latency_ms_uncached": 145.01,
+      "batch_throughput_qps_uncached": 124.1,
+      "batch_latency_ms_cached": 1.44,
+      "batch_throughput_qps_cached": 12491.8,
+      "neural_checkpoint_loaded": true
+    },
+    "retrieval_and_packing_benchmark": {
+      "queries_tested": 4,
+      "corpus_chunks": 3536,
+      "legacy_duckdb_disk_ms": 396.18,
+      "optimized_mmap_blas_uncached_ms": 105.55,
+      "optimized_mmap_blas_cached_ms": 11.06,
+      "speedup_uncached_x": 3.75,
+      "speedup_cached_x": 35.82,
+      "avg_raw_baseline_tokens": 8692.5,
+      "avg_packed_tokens": 366.5,
+      "avg_token_savings_pct": 92.47
+    }
+  },
+  "resources": {
+    "matrix_drive_root": "/content/drive/MyDrive/3way matrix",
+    "vault_bridge_root": "/content/drive/MyDrive/synaptic vault bridge",
+    "usb_portable_root": "/content/drive/MyDrive/USB_PORTABLE_EXPORT_MLLMCP",
+    "colab_notebook": "/content/drive/MyDrive/Colab Notebooks/mllmcp.ipynb",
+    "mcp_mesh_ports": {
+      "phone_edge_xt2271dl": "http://127.0.0.1:8000/mcp",
+      "microllm_llama_worker_xt2615": "http://127.0.0.1:8010/mcp",
+      "crostini_nested_router": "http://127.0.0.1:8020/mcp",
+      "llama_cpp_sub1b_server": "http://127.0.0.1:8080/v1/chat/completions"
+    },
+    "custom_resources": []
+  }
+}

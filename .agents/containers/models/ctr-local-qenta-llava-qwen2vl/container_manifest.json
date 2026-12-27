@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-local-qenta-llava-qwen2vl",
+  "source_project": "QENTA-PRIME Project Sources",
+  "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+  "model_id": "LLaVA-v1.6+Qwen2-VL",
+  "display_name": "QENTA Vision Terminal — LLaVA 1.6 / Qwen2-VL Local Container",
+  "provider": "local-vlm",
+  "runtime_stack": "Multimodal Vision-Language Terminal Inspector",
+  "modality": "image,video_frames,text",
+  "context_window": 32768,
+  "base_image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime",
+  "port": 8096,
+  "gpu_required": 1,
+  "cpu_limit": "4.0",
+  "memory_limit": "16g",
+  "quantization": "FP16/INT4",
+  "fallback_model_id": "gemini-4-neon",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "QENTA-PRIME Project Sources",
+    "source_artifact": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+    "runtime_stack": "Multimodal Vision-Language Terminal Inspector",
+    "quantization": "FP16/INT4",
+    "zero_api_tokens": true
+  },
+  "created_at": "2026-12-26T05:22:36Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

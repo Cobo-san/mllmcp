@@ -1,0 +1,60 @@
+services:
+  kernel-weblauncher-mcp-8106:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-weblauncher-spark-exo-p2p--kernel-weblauncher-mcp-8106
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-weblauncher-spark-exo-p2p
+      - AGENT_NAME=kernel-weblauncher-mcp-8106
+      - AGENT_ROLE=Port 8106 Browser/GUI Automation & Dashboard Launcher MCP
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - spark_weblauncher_exo_p2p_bus
+
+  kernel-spark-gemini-mcp-8107:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-weblauncher-spark-exo-p2p--kernel-spark-gemini-mcp-8107
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-weblauncher-spark-exo-p2p
+      - AGENT_NAME=kernel-spark-gemini-mcp-8107
+      - AGENT_ROLE=Port 8107 Apache Spark Distributed DataFrame & Gemini Spark MCP
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - spark_weblauncher_exo_p2p_bus
+
+  kernel-antigravity-mcp-8108:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-weblauncher-spark-exo-p2p--kernel-antigravity-mcp-8108
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-weblauncher-spark-exo-p2p
+      - AGENT_NAME=kernel-antigravity-mcp-8108
+      - AGENT_ROLE=Port 8108 Anaconda AI Studio & VS Code Full-Weight Antigravity MCP
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - spark_weblauncher_exo_p2p_bus
+
+  kernel-exo-cluster-mcp-8109:
+    build: ../../models/ctr-local-microllm-qwen25-05b-llama-cpp
+    container_name: cluster-rebuilt-weblauncher-spark-exo-p2p--kernel-exo-cluster-mcp-8109
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-weblauncher-spark-exo-p2p
+      - AGENT_NAME=kernel-exo-cluster-mcp-8109
+      - AGENT_ROLE=Port 8109 + GUI 52415 Exo Local P2P llama.cpp Cluster Mesh & CEGR Genomics
+      - TARGET_MODEL=Codestral-22B-v0.1-Q5_K_M
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - spark_weblauncher_exo_p2p_bus
+
+networks:
+  spark_weblauncher_exo_p2p_bus:
+    driver: bridge

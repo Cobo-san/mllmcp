@@ -1,0 +1,14 @@
+{
+  "slug": "embedded-tracer-telemetry-agent",
+  "container_id": "ctr-agent-embedded-tracer-telemetry",
+  "display_name": "Antigravity Core Embedded Tracer & Execution Telemetry Agent",
+  "role": "Span Tracing, Runtime Diagnostics & Anomaly Telemetry Emitter",
+  "source_project": "Anaconda Google Project (.antigravity-core)",
+  "source_artifact": "Anaconda google project/.antigravity-core/embedded_tracer.py",
+  "bound_model": "synaptic-self-healing-net-v1",
+  "fallback_model": "gemini-4-hydrogen",
+  "port": 8104,
+  "agent_slug": "embedded-tracer-telemetry-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-26T05:23:02Z"
+}

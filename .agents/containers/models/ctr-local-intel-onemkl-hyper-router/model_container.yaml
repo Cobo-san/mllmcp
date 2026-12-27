@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-intel-onemkl-hyper-router
+  provider: "local-intel-onemkl"
+spec:
+  modelId: "intel-onemkl-hyper-kernel-router"
+  displayName: "Cobo-San Intel oneMKL Hyper-Kernel Tensor Router Container"
+  modality: "routing,embeddings,tensor-compute"
+  port: 8089
+  gpuRequired: False
+  cpuLimit: "8.0"
+  memoryLimit: "12g"
+  fallbackModelId: "ctr-local-living-avx2-simd"

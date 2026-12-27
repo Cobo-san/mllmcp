@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-gemma4-31b-sovereign
+  provider: "local-airgapped-gguf"
+spec:
+  modelId: "gemma-4-31b-it+gemma-4-26b-a4b-it"
+  displayName: "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container"
+  modality: "text,code,vision,reasoning"
+  port: 8098
+  gpuRequired: True
+  cpuLimit: "8.0"
+  memoryLimit: "28g"
+  fallbackModelId: "gemini-4-neon"

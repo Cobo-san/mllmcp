@@ -1,0 +1,30 @@
+services:
+  foundry-project-agent:
+    build: ../../models/ctr-ext-microsoft-foundry-gateway
+    container_name: cluster-rebuilt-microsoft-foundry-mesh--foundry-project-agent
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-microsoft-foundry-mesh
+      - AGENT_NAME=foundry-project-agent
+      - AGENT_ROLE=Foundry Agent Provisioning
+      - TARGET_MODEL=foundry-multi-model-catalog-bridge
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - federated_cloud_bus
+
+  rbac-quota-governor:
+    build: ../../models/ctr-model-gemini-4-neon
+    container_name: cluster-rebuilt-microsoft-foundry-mesh--rbac-quota-governor
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-microsoft-foundry-mesh
+      - AGENT_NAME=rbac-quota-governor
+      - AGENT_ROLE=Quota & RBAC Compliance Verification
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - federated_cloud_bus
+
+networks:
+  federated_cloud_bus:
+    driver: bridge

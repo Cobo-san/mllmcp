@@ -1,0 +1,56 @@
+services:
+  xt2271dl-phone-edge-mcp:
+    build: ../../models/ctr-local-microllm-qwen25-05b-llama-cpp
+    container_name: cluster-dual-motorola-crostini-nested-microllm--xt2271dl-phone-edge-mcp
+    environment:
+      - CLUSTER_ID=cluster-dual-motorola-crostini-nested-microllm
+      - AGENT_NAME=xt2271dl-phone-edge-mcp
+      - AGENT_ROLE=Edge MCP Node 1 (Moto G Play 3GB Termux-API :8000/mcp)
+      - TARGET_MODEL=stateless-termux-api
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - tailscale_synaptic_microllm_mesh
+
+  xt2615-1-phone-and-microllm-mcp:
+    build: ../../models/ctr-local-microllm-qwen25-05b-llama-cpp
+    container_name: cluster-dual-motorola-crostini-nested-microllm--xt2615-1-phone-and-microllm-mcp
+    environment:
+      - CLUSTER_ID=cluster-dual-motorola-crostini-nested-microllm
+      - AGENT_NAME=xt2615-1-phone-and-microllm-mcp
+      - AGENT_ROLE=Edge MCP Node 2 + llama-server Sub-1B FastMCP Worker (:8000/mcp & :8010/mcp)
+      - TARGET_MODEL=qwen2.5-0.5b-instruct-q4_k_m.gguf
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - tailscale_synaptic_microllm_mesh
+
+  crostini-nested-mcp-router:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-dual-motorola-crostini-nested-microllm--crostini-nested-mcp-router
+    environment:
+      - CLUSTER_ID=cluster-dual-motorola-crostini-nested-microllm
+      - AGENT_NAME=crostini-nested-mcp-router
+      - AGENT_ROLE=Chromebook Nested MCP Router + Chrome Bridge (:8020/mcp)
+      - TARGET_MODEL=qwen2.5-0.5b-instruct-q4_k_m.gguf
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - tailscale_synaptic_microllm_mesh
+
+  synaptic-kernel-matrix-store:
+    build: ../../models/ctr-model-synaptic-brain-net
+    container_name: cluster-dual-motorola-crostini-nested-microllm--synaptic-kernel-matrix-store
+    environment:
+      - CLUSTER_ID=cluster-dual-motorola-crostini-nested-microllm
+      - AGENT_NAME=synaptic-kernel-matrix-store
+      - AGENT_ROLE=Persistent DuckDB/SQLite WAL + Vector + .dat Ledger Node
+      - TARGET_MODEL=synaptic-self-healing-net-v1
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - tailscale_synaptic_microllm_mesh
+
+networks:
+  tailscale_synaptic_microllm_mesh:
+    driver: bridge

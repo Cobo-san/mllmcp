@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qenta-llama33-70b
+  provider: "local-llama-cpp-vllm"
+spec:
+  modelId: "Llama-3.3-70B-Instruct"
+  displayName: "QENTA Executive Director \u2014 Llama 3.3 70B Local/GGUF Container"
+  modality: "text,code,reasoning"
+  port: 8090
+  gpuRequired: True
+  cpuLimit: "8.0"
+  memoryLimit: "48g"
+  fallbackModelId: "gemini-4-carbon"

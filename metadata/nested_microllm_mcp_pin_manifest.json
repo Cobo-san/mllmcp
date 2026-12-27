@@ -1,0 +1,41 @@
+{
+  "_updated_at": "2026-12-26T05:04:23Z",
+  "_schema": "synaptic.metadata.v1",
+  "pin_id": "01234-microllm",
+  "scripts": [
+    "/content/nested_microllm_mcp/build_nested_microllm_fleet.py",
+    "/content/nested_microllm_mcp/finalize_notebook_and_checkpoint.py",
+    "/content/nested_microllm_mcp/install_termux_stack.sh",
+    "/content/nested_microllm_mcp/microllm_mcp.py",
+    "/content/nested_microllm_mcp/nested_microllm_router_mcp.py",
+    "/content/nested_microllm_mcp/phone_mcp.py",
+    "/content/nested_microllm_mcp/start_edge_ai.sh",
+    "/content/nested_microllm_mcp/test_mesh.py"
+  ],
+  "skill_slug": "nested-microllm-edge-mcp",
+  "knowledge_slug": "01234-microllm-nested-mcp-pin",
+  "model_container_id": "ctr-local-microllm-qwen25-05b-llama-cpp",
+  "agent_container_ids": [
+    "ctr-agent-termux-phone-edge-mcp",
+    "ctr-agent-microllm-llama-worker-mcp",
+    "ctr-agent-nested-microllm-crostini-router"
+  ],
+  "cluster_id": "cluster-dual-motorola-crostini-nested-microllm",
+  "exported_notebooks": [
+    {
+      "notebook_path": "/content/drive/MyDrive/Untitled2.ipynb",
+      "cell_count": 29,
+      "bytes": 67605
+    },
+    {
+      "notebook_path": "/content/agy_github_backup_repo/Synaptic_3Way_Matrix_Rebuild.ipynb",
+      "cell_count": 29,
+      "bytes": 67624
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/3way matrix/github_codespaces_fleet/Synaptic_3Way_Matrix_Rebuild.ipynb",
+      "cell_count": 29,
+      "bytes": 67624
+    }
+  ]
+}

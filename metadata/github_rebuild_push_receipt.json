@@ -1,0 +1,34 @@
+{
+  "_updated_at": "2026-12-23T20:38:09Z",
+  "_schema": "synaptic.metadata.v1",
+  "stack": {
+    "repo_dir": "/content/agy_github_backup_repo",
+    "git_head": "ea30f0d",
+    "drive_git_bundle": "/content/drive/MyDrive/3way matrix/github_repo_bundle/agy_customizations.bundle",
+    "model_containers_count": 21,
+    "agent_containers_count": 12,
+    "cluster_containers_count": 13,
+    "generated_files": [
+      "/content/agy_github_backup_repo/docker-compose.yml",
+      "/content/agy_github_backup_repo/containers-catalog.yaml",
+      "/content/agy_github_backup_repo/k8s/synaptic-containers-fleet.yaml",
+      "/content/agy_github_backup_repo/scripts/build_all_containers.sh",
+      "/content/agy_github_backup_repo/.devcontainer/devcontainer.json",
+      "/content/agy_github_backup_repo/.devcontainer/codespaces_metadata.json",
+      "/content/agy_github_backup_repo/.github/workflows/build-and-publish-containers.yml"
+    ]
+  },
+  "secret_audit": {
+    "clean": true,
+    "scanned_files": 243,
+    "leaks_count": 0,
+    "leaks": []
+  },
+  "push_receipt": {
+    "pushed": true,
+    "remote_url": "https://github.com/ItsaFugazi/rebuild.git",
+    "returncode": 0,
+    "stdout": "branch 'main' set up to track 'github/main'.",
+    "stderr": "To https://github.com/ItsaFugazi/rebuild.git\n + 7b3f306...96c530d main -> main (forced update)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "container_id": "ctr-local-gemma4-31b-sovereign",
+  "source_project": "Sovereign AI Kernel & Google AI Studio Vault",
+  "source_artifact": "Building a Sovereign AI Kernel",
+  "model_id": "gemma-4-31b-it+gemma-4-26b-a4b-it",
+  "display_name": "Sovereign Gemma 4 (31B Dense + 26B MoE) Local Reasoning Container",
+  "provider": "local-airgapped-gguf",
+  "runtime_stack": "vLLM / GGUF Open-Weights Sovereign Reasoning Engine",
+  "modality": "text,code,vision,reasoning",
+  "context_window": 131072,
+  "base_image": "python:3.12-slim",
+  "port": 8098,
+  "gpu_required": 1,
+  "cpu_limit": "8.0",
+  "memory_limit": "28g",
+  "quantization": "Q4_K_M",
+  "fallback_model_id": "gemini-4-neon",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Sovereign AI Kernel & Google AI Studio Vault",
+    "source_artifact": "Building a Sovereign AI Kernel",
+    "runtime_stack": "vLLM / GGUF Open-Weights Sovereign Reasoning Engine",
+    "quantization": "Q4_K_M"
+  },
+  "created_at": "2026-12-26T05:23:02Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

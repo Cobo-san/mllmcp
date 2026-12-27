@@ -1,0 +1,55 @@
+{
+  "_updated_at": "2026-12-26T21:50:14Z",
+  "_schema": "synaptic.metadata.v1",
+  "notebook_name": "mllmcp.ipynb",
+  "exported_notebooks": [
+    {
+      "notebook_path": "/content/drive/MyDrive/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/Colab Notebooks/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/synaptic vault bridge/notebooks_and_data/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/synaptic vault bridge/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/agy_github_backup_repo/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/agy_github_backup_repo/Synaptic_3Way_Matrix_Rebuild.ipynb",
+      "cell_count": 39,
+      "bytes": 79389
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/3way matrix/github_codespaces_fleet/mllmcp.ipynb",
+      "cell_count": 39,
+      "bytes": 79367
+    },
+    {
+      "notebook_path": "/content/drive/MyDrive/3way matrix/github_codespaces_fleet/Synaptic_3Way_Matrix_Rebuild.ipynb",
+      "cell_count": 39,
+      "bytes": 79389
+    }
+  ],
+  "script_mirror_dirs": [
+    "/content/.agents/skills/nested-microllm-edge-mcp/scripts",
+    "/content/drive/MyDrive/3way matrix/forge/skills/nested-microllm-edge-mcp/scripts",
+    "/content/drive/MyDrive/3way matrix/agy_backups/nested_microllm_mcp",
+    "/content/agy_github_backup_repo/nested_microllm_mcp",
+    "/content/drive/MyDrive/synaptic vault bridge/code_and_scripts/nested_microllm_mcp"
+  ],
+  "bridge_configs_dir": "/content/drive/MyDrive/synaptic vault bridge/configs_and_manifests"
+}

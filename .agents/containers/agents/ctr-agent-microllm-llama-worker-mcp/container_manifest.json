@@ -1,0 +1,13 @@
+{
+  "slug": "microllm-llama-worker-mcp-agent",
+  "container_id": "ctr-agent-microllm-llama-worker-mcp",
+  "display_name": "Micro-LLM Mixture-of-Small-Experts FastMCP Worker",
+  "role": "Strict-JSON Intent Router, Alert Condenser & Tool-Arg Extractor over llama-server",
+  "script_name": "microllm_mcp.py",
+  "bound_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "fallback_model": "gemini-4-hydrogen",
+  "port": 8010,
+  "transport": "http",
+  "endpoint_path": "/mcp",
+  "pin_id": "01234-microllm"
+}

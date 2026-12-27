@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-synaptic-architect
+  agentSlug: synaptic-architect-agent
+  sourceProject: "Synaptic 3-Way Matrix Core"
+  sourceArtifact: ".agents/agents/synaptic-architect-agent.json"
+spec:
+  displayName: "Synaptic 3-Way Matrix Architect & Self-Healing Coordinator Agent"
+  role: "Workspace Customization Architect, 3-Plane Search & Repair Planner"
+  boundModel: "gemini-4-carbon"
+  fallbackModel: "gemini-4-neon"
+  port: 8100
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

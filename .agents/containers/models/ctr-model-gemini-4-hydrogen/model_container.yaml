@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-model-gemini-4-hydrogen
+  provider: "google-genai"
+spec:
+  modelId: "gemini-4-hydrogen"
+  displayName: "Gemini 4 Hydrogen Universal Executor Container"
+  modality: "text,code,image"
+  port: 9104
+  gpuRequired: False
+  cpuLimit: "1.0"
+  memoryLimit: "1g"
+  fallbackModelId: "local-lora-sft-adapter"

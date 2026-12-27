@@ -1,0 +1,60 @@
+services:
+  freebsd15-xfce-hyperv-node:
+    build: ../../models/ctr-local-sovereign-kernel-llm
+    container_name: cluster-rebuilt-freebsd15-8tier-ddh-ramstream--freebsd15-xfce-hyperv-node
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-freebsd15-8tier-ddh-ramstream
+      - AGENT_NAME=freebsd15-xfce-hyperv-node
+      - AGENT_ROLE=Layer 5 FreeBSD 15 Hyper-V / Oracle Cloud Desktop & Cross-OS Bridge
+      - TARGET_MODEL=sovereign-airgapped-gemma3-4b-it
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ddr5_ringbuffer:rw"
+    networks:
+      - freebsd15_8tier_ddh_ram_bus
+
+  ddr5-tmpfs-ramstream-replicator:
+    build: ../../models/ctr-local-intel-onemkl-hyper-router
+    container_name: cluster-rebuilt-freebsd15-8tier-ddh-ramstream--ddr5-tmpfs-ramstream-replicator
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-freebsd15-8tier-ddh-ramstream
+      - AGENT_NAME=ddr5-tmpfs-ramstream-replicator
+      - AGENT_ROLE=Layer 2 1024MB /dev/shm Ring-Buffer Live Model & Vector Streamer
+      - TARGET_MODEL=intel-onemkl-hyper-kernel-router
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ddr5_ringbuffer:rw"
+    networks:
+      - freebsd15_8tier_ddh_ram_bus
+
+  ddh-nvme-chmod444-guardian:
+    build: ../../models/ctr-local-living-avx2-simd
+    container_name: cluster-rebuilt-freebsd15-8tier-ddh-ramstream--ddh-nvme-chmod444-guardian
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-freebsd15-8tier-ddh-ramstream
+      - AGENT_NAME=ddh-nvme-chmod444-guardian
+      - AGENT_ROLE=Layer 3 Direct Disk Handling (DDH) Read-Only (:ro / 0444) Weight Lock
+      - TARGET_MODEL=avx2-native-simd-cpu-engine
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ddr5_ringbuffer:rw"
+    networks:
+      - freebsd15_8tier_ddh_ram_bus
+
+  parallel-8tier-sqlite-wal-db:
+    build: ../../models/ctr-model-synaptic-brain-net
+    container_name: cluster-rebuilt-freebsd15-8tier-ddh-ramstream--parallel-8tier-sqlite-wal-db
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-freebsd15-8tier-ddh-ramstream
+      - AGENT_NAME=parallel-8tier-sqlite-wal-db
+      - AGENT_ROLE=Layer 8 Parallel Matrix JSONL + SQLite WAL + DuckDB Parquet Synchronizer
+      - TARGET_MODEL=synaptic-self-healing-net-v1
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ddr5_ringbuffer:rw"
+    networks:
+      - freebsd15_8tier_ddh_ram_bus
+
+networks:
+  freebsd15_8tier_ddh_ram_bus:
+    driver: bridge

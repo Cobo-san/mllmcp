@@ -1,0 +1,40 @@
+{
+  "cluster_id": "cluster-rebuilt-microsoft-foundry-mesh",
+  "source_project": "Microsoft Foundry Skill Project",
+  "source_artifact": "skills/microsoft-foundry/SKILL.md",
+  "display_name": "Microsoft Foundry Cross-Cloud Agent, RBAC & Quota Cluster",
+  "topology": "federated-gateway-cluster",
+  "coordinator_model_container": "ctr-ext-microsoft-foundry-gateway",
+  "worker_model_containers": [
+    "ctr-model-gemini-4-neon",
+    "ctr-local-qenta-qwen25-coder-32b"
+  ],
+  "agents_roster": [
+    {
+      "name": "foundry-project-agent",
+      "role": "Foundry Agent Provisioning",
+      "model": "foundry-multi-model-catalog-bridge"
+    },
+    {
+      "name": "rbac-quota-governor",
+      "role": "Quota & RBAC Compliance Verification",
+      "model": "gemini-4-neon"
+    }
+  ],
+  "mcp_endpoints": [
+    "https://gemini-api-docs-mcp.dev"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "federated_cloud_bus",
+  "replicas": 2,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Microsoft Foundry Skill Project",
+    "source_artifact": "skills/microsoft-foundry/SKILL.md",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-26T05:22:41Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

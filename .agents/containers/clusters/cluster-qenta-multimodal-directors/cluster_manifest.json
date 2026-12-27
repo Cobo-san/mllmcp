@@ -1,0 +1,54 @@
+{
+  "cluster_id": "cluster-qenta-multimodal-directors",
+  "display_name": "QENTA Synaptic Multimodal Director & Managers Cluster",
+  "topology": "dual-bus-multiplexed-directors",
+  "coordinator_model_container": "ctr-model-gemini-4-carbon",
+  "worker_model_containers": [
+    "ctr-model-gemini-live-omni",
+    "ctr-model-gemini-helium",
+    "ctr-model-local-lora-sft"
+  ],
+  "agents_roster": [
+    {
+      "name": "executive-director",
+      "role": "Cross-Domain Arbitration",
+      "model": "gemini-4-carbon"
+    },
+    {
+      "name": "code-sdk-manager",
+      "role": "SDK & PowerShell/Python Synthesis",
+      "model": "gemini-helium"
+    },
+    {
+      "name": "voice-vision-manager",
+      "role": "Live WebRTC Audio/Video & Vision",
+      "model": "gemini-live-1"
+    },
+    {
+      "name": "media-creation-manager",
+      "role": "Video, Image & Audio Generation",
+      "model": "gemini-omni-flash"
+    },
+    {
+      "name": "cybersecurity-director",
+      "role": "Secret Scrubbing & Policy Guard",
+      "model": "gemini-4-carbon"
+    }
+  ],
+  "mcp_endpoints": [
+    "synaptic_dual_bus://router:8082",
+    "https://gemini-api-docs-mcp.dev"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "synaptic_dual_bus",
+  "replicas": 5,
+  "status": "active",
+  "metadata": {
+    "origin": "QENTA-PRIME Project Sources/mcp_synaptic_kernel_config.json",
+    "routing_mode": "SYNAPTIC_MULTIPLEXED"
+  },
+  "created_at": "2026-12-26T22:37:06Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

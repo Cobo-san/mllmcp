@@ -1,0 +1,95 @@
+services:
+  cobo-cockpit-hud:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-cockpit-hud
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-cockpit-hud
+      - AGENT_ROLE=Nginx Port 8086 Spaceship Cockpit HUD
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-core-orchestrator:
+    build: ../../models/ctr-local-intel-onemkl-hyper-router
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-core-orchestrator
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-core-orchestrator
+      - AGENT_ROLE=Python 3.12 Port 9999 Master Pipeline Server
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-synaptic-mcp-router:
+    build: ../../models/ctr-local-sovereign-kernel-llm
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-synaptic-mcp-router
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-synaptic-mcp-router
+      - AGENT_ROLE=Ports 8080-8095 13 Synaptic MCP Kernels & 79 Routes
+      - TARGET_MODEL=intel-onemkl-hyper-kernel-router
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-llama-inference:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-llama-inference
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-llama-inference
+      - AGENT_ROLE=Port 8090 Llama-3.3-70B GGUF Server
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-almalinux-cluster:
+    build: ../../models/ctr-local-intel-onemkl-hyper-router
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-almalinux-cluster
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-almalinux-cluster
+      - AGENT_ROLE=AlmaLinux 10 Enterprise Container Node
+      - TARGET_MODEL=sovereign-airgapped-gemma3-4b-it
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-ubuntu-cluster:
+    build: ../../models/ctr-local-sovereign-kernel-llm
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-ubuntu-cluster
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-ubuntu-cluster
+      - AGENT_ROLE=Ubuntu 24.04 Container Compute Node
+      - TARGET_MODEL=Codestral-22B-v0.1-Q5_K_M
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+  cobo-freebsd-desktop:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-cobo-7microservice-golden-stack--cobo-freebsd-desktop
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-cobo-7microservice-golden-stack
+      - AGENT_NAME=cobo-freebsd-desktop
+      - AGENT_ROLE=FreeBSD XFCE/RDP Sandbox Node
+      - TARGET_MODEL=avx2-native-simd-cpu-engine
+    volumes:
+      - "./matrix_data:/matrix:rw"
+    networks:
+      - cobo_golden_7service_bus
+
+networks:
+  cobo_golden_7service_bus:
+    driver: bridge

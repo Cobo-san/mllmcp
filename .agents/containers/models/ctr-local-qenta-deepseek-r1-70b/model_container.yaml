@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qenta-deepseek-r1-70b
+  provider: "local-llama-cpp-vllm"
+spec:
+  modelId: "DeepSeek-R1-70B-Security-Engine"
+  displayName: "QENTA Cybersecurity Director \u2014 DeepSeek-R1 70B Local Container"
+  modality: "reasoning,security,code"
+  port: 8092
+  gpuRequired: True
+  cpuLimit: "8.0"
+  memoryLimit: "48g"
+  fallbackModelId: "gemini-4-carbon"

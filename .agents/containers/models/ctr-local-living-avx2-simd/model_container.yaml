@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-living-avx2-simd
+  provider: "local-cmake-avx2"
+spec:
+  modelId: "avx2-native-simd-cpu-engine"
+  displayName: "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container"
+  modality: "tensor_compute,embeddings,local_inference"
+  port: 8098
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "4g"
+  fallbackModelId: "all-MiniLM-L6-v2"

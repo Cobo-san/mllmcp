@@ -1,0 +1,8 @@
+container_id: ctr-agent-kernel-weblauncher-spark-mcp
+agent_slug: kernel-weblauncher-spark-antigravity-mcp-agent
+display_name: "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108)"
+role: "Browser/GUI Launcher (:8106), Spark Distributed DataFrame (:8107) & Full-Weight Studio (:8108)"
+port: 8106
+ipc_header_magic: '0x41494756'
+bound_model: Llama-3.3-70B-Instruct
+fallback_model: gemini-4-neon

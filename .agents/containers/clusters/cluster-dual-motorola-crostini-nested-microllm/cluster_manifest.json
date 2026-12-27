@@ -1,0 +1,51 @@
+{
+  "cluster_id": "cluster-dual-motorola-crostini-nested-microllm",
+  "display_name": "01234 MicroLLM — Dual Motorola Tailscale Edge + Crostini Nested FastMCP Cluster",
+  "topology": "tailscale-nested-microllm-router-mesh",
+  "coordinator_model_container": "ctr-local-microllm-qwen25-05b-llama-cpp",
+  "worker_model_containers": [
+    "ctr-local-microllm-qwen25-05b-llama-cpp",
+    "ctr-model-gemini-helium",
+    "ctr-model-synaptic-brain-net"
+  ],
+  "agents_roster": [
+    {
+      "name": "xt2271dl-phone-edge-mcp",
+      "role": "Edge MCP Node 1 (Moto G Play 3GB Termux-API :8000/mcp)",
+      "model": "stateless-termux-api"
+    },
+    {
+      "name": "xt2615-1-phone-and-microllm-mcp",
+      "role": "Edge MCP Node 2 + llama-server Sub-1B FastMCP Worker (:8000/mcp & :8010/mcp)",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    },
+    {
+      "name": "crostini-nested-mcp-router",
+      "role": "Chromebook Nested MCP Router + Chrome Bridge (:8020/mcp)",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    },
+    {
+      "name": "synaptic-kernel-matrix-store",
+      "role": "Persistent DuckDB/SQLite WAL + Vector + .dat Ledger Node",
+      "model": "synaptic-self-healing-net-v1"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://<tailscale-xt2271dl>:8000/mcp",
+    "http://<tailscale-xt2615-1>:8000/mcp",
+    "http://<tailscale-xt2615-1>:8010/mcp",
+    "http://127.0.0.1:8020/mcp"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "tailscale_synaptic_microllm_mesh",
+  "replicas": 4,
+  "status": "active",
+  "metadata": {
+    "pin_id": "01234-microllm",
+    "transport": "streamable-http"
+  },
+  "created_at": "2026-12-26T05:23:42Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

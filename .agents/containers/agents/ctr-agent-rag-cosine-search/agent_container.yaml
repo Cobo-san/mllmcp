@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-rag-cosine-search
+  agentSlug: agent-rag-cosine-search-agent
+  sourceProject: "Living Repository (Cluster Org Chart)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md"
+spec:
+  displayName: "Cobo-San Agent RAG Cosine Vector Search Engine (Port 8085)"
+  role: "3-Plane DuckDB + Cosine MMR Low-Token Context Retriever"
+  boundModel: "gemini-embedding-2+all-MiniLM-L6-v2"
+  fallbackModel: "synaptic-self-healing-net-v1"
+  port: 8085
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

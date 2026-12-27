@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-qenta-captain-23qubit
+  agentSlug: qenta-captain-23qubit-agent
+  sourceProject: "QENTA-PRIME Project Sources"
+  sourceArtifact: "QENTA-PRIME Project Sources/QENTA_PRIME_AGENT_COMPLETE.md"
+spec:
+  displayName: "QENTA-PRIME Captain Agent (23-Qubit Ring-Buffer Itinerant AI)"
+  role: "17-Tier Itinerant Drift & 23-Qubit Superposition Loop Navigator"
+  boundModel: "Llama-3.3-70B-Instruct"
+  fallbackModel: "gemini-4-carbon"
+  port: 8102
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

@@ -1,0 +1,66 @@
+{
+  "cluster_id": "cluster-rebuilt-weblauncher-spark-exo-p2p",
+  "source_project": "Gemini Spark / WebLauncher & Exo P2P Mesh (.dat link)",
+  "source_artifact": "ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO_BLUEPRINT.md.docx + ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO.dat.docx",
+  "display_name": "Antigravity WebLauncher, Spark Gemini, Anaconda Studio & Exo P2P Cluster Stack (Ports 8106-8109 & GUI 52415)",
+  "topology": "weblauncher-spark-exo-p2p-mesh",
+  "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+  "worker_model_containers": [
+    "ctr-local-qenta-qwen25-coder-32b",
+    "ctr-local-uao-codestral-22b",
+    "ctr-local-microllm-qwen25-05b-llama-cpp"
+  ],
+  "agents_roster": [
+    {
+      "name": "kernel-weblauncher-mcp-8106",
+      "role": "Port 8106 Browser/GUI Automation & Dashboard Launcher MCP",
+      "model": "gemini-4-neon"
+    },
+    {
+      "name": "kernel-spark-gemini-mcp-8107",
+      "role": "Port 8107 Apache Spark Distributed DataFrame & Gemini Spark MCP",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "kernel-antigravity-mcp-8108",
+      "role": "Port 8108 Anaconda AI Studio & VS Code Full-Weight Antigravity MCP",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "kernel-exo-cluster-mcp-8109",
+      "role": "Port 8109 + GUI 52415 Exo Local P2P llama.cpp Cluster Mesh & CEGR Genomics",
+      "model": "Codestral-22B-v0.1-Q5_K_M"
+    }
+  ],
+  "mcp_endpoints": [
+    "http://localhost:8106/weblauncher",
+    "http://localhost:8107/spark_gemini",
+    "http://localhost:8108/antigravity",
+    "http://localhost:8109/exo_cluster",
+    "http://localhost:52415"
+  ],
+  "mounted_volumes": [
+    "./matrix_data:/matrix:ro",
+    "/dev/shm:/ram_stream:rw"
+  ],
+  "network_bus": "spark_weblauncher_exo_p2p_bus",
+  "replicas": 4,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "Gemini Spark / WebLauncher & Exo P2P Mesh (.dat link)",
+    "source_artifact": "ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO_BLUEPRINT.md.docx + ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO.dat.docx",
+    "companion_docs": [
+      "ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO_BLUEPRINT.md",
+      "ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO.dat",
+      "EXO_OPTIMIZATION_AND_SCRIPTMANAGER_GENOMICS_BLUEPRINT.md",
+      "EXO_OPTIMIZATION_PAYLOAD.dat",
+      "EXO_USER_ENDPOINT_GUI_SETUP_BLUEPRINT.md",
+      "EXO_USER_ENDPOINT_GUI_SETUP.dat",
+      "Spark_Multi_Assembly_Orchestration_Blueprint.md"
+    ],
+    "ipc_magic": "0x41494756",
+    "nvme_policy": "READ_ONLY_CHMOD_444"
+  },
+  "created_at": "2026-12-26T05:33:58Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

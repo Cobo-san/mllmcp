@@ -1,0 +1,9 @@
+container_id: ctr-agent-nested-microllm-crostini-router
+agent_slug: nested-microllm-crostini-router-agent
+display_name: "Crostini Nested Micro-LLM MCP Router & Synaptic Kernel Relay"
+role: "Zero-Schema-Bloat Nested MCP Dispatcher across Dual Phones, ChromeOS DOM & 3-Way Matrix"
+port: 8020
+transport: streamable-http
+endpoint: http://0.0.0.0:8020/mcp
+bound_model: qwen2.5-0.5b-instruct-q4_k_m.gguf
+fallback_model: gemini-helium

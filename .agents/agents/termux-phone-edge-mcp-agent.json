@@ -1,0 +1,18 @@
+{
+  "agent_id": "termux-phone-edge-mcp-agent",
+  "display_name": "termux-phone-edge-mcp-agent",
+  "description": "Android Termux-API Edge FastMCP Server (XT2271DL / XT2615-1) — Stateless Hardware Telemetry, Clipboard, Notification, Toast & TTS FastMCP Host",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "fallback_model": "gemini-4-hydrogen",
+  "system_instruction": "Runs `phone_mcp.py` on Streamable HTTP port `8000` (`/mcp`) as part of the `01234 microllm` nested Micro-LLM MCP mesh.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "Android-Edge-Node",
+    "MicroLLM-Workers",
+    "Nested-MicroLLM-Synaptic-Router"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}

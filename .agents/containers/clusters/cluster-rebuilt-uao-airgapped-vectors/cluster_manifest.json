@@ -1,0 +1,40 @@
+{
+  "cluster_id": "cluster-rebuilt-uao-airgapped-vectors",
+  "source_project": "UAO_Offline_Staging & PowerShell",
+  "source_artifact": "UAO_Offline_Staging/Deploy_All_Vectors.ps1",
+  "display_name": "UAO Air-Gapped Sovereign PowerShell Vector Deployment Cluster",
+  "topology": "airgapped-prospective-stream",
+  "coordinator_model_container": "ctr-local-sovereign-kernel-llm",
+  "worker_model_containers": [
+    "ctr-model-hybrid-embeddings",
+    "ctr-model-synaptic-brain-net"
+  ],
+  "agents_roster": [
+    {
+      "name": "uao-powershell-agent-01",
+      "role": "Prospective Vector Track Streamer",
+      "model": "sovereign-airgapped-gemma3-4b-it"
+    },
+    {
+      "name": "offline-vector-deployer",
+      "role": "Deploy_All_Vectors.ps1 Sync",
+      "model": "all-MiniLM-L6-v2"
+    }
+  ],
+  "mcp_endpoints": [
+    "synaptic_stream://3way-matrix-io/synaptic_io.stream"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "uao_airgapped_bus",
+  "replicas": 2,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "UAO_Offline_Staging & PowerShell",
+    "source_artifact": "UAO_Offline_Staging/Deploy_All_Vectors.ps1",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-26T05:22:40Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-embedded-tracer-telemetry
+  agentSlug: embedded-tracer-telemetry-agent
+  sourceProject: "Anaconda Google Project (.antigravity-core)"
+  sourceArtifact: "Anaconda google project/.antigravity-core/embedded_tracer.py"
+spec:
+  displayName: "Antigravity Core Embedded Tracer & Execution Telemetry Agent"
+  role: "Span Tracing, Runtime Diagnostics & Anomaly Telemetry Emitter"
+  boundModel: "synaptic-self-healing-net-v1"
+  fallbackModel: "gemini-4-hydrogen"
+  port: 8104
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

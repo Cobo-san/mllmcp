@@ -1,0 +1,31 @@
+{
+  "container_id": "ctr-local-microllm-qwen25-05b-llama-cpp",
+  "model_id": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "display_name": "Sub-1B Micro-LLM llama-server Edge Worker (Qwen2.5-0.5B Q4_K_M)",
+  "provider": "local-llama-cpp-termux-or-docker",
+  "modality": "text,json-routing",
+  "context_window": 1024,
+  "thinking_levels": [
+    "strict_json_micro_expert"
+  ],
+  "base_image": "ghcr.io/ggerganov/llama.cpp:server",
+  "port": 8080,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "768m",
+  "fallback_model_id": "gemini-4-hydrogen",
+  "api_mode": "v1/chat/completions+json_object",
+  "status": "ready",
+  "metadata": {
+    "launch_flags": "-t 4 -c 1024 -np 1 --cache-type-k q8_0 --cache-type-v q8_0",
+    "target_devices": [
+      "Motorola XT2615-1",
+      "Moto G Play XT2271DL",
+      "Crostini",
+      "Cloud VM"
+    ],
+    "pin_id": "01234-microllm"
+  },
+  "created_at": "2026-12-26T05:23:19Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

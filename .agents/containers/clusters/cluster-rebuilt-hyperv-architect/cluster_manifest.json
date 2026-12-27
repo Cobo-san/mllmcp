@@ -1,0 +1,39 @@
+{
+  "cluster_id": "cluster-rebuilt-hyperv-architect",
+  "source_project": "HyperV_Architect",
+  "source_artifact": "HyperV_Architect/HyperV_Architect_Agent.ps1",
+  "display_name": "Hyper-V Architect & PowerShell Conductor Containerized Cluster",
+  "topology": "conductor-worker-pipeline",
+  "coordinator_model_container": "ctr-local-qenta-qwen25-coder-32b",
+  "worker_model_containers": [
+    "ctr-model-gemini-helium"
+  ],
+  "agents_roster": [
+    {
+      "name": "architect-conductor",
+      "role": "Architect_Conductor.ps1 Orchestration",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "hyperv-vm-builder",
+      "role": "VHDX & DSC Image Provisioning",
+      "model": "gemini-helium"
+    }
+  ],
+  "mcp_endpoints": [
+    "pwsh_mcp://hyperv-conductor:8088"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "pwsh_automation_bus",
+  "replicas": 2,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "HyperV_Architect",
+    "source_artifact": "HyperV_Architect/HyperV_Architect_Agent.ps1",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-26T05:22:40Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

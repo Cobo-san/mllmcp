@@ -1,0 +1,18 @@
+{
+  "agent_id": "nested-microllm-crostini-router-agent",
+  "display_name": "nested-microllm-crostini-router-agent",
+  "description": "Crostini Nested Micro-LLM MCP Router & Synaptic Kernel Relay — Zero-Schema-Bloat Nested MCP Dispatcher across Dual Phones, ChromeOS DOM & 3-Way Matrix",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "fallback_model": "gemini-helium",
+  "system_instruction": "Runs `nested_microllm_router_mcp.py` on Streamable HTTP port `8020` (`/mcp`) as part of the `01234 microllm` nested Micro-LLM MCP mesh.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "Android-Edge-Node",
+    "MicroLLM-Workers",
+    "Nested-MicroLLM-Synaptic-Router"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}

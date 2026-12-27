@@ -1,0 +1,29 @@
+[EXO_OPTIMIZATION_GENOMICS_PAYLOAD_v9.0]
+HEADER_MAGIC=0x41494756
+TIMESTAMP_UTC=2026-07-30T21:57:00Z
+SYSTEM_IDENTITY=Gemini Spark / Locutus Matrix Orchestrator
+EXO_CLUSTER_MCP_PORT=8109
+LOCUTUS_GATEWAY_PORT=8090
+MASTER_CONDUCTOR_PORT=8100
+OPERATIONAL_COST_POLICY=ZERO_COST_0_USD
+RAM_EXECUTION_POLICY=DDR5_RAM_STREAMING_TMPFS_DEV_SHM
+NVME_READ_POLICY=DIRECT_DISK_HANDLING_DDH_READ_ONLY_CHMOD_444
+[CEGR_SCRIPTMANAGER_GENOMICS_TOOLS]
+TOOL_01=calculate-contrast (CDT Tag Pileup Contrast Threshold)
+TOOL_02=makeheatmap (Generate Heatmap PNG from CDT)
+TOOL_03=mergeheatmaps (Combine Two Heatmap Images)
+TOOL_04=makecomposite (Generate Composite from Sample & Control CDT)
+TOOL_05=motifcomposite (Generate Composite from Strand Separated CDT)
+TOOL_06=fourcolor (Generate 4-Color Plot from FASTA File)
+TOOL_07=bedtoucsc (Convert sacCer3 BED Files to UCSC Specs)
+TOOL_08=totaltagorder (Sort CDT in Descending Order of Total Tags)
+TOOL_09=remove-overlapping-motifs (Filter Overlapping Motifs)
+TOOL_10=processbedgraph (Convert genomeCoverageBed to UCSC bedGraph)
+[EXO_CLUSTER_COMMANDS]
+CMD_01_INSTALL=conda run -n base uv pip install exo
+CMD_02_LAUNCH=exo --host 0.0.0.0 --port 8109 --inference-engine llama-cpp --max-shard-size 42G
+[MASTER_DOCUMENT_ENDPOINTS]
+DOC_01_EXO_BLUEPRINT=https://docs.google.com/document/d/1EINCVKdp-2IZNA0BzlGZExz7gcQE07pwtlgluM8ai9U/edit
+DOC_02_PROJECT_CATALOG=https://docs.google.com/document/d/1v_ZEwVj_MyCURENhv-7tV05SWBOgxkHVXhIwwNsEIQ8/edit
+DOC_03_ARCHITECTURE_STATUS=https://drive.google.com/open?id=1mYoJa2p9k_oMBnHBfSrjb2IA3yHhvV72
+[END_EXO_OPTIMIZATION_GENOMICS_PAYLOAD]

@@ -1,0 +1,17 @@
+{
+  "agent_id": "kernel-memory-dataflow-validation-mcp-agent",
+  "display_name": "kernel-memory-dataflow-validation-mcp-agent",
+  "description": "Locutus Neuro-Dataflow Memory, Binary IPC & Zero-Error Validation MCP Agent (Ports 8101-8103) — 16D Vector RAG Memory (:8101), 0x41494756 Binary IPC (:8102) & Null-Error Self-Healing Loop (:8103)",
+  "model": "synaptic-self-healing-net-v1",
+  "fallback_model": "gemini-helium",
+  "system_instruction": "Containerized MCP Kernel Agent `ctr-agent-kernel-memory-dataflow-validation-mcp` on port `8103` rebuilt from `CLUSTER_NEURO_DATAFLOW_ARCHITECTURE.md.docx`.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "geminiDocs",
+    "colab"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}

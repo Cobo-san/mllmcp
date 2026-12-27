@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qenta-whisper-piper
+  provider: "local-whisper-piper"
+spec:
+  modelId: "Whisper.cpp+Piper-TTS"
+  displayName: "QENTA Voice Dialogue \u2014 Whisper.cpp STT + Piper TTS Local Container"
+  modality: "audio_stt,audio_tts"
+  port: 8094
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "4g"
+  fallbackModelId: "gemini-live-1"

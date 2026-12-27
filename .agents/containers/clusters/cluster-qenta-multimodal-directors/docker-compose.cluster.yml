@@ -1,0 +1,69 @@
+services:
+  executive-director:
+    build: ../../models/ctr-model-gemini-4-carbon
+    container_name: cluster-qenta-multimodal-directors--executive-director
+    environment:
+      - CLUSTER_ID=cluster-qenta-multimodal-directors
+      - AGENT_NAME=executive-director
+      - AGENT_ROLE=Cross-Domain Arbitration
+      - TARGET_MODEL=gemini-4-carbon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_dual_bus
+
+  code-sdk-manager:
+    build: ../../models/ctr-model-gemini-live-omni
+    container_name: cluster-qenta-multimodal-directors--code-sdk-manager
+    environment:
+      - CLUSTER_ID=cluster-qenta-multimodal-directors
+      - AGENT_NAME=code-sdk-manager
+      - AGENT_ROLE=SDK & PowerShell/Python Synthesis
+      - TARGET_MODEL=gemini-helium
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_dual_bus
+
+  voice-vision-manager:
+    build: ../../models/ctr-model-gemini-helium
+    container_name: cluster-qenta-multimodal-directors--voice-vision-manager
+    environment:
+      - CLUSTER_ID=cluster-qenta-multimodal-directors
+      - AGENT_NAME=voice-vision-manager
+      - AGENT_ROLE=Live WebRTC Audio/Video & Vision
+      - TARGET_MODEL=gemini-live-1
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_dual_bus
+
+  media-creation-manager:
+    build: ../../models/ctr-model-local-lora-sft
+    container_name: cluster-qenta-multimodal-directors--media-creation-manager
+    environment:
+      - CLUSTER_ID=cluster-qenta-multimodal-directors
+      - AGENT_NAME=media-creation-manager
+      - AGENT_ROLE=Video, Image & Audio Generation
+      - TARGET_MODEL=gemini-omni-flash
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_dual_bus
+
+  cybersecurity-director:
+    build: ../../models/ctr-model-gemini-live-omni
+    container_name: cluster-qenta-multimodal-directors--cybersecurity-director
+    environment:
+      - CLUSTER_ID=cluster-qenta-multimodal-directors
+      - AGENT_NAME=cybersecurity-director
+      - AGENT_ROLE=Secret Scrubbing & Policy Guard
+      - TARGET_MODEL=gemini-4-carbon
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - synaptic_dual_bus
+
+networks:
+  synaptic_dual_bus:
+    driver: bridge

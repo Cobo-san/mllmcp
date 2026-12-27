@@ -1,0 +1,14 @@
+{
+  "slug": "consensus-verification-loop-agent",
+  "container_id": "ctr-agent-consensus-verification-loop",
+  "display_name": "Cobo-San Consensus Verification Loop Agent",
+  "role": "Multi-Model Quorum & Hallucination Consensus Verifier",
+  "source_project": "Living Repository (Cobo-San)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/consensus_verification_loop_agent.py",
+  "bound_model": "DeepSeek-R1-70B-Security-Engine",
+  "fallback_model": "gemini-4-carbon",
+  "port": 8101,
+  "agent_slug": "consensus-verification-loop-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-26T05:23:02Z"
+}

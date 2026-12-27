@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-sovereign-kernel-llm
+  provider: "local-airgapped-gguf"
+spec:
+  modelId: "sovereign-airgapped-gemma3-4b-it"
+  displayName: "Sovereign Air-Gapped Kernel \u2014 Local Gemma 3 4B Instruct Container"
+  modality: "text,code,shell"
+  port: 8099
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "8g"
+  fallbackModelId: "synaptic-self-healing-net-v1"

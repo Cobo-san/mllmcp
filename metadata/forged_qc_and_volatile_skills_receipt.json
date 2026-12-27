@@ -1,0 +1,20 @@
+{
+  "_updated_at": "2026-12-26T21:20:39Z",
+  "_schema": "synaptic.metadata.v1",
+  "multi_agent_qc_verifier": {
+    "entity_id": "skill:multi-agent-qc-verifier",
+    "entity_type": "skill",
+    "slug": "multi-agent-qc-verifier",
+    "workspace_path": "/content/.agents/skills/multi-agent-qc-verifier/SKILL.md",
+    "drive_path": "/content/drive/MyDrive/3way matrix/forge/skills/multi-agent-qc-verifier/SKILL.md",
+    "chunk_uid": "chk_5096bf1987746274"
+  },
+  "volatile_ram_mirror_sync": {
+    "entity_id": "skill:volatile-ram-mirror-sync",
+    "entity_type": "skill",
+    "slug": "volatile-ram-mirror-sync",
+    "workspace_path": "/content/.agents/skills/volatile-ram-mirror-sync/SKILL.md",
+    "drive_path": "/content/drive/MyDrive/3way matrix/forge/skills/volatile-ram-mirror-sync/SKILL.md",
+    "chunk_uid": "chk_7b6c922bb9ec55a0"
+  }
+}

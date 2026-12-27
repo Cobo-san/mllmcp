@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "colab": {
+      "disabled": false,
+      "serverUrl": "https://colaboratory.googleapis.com/mcp"
+    },
+    "geminiDocs": {
+      "disabled": false,
+      "serverUrl": "https://gemini-api-docs-mcp.dev"
+    },
+    "phone-mcp": {
+      "disabled": false,
+      "serverUrl": "http://127.0.0.1:8000/mcp"
+    },
+    "microllm-mcp": {
+      "disabled": false,
+      "serverUrl": "http://127.0.0.1:8010/mcp"
+    },
+    "nested-router": {
+      "disabled": false,
+      "serverUrl": "http://127.0.0.1:8020/mcp"
+    }
+  }
+}

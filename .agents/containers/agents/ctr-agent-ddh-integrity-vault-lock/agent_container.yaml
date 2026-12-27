@@ -1,0 +1,15 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: AgentContainer
+metadata:
+  name: ctr-agent-ddh-integrity-vault-lock
+  agentSlug: ddh-model-integrity-vault-lock-agent
+  sourceProject: "Living Repository (Bin & Cobo-San)"
+  sourceArtifact: "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/ddh_model_integrity_hasher.py"
+spec:
+  displayName: "DDH Model Integrity Hasher & Systemwide Read-Only Vault Lock Agent"
+  role: "SHA-256 GGUF Weight Verification & Immutable Vault Guardian"
+  boundModel: "sovereign-airgapped-gemma3-4b-it"
+  fallbackModel: "gemini-helium"
+  port: 8103
+  healthcheckPath: /health
+  matrixVolumeMount: /matrix

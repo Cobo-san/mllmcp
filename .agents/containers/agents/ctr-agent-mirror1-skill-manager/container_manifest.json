@@ -1,0 +1,14 @@
+{
+  "slug": "mirror-1-skill-manager-agent",
+  "container_id": "ctr-agent-mirror1-skill-manager",
+  "display_name": "Cobo-San Mirror 1 Skill Manager Agent (Port 8082)",
+  "role": "Manages & Synchronizes 63+ Antigravity/Gemini Skills",
+  "source_project": "Living Repository (Cluster Org Chart)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/cobo-san/cluster_agent_org_chart.md",
+  "bound_model": "Codestral-22B-v0.1-Q5_K_M",
+  "fallback_model": "gemini-helium",
+  "port": 8082,
+  "agent_slug": "mirror-1-skill-manager-agent",
+  "container_type": "standalone_agent",
+  "created_at": "2026-12-26T05:23:02Z"
+}

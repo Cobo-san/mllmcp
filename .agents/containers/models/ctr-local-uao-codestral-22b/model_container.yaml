@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-uao-codestral-22b
+  provider: "local-llama-cpp-vllm"
+spec:
+  modelId: "Codestral-22B-v0.1-Q5_K_M"
+  displayName: "UAO Quad-Router #4 \u2014 Codestral 22B Fast Subagent GGUF Container"
+  modality: "code,text"
+  port: 8093
+  gpuRequired: True
+  cpuLimit: "6.0"
+  memoryLimit: "18g"
+  fallbackModelId: "gemini-helium"

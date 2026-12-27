@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-local-living-avx2-simd",
+  "source_project": "Living Repository (Antigravity Vault)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/avx2_ai_engine",
+  "model_id": "avx2-native-simd-cpu-engine",
+  "display_name": "Living Repo AVX2 Native C/C++ SIMD Local CPU AI Engine Container",
+  "provider": "local-cmake-avx2",
+  "runtime_stack": "CMake Release + AVX2 Vectorized Tensor Kernel (Zero GPU Required)",
+  "modality": "tensor_compute,embeddings,local_inference",
+  "context_window": 16384,
+  "base_image": "gcc:14-bookworm",
+  "port": 8098,
+  "gpu_required": 0,
+  "cpu_limit": "4.0",
+  "memory_limit": "4g",
+  "quantization": "AVX2_FP16_INT8",
+  "fallback_model_id": "all-MiniLM-L6-v2",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Living Repository (Antigravity Vault)",
+    "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/avx2_ai_engine",
+    "runtime_stack": "CMake Release + AVX2 Vectorized Tensor Kernel (Zero GPU Required)",
+    "quantization": "AVX2_FP16_INT8",
+    "zero_api_tokens": true
+  },
+  "created_at": "2026-12-26T05:22:38Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

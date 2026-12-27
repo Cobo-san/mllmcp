@@ -1,0 +1,43 @@
+services:
+  avx2-kernel-runner:
+    build: ../../models/ctr-local-living-avx2-simd
+    container_name: cluster-rebuilt-living-repo-avx2-cobo--avx2-kernel-runner
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-living-repo-avx2-cobo
+      - AGENT_NAME=avx2-kernel-runner
+      - AGENT_ROLE=SIMD C++ Tensor Compute
+      - TARGET_MODEL=avx2-native-simd-cpu-engine
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - living_repo_simd_bus
+
+  cobo-san-specialist:
+    build: ../../models/ctr-model-hybrid-embeddings
+    container_name: cluster-rebuilt-living-repo-avx2-cobo--cobo-san-specialist
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-living-repo-avx2-cobo
+      - AGENT_NAME=cobo-san-specialist
+      - AGENT_ROLE=Domain Automation & Golden Snapshots
+      - TARGET_MODEL=sovereign-airgapped-gemma3-4b-it
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - living_repo_simd_bus
+
+  anaconda-rag-indexer:
+    build: ../../models/ctr-model-synaptic-brain-net
+    container_name: cluster-rebuilt-living-repo-avx2-cobo--anaconda-rag-indexer
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-living-repo-avx2-cobo
+      - AGENT_NAME=anaconda-rag-indexer
+      - AGENT_ROLE=Offline Knowledge & Vector Sync
+      - TARGET_MODEL=all-MiniLM-L6-v2
+    volumes:
+      - "/content/drive/MyDrive/3way matrix:/matrix:rw"
+    networks:
+      - living_repo_simd_bus
+
+networks:
+  living_repo_simd_bus:
+    driver: bridge

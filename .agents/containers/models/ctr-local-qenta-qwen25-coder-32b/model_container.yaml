@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qenta-qwen25-coder-32b
+  provider: "local-llama-cpp-vllm"
+spec:
+  modelId: "Qwen-2.5-Coder-32B"
+  displayName: "QENTA Code SDK Manager \u2014 Qwen 2.5 Coder 32B Local Container"
+  modality: "code,text"
+  port: 8091
+  gpuRequired: True
+  cpuLimit: "6.0"
+  memoryLimit: "24g"
+  fallbackModelId: "gemini-helium"

@@ -1,0 +1,29 @@
+{
+  "container_id": "ctr-model-gemini-4-carbon",
+  "model_id": "gemini-4-carbon",
+  "display_name": "Gemini 4 Carbon Frontier Reasoning Container",
+  "provider": "google-genai",
+  "modality": "text,code,image,audio,video,pdf",
+  "context_window": 1000000,
+  "thinking_levels": [
+    "low",
+    "medium",
+    "high",
+    "xhigh"
+  ],
+  "base_image": "python:3.12-slim",
+  "port": 9101,
+  "gpu_required": 0,
+  "cpu_limit": "2.0",
+  "memory_limit": "2g",
+  "fallback_model_id": "gemini-4-neon",
+  "api_mode": "interactions.create",
+  "status": "ready",
+  "metadata": {
+    "role": "complex_architecture_security_and_deep_reasoning",
+    "sdk": "google-genai>=3.12.0",
+    "secret_env": "GEMINI_API_KEY"
+  },
+  "created_at": "2026-12-26T22:36:56Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

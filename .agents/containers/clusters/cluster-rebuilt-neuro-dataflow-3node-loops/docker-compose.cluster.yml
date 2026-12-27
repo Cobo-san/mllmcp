@@ -1,0 +1,74 @@
+services:
+  uao-supreme-conductor-8100:
+    build: ../../models/ctr-local-qenta-llama33-70b
+    container_name: cluster-rebuilt-neuro-dataflow-3node-loops--uao-supreme-conductor-8100
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-neuro-dataflow-3node-loops
+      - AGENT_NAME=uao-supreme-conductor-8100
+      - AGENT_ROLE=Port 8100 Supreme Conductor (0x41494756 IPC)
+      - TARGET_MODEL=Llama-3.3-70B-Instruct
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_neuro_dataflow_0x41494756_bus
+
+  compute-cluster-mgr-01:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-neuro-dataflow-3node-loops--compute-cluster-mgr-01
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-neuro-dataflow-3node-loops
+      - AGENT_NAME=compute-cluster-mgr-01
+      - AGENT_ROLE=Cluster 1 Primary Compute Manager + Loop 01A/01B (Drive C: :ro)
+      - TARGET_MODEL=Qwen-2.5-Coder-32B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_neuro_dataflow_0x41494756_bus
+
+  storage-cluster-mgr-02:
+    build: ../../models/ctr-local-qenta-deepseek-r1-70b
+    container_name: cluster-rebuilt-neuro-dataflow-3node-loops--storage-cluster-mgr-02
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-neuro-dataflow-3node-loops
+      - AGENT_NAME=storage-cluster-mgr-02
+      - AGENT_ROLE=Cluster 2 Storage & NVMe Manager + Loop 02A/02B (Drive D:/E: :ro)
+      - TARGET_MODEL=DeepSeek-R1-70B
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_neuro_dataflow_0x41494756_bus
+
+  cloud-edge-mgr-03:
+    build: ../../models/ctr-local-uao-codestral-22b
+    container_name: cluster-rebuilt-neuro-dataflow-3node-loops--cloud-edge-mgr-03
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-neuro-dataflow-3node-loops
+      - AGENT_NAME=cloud-edge-mgr-03
+      - AGENT_ROLE=Cluster 3 Multi-Cloud Edge Mirror Manager + Loop 03A/03B
+      - TARGET_MODEL=Codestral-22B-v0.1-Q5_K_M
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_neuro_dataflow_0x41494756_bus
+
+  kernel-memory-dataflow-validation:
+    build: ../../models/ctr-local-qenta-qwen25-coder-32b
+    container_name: cluster-rebuilt-neuro-dataflow-3node-loops--kernel-memory-dataflow-validation
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-neuro-dataflow-3node-loops
+      - AGENT_NAME=kernel-memory-dataflow-validation
+      - AGENT_ROLE=Ports 8101-8103 Memory, Binary IPC Dataflow & Zero-Error Validation MCPs
+      - TARGET_MODEL=synaptic-self-healing-net-v1
+    volumes:
+      - "./matrix_data:/matrix:ro"
+      - "/dev/shm:/ram_stream:rw"
+    networks:
+      - locutus_neuro_dataflow_0x41494756_bus
+
+networks:
+  locutus_neuro_dataflow_0x41494756_bus:
+    driver: bridge

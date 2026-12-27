@@ -1,0 +1,32 @@
+{
+  "container_id": "ctr-ext-microsoft-foundry-gateway",
+  "source_project": "Microsoft Foundry Skill Project",
+  "source_artifact": "skills/microsoft-foundry/SKILL.md",
+  "model_id": "foundry-multi-model-catalog-bridge",
+  "display_name": "Microsoft Foundry Cross-Project Model Catalog & Quota Bridge Container",
+  "provider": "cross-project-foundry",
+  "runtime_stack": "Foundry RBAC + Quota + OpenAI/MCP Translation Gateway",
+  "modality": "text,code,agents",
+  "context_window": 200000,
+  "base_image": "python:3.12-slim",
+  "port": 8100,
+  "gpu_required": 0,
+  "cpu_limit": "2.0",
+  "memory_limit": "2g",
+  "quantization": "CLOUD_API",
+  "fallback_model_id": "gemini-4-neon",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Microsoft Foundry Skill Project",
+    "source_artifact": "skills/microsoft-foundry/SKILL.md",
+    "runtime_stack": "Foundry RBAC + Quota + OpenAI/MCP Translation Gateway",
+    "quantization": "CLOUD_API",
+    "zero_api_tokens": false
+  },
+  "created_at": "2026-12-26T05:22:39Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

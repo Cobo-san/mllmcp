@@ -1,0 +1,59 @@
+{
+  "cluster_id": "cluster-rebuilt-qenta-v17-quantum-mesh",
+  "source_project": "QENTA-PRIME Project Sources",
+  "source_artifact": "QENTA-PRIME Project Sources/qenta_prime_master_consolidated_build.json",
+  "display_name": "QENTA-PRIME V17 Local Multimodal + Zero-Cost Cloud Mesh Cluster",
+  "topology": "dual-bus-multiplexed-mesh",
+  "coordinator_model_container": "ctr-local-qenta-llama33-70b",
+  "worker_model_containers": [
+    "ctr-local-qenta-qwen25-coder-32b",
+    "ctr-local-qenta-deepseek-r1-70b",
+    "ctr-local-qenta-whisper-piper",
+    "ctr-local-qenta-llava-qwen2vl",
+    "ctr-local-qenta-flux-musicgen"
+  ],
+  "agents_roster": [
+    {
+      "name": "qenta-exec-director",
+      "role": "Port 8090 Executive Arbitration",
+      "model": "Llama-3.3-70B-Instruct"
+    },
+    {
+      "name": "qenta-code-sdk-adk",
+      "role": "Port 8091 Code & SDK Synthesis",
+      "model": "Qwen-2.5-Coder-32B"
+    },
+    {
+      "name": "qenta-cyber-sec",
+      "role": "Port 8092 Security Governance",
+      "model": "DeepSeek-R1-70B-Security-Engine"
+    },
+    {
+      "name": "qenta-voice-vision",
+      "role": "Ports 8094/8096 Audio & Vision",
+      "model": "LLaVA-v1.6+Qwen2-VL"
+    },
+    {
+      "name": "qenta-dual-bus-router",
+      "role": "Ports 8080-8082 Synaptic IPC Multiplexer",
+      "model": "avx2-native-simd-cpu-engine"
+    }
+  ],
+  "mcp_endpoints": [
+    "synaptic_ipc://dual-bus-router:8082",
+    "https://gemini-api-docs-mcp.dev"
+  ],
+  "mounted_volumes": [
+    "/content/drive/MyDrive/3way matrix:/matrix:rw"
+  ],
+  "network_bus": "qenta_synaptic_dual_bus",
+  "replicas": 6,
+  "status": "rebuilt_active",
+  "metadata": {
+    "source_project": "QENTA-PRIME Project Sources",
+    "source_artifact": "QENTA-PRIME Project Sources/qenta_prime_master_consolidated_build.json",
+    "rebuilt_container_cluster": true
+  },
+  "created_at": "2026-12-26T05:22:39Z",
+  "matrix_persistence": "matrix_metadata.sqlite"
+}

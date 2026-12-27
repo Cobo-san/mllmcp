@@ -1,0 +1,56 @@
+services:
+  voice-stt-tts-channel-8094:
+    build: ../../models/ctr-model-gemini-live-omni
+    container_name: cluster-rebuilt-multimodal-av-voice-tunnel-bridge--voice-stt-tts-channel-8094
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-multimodal-av-voice-tunnel-bridge
+      - AGENT_NAME=voice-stt-tts-channel-8094
+      - AGENT_ROLE=Port 8094/8095 Whisper.cpp (<45ms STT) + Piper Neural TTS Live Voice Loop
+      - TARGET_MODEL=whisper-cpp+piper-tts
+    volumes:
+      - "./matrix_data:/matrix:ro"
+    networks:
+      - multimodal_av_vault_tunnel_bus
+
+  vision-ocr-diagram-channel-8096:
+    build: ../../models/ctr-local-qenta-whisper-piper
+    container_name: cluster-rebuilt-multimodal-av-voice-tunnel-bridge--vision-ocr-diagram-channel-8096
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-multimodal-av-voice-tunnel-bridge
+      - AGENT_NAME=vision-ocr-diagram-channel-8096
+      - AGENT_ROLE=Port 8096 LLaVA-1.6 / Qwen2-VL Terminal OCR & UI Diagram Parser
+      - TARGET_MODEL=llava-v1.6-qwen2-vl
+    volumes:
+      - "./matrix_data:/matrix:ro"
+    networks:
+      - multimodal_av_vault_tunnel_bus
+
+  media-flux-svd-musicgen-8097:
+    build: ../../models/ctr-local-qenta-llava-qwen2vl
+    container_name: cluster-rebuilt-multimodal-av-voice-tunnel-bridge--media-flux-svd-musicgen-8097
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-multimodal-av-voice-tunnel-bridge
+      - AGENT_NAME=media-flux-svd-musicgen-8097
+      - AGENT_ROLE=Ports 8097-8099 FLUX.1-schnell, Meta MusicGen & SVD-XT Video Generator
+      - TARGET_MODEL=flux1-schnell-musicgen
+    volumes:
+      - "./matrix_data:/matrix:ro"
+    networks:
+      - multimodal_av_vault_tunnel_bus
+
+  synaptic-vault-tunnel-mcp-bridge:
+    build: ../../models/ctr-local-qenta-flux-musicgen
+    container_name: cluster-rebuilt-multimodal-av-voice-tunnel-bridge--synaptic-vault-tunnel-mcp-bridge
+    environment:
+      - CLUSTER_ID=cluster-rebuilt-multimodal-av-voice-tunnel-bridge
+      - AGENT_NAME=synaptic-vault-tunnel-mcp-bridge
+      - AGENT_ROLE=Synaptic Vault MCP Server + Node Tunnel-Agent & Dual-Space Vector Bridge
+      - TARGET_MODEL=gemini-4-neon
+    volumes:
+      - "./matrix_data:/matrix:ro"
+    networks:
+      - multimodal_av_vault_tunnel_bus
+
+networks:
+  multimodal_av_vault_tunnel_bus:
+    driver: bridge

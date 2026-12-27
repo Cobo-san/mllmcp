@@ -1,0 +1,31 @@
+{
+  "container_id": "ctr-local-uao-codestral-22b",
+  "source_project": "Living Repository (UAO Quad-Model Router)",
+  "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/bin/download_and_install_quad_models(1).py",
+  "model_id": "Codestral-22B-v0.1-Q5_K_M",
+  "display_name": "UAO Quad-Router #4 — Codestral 22B Fast Subagent GGUF Container",
+  "provider": "local-llama-cpp-vllm",
+  "runtime_stack": "llama.cpp GGUF Fast Subagent & Unit-Test Execution Server",
+  "modality": "code,text",
+  "context_window": 32768,
+  "base_image": "ghcr.io/ggerganov/llama.cpp:server-cuda",
+  "port": 8093,
+  "gpu_required": 1,
+  "cpu_limit": "6.0",
+  "memory_limit": "18g",
+  "quantization": "Q5_K_M",
+  "fallback_model_id": "gemini-helium",
+  "thinking_levels": [
+    "local_quantized"
+  ],
+  "api_mode": "openai_and_mcp_compatible_http",
+  "status": "rebuilt_ready",
+  "metadata": {
+    "source_project": "Living Repository (UAO Quad-Model Router)",
+    "source_artifact": "Antigravity_Gemini_Cloud_Vault/living_repository/bin/download_and_install_quad_models(1).py",
+    "runtime_stack": "llama.cpp GGUF Fast Subagent & Unit-Test Execution Server",
+    "quantization": "Q5_K_M"
+  },
+  "created_at": "2026-12-26T05:23:02Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

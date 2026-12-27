@@ -1,0 +1,17 @@
+{
+  "agent_id": "kernel-weblauncher-spark-antigravity-mcp-agent",
+  "display_name": "kernel-weblauncher-spark-antigravity-mcp-agent",
+  "description": "WebLauncher, Apache Spark Gemini & Anaconda Antigravity Studio MCP Agent (Ports 8106-8108) — Browser/GUI Launcher (:8106), Spark Distributed DataFrame (:8107) & Full-Weight Studio (:8108)",
+  "model": "Llama-3.3-70B-Instruct",
+  "fallback_model": "gemini-4-neon",
+  "system_instruction": "Containerized MCP Kernel Agent `ctr-agent-kernel-weblauncher-spark-mcp` on port `8106` rebuilt from `ANTIGRAVITY_WEBLAUNCHER_SPARK_EXO.dat.docx`.",
+  "skills": [
+    "nested-microllm-edge-mcp",
+    "skill-creator"
+  ],
+  "mcp_servers": [
+    "geminiDocs",
+    "colab"
+  ],
+  "memory_store": "/content/drive/MyDrive/3way matrix"
+}

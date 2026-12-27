@@ -1,0 +1,29 @@
+{
+  "container_id": "ctr-model-local-lora-sft",
+  "model_id": "local-lora-sft-adapter",
+  "display_name": "Air-Gapped Local GPU LoRA SFT & Inference Container",
+  "provider": "local-transformers-peft",
+  "modality": "text,code",
+  "context_window": 32768,
+  "thinking_levels": [
+    "instruct"
+  ],
+  "base_image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel",
+  "port": 9108,
+  "gpu_required": 1,
+  "cpu_limit": "4.0",
+  "memory_limit": "16g",
+  "fallback_model_id": "synaptic-self-healing-net-v1",
+  "api_mode": "messages_chat_sft",
+  "status": "ready",
+  "metadata": {
+    "training_dataset": "/content/drive/MyDrive/3way matrix/datasets/curriculum_messages_sft_train.jsonl",
+    "compatible_bases": [
+      "google/gemma-3-4b-it",
+      "Qwen/Qwen2.5-Coder-7B-Instruct"
+    ],
+    "zero_api_quota": true
+  },
+  "created_at": "2026-12-26T22:37:04Z",
+  "matrix_binding": "/content/drive/MyDrive/3way matrix"
+}

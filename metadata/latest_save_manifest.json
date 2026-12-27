@@ -1,0 +1,11 @@
+{
+  "latest_seq": 161,
+  "latest_timestamp": "2026-12-26T21:50:14Z",
+  "latest_event_type": "save_json_metadata",
+  "latest_component": "mllmcp_vault_sync",
+  "latest_record_sha256": "71a05b6b945ceba0eafd49a1c85515f56c895f8b91b6fb1570f82737acb96c22",
+  "local_dat_path": "/content/logs/synaptic_save_ledger.dat",
+  "drive_dat_path": "/content/drive/MyDrive/3way matrix/persistence_state/logs/synaptic_save_ledger.dat",
+  "drive_synced": true,
+  "local_dat_bytes": 148207
+}

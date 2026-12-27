@@ -1,0 +1,213 @@
+{
+  "_updated_at": "2026-12-23T19:21:02Z",
+  "total_memories": 1,
+  "memories": {
+    "architecture-and-3way-matrix-memory": {
+      "memory_id": "architecture-and-3way-matrix-memory",
+      "title": "3-Way Synaptic Matrix Architecture & Token-Minimization Memory",
+      "updated_at": "2026-12-26T21:18:05Z",
+      "tags": [
+        "architecture",
+        "3way-matrix",
+        "token-minimization",
+        "duckdb",
+        "sqlite"
+      ],
+      "local_path": "/content/memory/architecture-and-3way-matrix-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/architecture-and-3way-matrix-memory.md",
+      "sha256": "5cd4e6be3618bef8d72a1ed7d238d0e21558d4e22e07b331cb442adb77255796",
+      "bytes": 1127
+    },
+    "session-rebuild-and-container-fleet-memory": {
+      "memory_id": "session-rebuild-and-container-fleet-memory",
+      "title": "Session Rebuild Pipeline, Drive Mount & Cross-Project Container Fleet",
+      "updated_at": "2026-12-26T21:18:05Z",
+      "tags": [
+        "rebuild",
+        "drive-mount",
+        "containers",
+        "sqlite-wal",
+        "dat-ledger"
+      ],
+      "local_path": "/content/memory/session-rebuild-and-container-fleet-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/session-rebuild-and-container-fleet-memory.md",
+      "sha256": "382fcb6ccadd7155beb601c7b1d11a1afb506f6011f782e6b687153c213fb611",
+      "bytes": 1106
+    },
+    "latest-notebook-checkpoint-memory": {
+      "memory_id": "latest-notebook-checkpoint-memory",
+      "title": "Latest Notebook Rebuild & Persistence Checkpoint",
+      "updated_at": "2026-12-25T07:34:09Z",
+      "tags": [
+        "checkpoint",
+        "dat-ledger",
+        "memory",
+        "metadata"
+      ],
+      "local_path": "/content/memory/latest-notebook-checkpoint-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/latest-notebook-checkpoint-memory.md",
+      "sha256": "a2136631b91091b21d381b0570983fb3191aa5a41fa2659a03c5f0b921f21e28",
+      "bytes": 488
+    },
+    "storage-and-token-minimization-adr": {
+      "memory_id": "storage-and-token-minimization-adr",
+      "title": "Token-Minimized Storage & Dual Ephemeral-Colab Backup ADR",
+      "updated_at": "2026-12-25T07:33:53Z",
+      "tags": [
+        "adr",
+        "token-minimization",
+        "drive-backup",
+        "git-bundle"
+      ],
+      "local_path": "/content/memory/storage-and-token-minimization-adr.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/storage-and-token-minimization-adr.md",
+      "sha256": "4a628c467ebdbbd7cb92b06978db69b47d0661ccefccc550956540845bd0656e",
+      "bytes": 482
+    },
+    "cross-project-container-rebuild-memory": {
+      "memory_id": "cross-project-container-rebuild-memory",
+      "title": "Page 2 Cross-Project Local Models & Cluster Containers Rebuild State",
+      "updated_at": "2026-12-23T19:41:44Z",
+      "tags": [
+        "page2",
+        "local-models",
+        "clusters",
+        "containers",
+        "rebuild"
+      ],
+      "local_path": "/content/memory/cross-project-container-rebuild-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/cross-project-container-rebuild-memory.md",
+      "sha256": "75c4375d0c40806308e50c86ce85171311e3107dad6a8946f3d5c45d2150e19a",
+      "bytes": 638
+    },
+    "complete-drive-containers-and-codespaces-memory": {
+      "memory_id": "complete-drive-containers-and-codespaces-memory",
+      "title": "Complete Drive Models, Agents & Clusters Container Fleet + GitHub Codespaces Stack",
+      "updated_at": "2026-12-23T19:52:57Z",
+      "tags": [
+        "containers",
+        "docker-compose",
+        "kubernetes",
+        "codespaces",
+        "github"
+      ],
+      "local_path": "/content/memory/complete-drive-containers-and-codespaces-memory.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/complete-drive-containers-and-codespaces-memory.md",
+      "sha256": "b811f5df80c881ef56fa5f8488a155a2619e57d29d9a53e5b7b91429146ea24e",
+      "bytes": 813
+    },
+    "01234-microllm-nested-mcp-servers-pin": {
+      "memory_id": "01234-microllm-nested-mcp-servers-pin",
+      "title": "01234 MicroLLM — Nested Sub-1B llama.cpp & Termux-API FastMCP Mesh",
+      "updated_at": "2026-12-26T05:04:23Z",
+      "tags": [
+        "01234-microllm",
+        "fastmcp",
+        "termux-api",
+        "llama-cpp",
+        "tailscale",
+        "crostini",
+        "sub-1b"
+      ],
+      "local_path": "/content/memory/01234-microllm-nested-mcp-servers-pin.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/01234-microllm-nested-mcp-servers-pin.md",
+      "sha256": "220b6fce01a51c0aece6422acbae8f7f280062c8ca5675fd798db9928bb5356e",
+      "bytes": 1570
+    },
+    "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync": {
+      "memory_id": "mllmcp-smoke-refine-rebuild-and-vault-bridge-sync",
+      "title": "mllmcp — Nested Sub-1B Micro-LLM Smoke Test, SFT Refining, Hot-Rebuild & Vault Bridge Sync",
+      "updated_at": "2026-12-26T21:50:14Z",
+      "tags": [
+        "mllmcp",
+        "01234-microllm",
+        "smoke-test",
+        "sft-refining",
+        "hot-rebuild",
+        "synaptic-vault-bridge"
+      ],
+      "local_path": "/content/memory/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/mllmcp-smoke-refine-rebuild-and-vault-bridge-sync.md",
+      "sha256": "2401a4c411c823be237cd8882eba3828ad052eb8960c1c11ecca21d99e040704",
+      "bytes": 1398
+    },
+    "nested-microllm-neural-mcp-bridge": {
+      "memory_id": "nested-microllm-neural-mcp-bridge",
+      "title": "Nested-MicroLLM-Neural-MCP-Bridge",
+      "updated_at": "2026-12-26T05:50:48Z",
+      "tags": [
+        "createknowledge",
+        "3way-matrix",
+        "space-isolated",
+        "neural-mcp"
+      ],
+      "local_path": "/content/memory/nested-microllm-neural-mcp-bridge.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/nested-microllm-neural-mcp-bridge.md",
+      "sha256": "853433b4e83f20f285bf4bd6cc9f83bee72b044a9d85c77c9a43e12f0d952d01",
+      "bytes": 444
+    },
+    "synaptic-masterclass-mcp": {
+      "memory_id": "synaptic-masterclass-mcp",
+      "title": "Synaptic Curriculum Class :: MCP",
+      "updated_at": "2026-12-26T05:51:15Z",
+      "tags": [
+        "createclass",
+        "curriculum",
+        "sft",
+        "mcp"
+      ],
+      "local_path": "/content/memory/synaptic-masterclass-mcp.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/synaptic-masterclass-mcp.md",
+      "sha256": "6b972c7c96b219123741dd7a4f2a9f9a72d66fe11bf0fbbe22a69720e3d01ccc",
+      "bytes": 2231
+    },
+    "multi-agent-qc-39-entities-verification": {
+      "memory_id": "multi-agent-qc-39-entities-verification",
+      "title": "Multi-Agent QC Architect :: 39 Entities Schema & Connectivity Verification",
+      "updated_at": "2026-12-26T21:02:07Z",
+      "tags": [
+        "qc-verification",
+        "agent-md",
+        "39-entities",
+        "fastmcp",
+        "3way-matrix"
+      ],
+      "local_path": "/content/memory/multi-agent-qc-39-entities-verification.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/multi-agent-qc-39-entities-verification.md",
+      "sha256": "a27b27700b3052bde8c2c5404af47f702d42e109c1d2737d9f71371ecc84caa7",
+      "bytes": 1823
+    },
+    "learned-rule-1798319894": {
+      "memory_id": "learned-rule-1798319894",
+      "title": "Learned Capability :: learned-rule-1798319894",
+      "updated_at": "2026-12-26T21:18:14Z",
+      "tags": [
+        "learn",
+        "neural-mcp",
+        "zero-overhead",
+        "automation"
+      ],
+      "local_path": "/content/memory/learned-rule-1798319894.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/learned-rule-1798319894.md",
+      "sha256": "4a317e14a79e54b2c2fa70ab592a5596b4a98af1ce9d4bcdf3406b1826b997a8",
+      "bytes": 1577
+    },
+    "cross-system-fast-append-log-and-btree-indexing": {
+      "memory_id": "cross-system-fast-append-log-and-btree-indexing",
+      "title": "Cross-System O(1) Append Log & Secondary B-Tree Index Architecture",
+      "updated_at": "2026-12-26T21:47:10Z",
+      "tags": [
+        "fast-append",
+        "indexing",
+        "sqlite-wal",
+        "dat-ledger",
+        "mllmcp",
+        "volatile-shm"
+      ],
+      "local_path": "/content/memory/cross-system-fast-append-log-and-btree-indexing.md",
+      "agents_knowledge_path": "/content/.agents/knowledge/cross-system-fast-append-log-and-btree-indexing.md",
+      "sha256": "2d1875c8e50476349b531f8a58a09fa0a7077144aac0c4f0749113e72df0bd22",
+      "bytes": 1301
+    }
+  }
+}

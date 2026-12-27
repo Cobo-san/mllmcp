@@ -1,0 +1,14 @@
+apiVersion: synaptic.antigravity.io/v1
+kind: ModelContainer
+metadata:
+  name: ctr-local-qwen25-coder-7b-edge
+  provider: "local-llama-cpp-vllm"
+spec:
+  modelId: "Qwen2.5-Coder-7B-Instruct"
+  displayName: "Edge Subagent \u2014 Qwen 2.5 Coder 7B Instruct Low-Latency Container"
+  modality: "code,text"
+  port: 8095
+  gpuRequired: False
+  cpuLimit: "4.0"
+  memoryLimit: "8g"
+  fallbackModelId: "gemini-4-hydrogen"
