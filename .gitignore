@@ -1,11 +1,7 @@
 *.bak.*
-*.bin
 dist/
-*.gguf
-*.log
 microllm_worker.log
 *.pyc
 __pycache__/
 .pytest_cache/
-*.tar.gz
 .venv/

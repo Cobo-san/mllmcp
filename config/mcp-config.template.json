@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "microsoftLearn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "geminiDocs": {
+      "type": "http",
+      "url": "https://gemini-api-docs-mcp.dev"
+    },
+    "colab": {
+      "type": "http",
+      "url": "https://colaboratory.googleapis.com/mcp"
+    }
+  }
+}
