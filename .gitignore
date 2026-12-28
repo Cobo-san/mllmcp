@@ -1,6 +1,11 @@
-*.gguf
+*.bak.*
 *.bin
-*.log
-*.tar.gz
-__pycache__/
 dist/
+*.gguf
+*.log
+microllm_worker.log
+*.pyc
+__pycache__/
+.pytest_cache/
+*.tar.gz
+.venv/

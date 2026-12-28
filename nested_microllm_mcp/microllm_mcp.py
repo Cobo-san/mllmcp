@@ -21,6 +21,8 @@ from typing import Any
 
 from fastmcp import FastMCP
 import httpx
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 mcp = FastMCP("MicroLLM-Workers")
 
@@ -188,6 +190,12 @@ async def worker_health() -> str:
             "detail": detail,
         }
     )
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health_check(request: Request) -> JSONResponse:
+    health = json.loads(await worker_health())
+    return JSONResponse({"status": "ok", **health})
 
 
 def main() -> None:
