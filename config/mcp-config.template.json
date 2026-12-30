@@ -15,6 +15,18 @@
     "colab": {
       "type": "http",
       "url": "https://colaboratory.googleapis.com/mcp"
+    },
+    "phone-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    },
+    "microllm-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8010/mcp"
+    },
+    "nested-router": {
+      "type": "http",
+      "url": "http://127.0.0.1:8020/mcp"
     }
   }
 }

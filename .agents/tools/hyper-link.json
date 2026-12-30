@@ -1,0 +1,38 @@
+{
+  "name": "hyper_link",
+  "description": "Persist IoT or Fabric telemetry and an optional supplied embedding, associated with an HTTP(S) hyperlink.",
+  "metadata": {
+    "primary_category": "iot hyperlink"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "hyperlink": {
+        "type": "string",
+        "format": "uri",
+        "description": "HTTP or HTTPS URL associated with the telemetry."
+      },
+      "telemetry": {
+        "type": "object",
+        "description": "JSON-serializable telemetry record."
+      },
+      "embedding": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Optional vector supplied by the caller; this tool does not generate embeddings."
+      },
+      "source": {
+        "type": "string",
+        "description": "Optional telemetry source label, such as an IoT device or Fabric workspace."
+      }
+    },
+    "required": [
+      "hyperlink",
+      "telemetry"
+    ],
+    "additionalProperties": false
+  },
+  "implementation_notes": "Appends one JSON record per call to HYPER_LINK_TELEMETRY_PATH or ~/.local/state/mllmcp/hyper-link-telemetry.jsonl. Does not call external services or generate embeddings."
+}
