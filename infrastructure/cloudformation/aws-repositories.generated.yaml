@@ -1,0 +1,55 @@
+---
+Description: >-
+  Existing project source and image repositories - retain both to preserve
+  source history and image data during CloudFormation lifecycle changes.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+    IaC_Generator: "arn:aws:cloudformation:us-east-2:364097117996:generatedTemplate/98529d07-7db9-4eb2-8cd8-e861c46a9438"
+  com.aws.cloudformation.Context:
+    arch: Existing private source repo + image registry; import template only, not a deployment.
+    must:
+      - Keep resources in the selected AWS Region.
+      - Review an IMPORT change set before executing; generated properties must match live resources.
+Resources:
+  ECRRepositoryClassiccrostini:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECR::Repository"
+    DeletionPolicy: "Retain"
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Holds the planned Crostini container image; immutable references prevent accidental tag replacement.
+        must:
+          - Retain the registry and image data through stack deletion or replacement.
+          - Do not push an image until a Crostini LXC export is available and scanned for secrets.
+        mutable: change-with-constraints
+        mutability:
+          RepositoryName: must-never-change
+    Properties:
+      ImageScanningConfiguration:
+        ScanOnPush: false
+      RepositoryName: "classic-crostini"
+      EncryptionConfiguration:
+        EncryptionType: "AES256"
+      Tags: []
+      ImageTagMutability: "IMMUTABLE"
+  CodeCommitRepository:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::CodeCommit::Repository"
+    DeletionPolicy: "Retain"
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Versioned project source and IaC remote; keeps canonical history separate from device-local data.
+        must:
+          - Preserve the private repository and its committed history.
+          - Exclude Drive sharing links and the local reintegration snapshot from uploads.
+        mutable: change-with-constraints
+        mutability:
+          RepositoryName: must-never-change
+    Properties:
+      RepositoryName: "Aws-copilot-chromeOS"
+      Triggers: []
+      KmsKeyId: "arn:aws:kms:us-east-2:364097117996:key/2ebb398a-62aa-41ef-a28d-d2b0f2829469"
+      RepositoryDescription: "Source repository for the mllmcp Copilot and ChromeOS\
+        \ project"
+      Tags: []
